@@ -4,46 +4,126 @@ on:
   push:
     branches: [main]
 
+concurrency:
+  group: exchlotus-production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    timeout-minutes: 40
 
     steps:
-      - name: Deploy over SSH
+      - name: Deploy safely over SSH
         uses: appleboy/ssh-action@v1.0.3
         with:
           host: ${{ secrets.VPS_HOST }}
           username: ${{ secrets.VPS_USER }}
           key: ${{ secrets.VPS_SSH_KEY }}
           port: ${{ secrets.VPS_PORT }}
+          command_timeout: 35m
+          script_stop: true
           script: |
-            set -e
+            set -Eeuo pipefail
 
-            cd ${{ secrets.DEPLOY_PATH }}
+            APP_DIR="/home/exchlotus/apps/exchlotus"
+            cd "$APP_DIR"
+            test -f .env.production
 
-            # Protect any local VPS changes before pulling latest code
-            git stash push -u -m "auto-stash before deployment" || true
+            git_as_exchlotus() {
+              sudo -u exchlotus env \
+                GIT_SSH_COMMAND='ssh -i /home/exchlotus/.ssh/github_exchlotus -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes' \
+                git -C "$APP_DIR" "$@"
+            }
 
-            # Pull latest code
-            git pull origin main
+            PREVIOUS_SHA="$(git_as_exchlotus rev-parse HEAD)"
+            git_as_exchlotus fetch origin main
+            TARGET_SHA="$(git_as_exchlotus rev-parse origin/main)"
 
-            # Stop/remove existing containers and orphan containers
-            docker compose \
-              --env-file .env.production \
-              -f docker-compose.prod.yml \
-              down --remove-orphans || true
+            COMPOSE=(docker compose --env-file .env.production -f docker-compose.prod.yml)
 
-            # Build and start the latest containers
-            docker compose \
-              --env-file .env.production \
-              -f docker-compose.prod.yml \
-              up -d --build --remove-orphans
+            BACKUP_DIR="/home/exchlotus/backups"
+            mkdir -p "$BACKUP_DIR"
+            umask 077
+            BACKUP_FILE="$BACKUP_DIR/exchlotus-$(date -u +%Y%m%d-%H%M%S).dump"
 
-            # Apply database migrations
-            docker compose \
-              --env-file .env.production \
-              -f docker-compose.prod.yml \
-              exec -T backend npx prisma migrate deploy
+            docker exec exchlotus-prod-postgres-1 sh -lc \
+              'pg_dump -U "$POSTGRES_USER" -d "$POSTGRES_DB" -Fc' \
+              > "$BACKUP_FILE"
+            test -s "$BACKUP_FILE"
+            echo "Database backup created: $BACKUP_FILE"
 
-            # Remove unused Docker images
-            docker image prune -f
+            ROLLBACK_BACKEND="exchlotus-rollback:${PREVIOUS_SHA}-backend"
+            ROLLBACK_ADMIN="exchlotus-rollback:${PREVIOUS_SHA}-admin"
+            ROLLBACK_FRONTEND="exchlotus-rollback:${PREVIOUS_SHA}-frontend"
+
+            docker tag "$(docker inspect -f '{{.Image}}' exchlotus-prod-backend-1)" "$ROLLBACK_BACKEND"
+            docker tag "$(docker inspect -f '{{.Image}}' exchlotus-prod-admin-backend-1)" "$ROLLBACK_ADMIN"
+            docker tag "$(docker inspect -f '{{.Image}}' exchlotus-prod-frontend-1)" "$ROLLBACK_FRONTEND"
+
+            rollback() {
+              rc=$?
+              trap - ERR
+              set +e
+              echo "DEPLOYMENT FAILED — attempting application rollback"
+
+              git_as_exchlotus reset --hard "$PREVIOUS_SHA"
+
+              docker tag "$ROLLBACK_BACKEND" exchlotus-prod-backend
+              docker tag "$ROLLBACK_ADMIN" exchlotus-prod-admin-backend
+              docker tag "$ROLLBACK_FRONTEND" exchlotus-prod-frontend
+
+              "${COMPOSE[@]}" up -d --no-deps --no-build \
+                backend admin-backend frontend
+
+              echo "Rollback attempted. Database migrations are not automatically reversed."
+              exit "$rc"
+            }
+
+            wait_healthy() {
+              container="$1"
+              for attempt in $(seq 1 60); do
+                status="$(docker inspect -f '{{if .State.Health}}{{.State.Health.Status}}{{else}}missing{{end}}' "$container" 2>/dev/null || true)"
+                if [ "$status" = "healthy" ]; then
+                  echo "$container is healthy"
+                  return 0
+                fi
+                if [ "$status" = "unhealthy" ] || [ "$status" = "missing" ]; then
+                  echo "$container health status: $status"
+                  return 1
+                fi
+                sleep 5
+              done
+              echo "Health check timed out: $container"
+              return 1
+            }
+
+            trap rollback ERR
+
+            git_as_exchlotus reset --hard "$TARGET_SHA"
+            "${COMPOSE[@]}" config --quiet
+
+            echo "Updating player backend..."
+            "${COMPOSE[@]}" up -d --build --no-deps backend
+            wait_healthy exchlotus-prod-backend-1
+
+            echo "Updating admin backend..."
+            "${COMPOSE[@]}" up -d --build --no-deps admin-backend
+            wait_healthy exchlotus-prod-admin-backend-1
+
+            echo "Updating frontend..."
+            "${COMPOSE[@]}" up -d --build --no-deps frontend
+
+            curl --fail --silent --show-error \
+              -H "Host: exchlotus.com" \
+              http://127.0.0.1:8000/ -o /dev/null
+
+            curl --fail --silent --show-error \
+              -H "Host: admin.exchlotus.com" \
+              http://127.0.0.1:8000/ -o /dev/null
+
+            trap - ERR
+            echo "Deployment successful: $TARGET_SHA"

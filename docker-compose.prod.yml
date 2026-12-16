@@ -85,6 +85,12 @@ services:
         condition: service_healthy
       backend:
         condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://127.0.0.1:4600/health', r => process.exit(r.statusCode === 200 ? 0 : 1)).on('error', () => process.exit(1))"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
 
   # This single nginx edge serves BOTH domain.com (player app) and
   # admin.domain.com (admin app) — see frontend/Dockerfile's header comment
@@ -106,24 +112,14 @@ services:
     environment:
       DOMAIN: ${DOMAIN:?set DOMAIN in .env.production}
     ports:
-      - "80:80"
-      - "443:443"
-    volumes:
-      - certbot_conf:/etc/letsencrypt:ro
-      - certbot_www:/var/www/certbot:ro
+      - "127.0.0.1:8000:80"
     depends_on:
-      - backend
-      - admin-backend
-
-  certbot:
-    image: certbot/certbot
-    volumes:
-      - certbot_conf:/etc/letsencrypt
-      - certbot_www:/var/www/certbot
+      backend:
+        condition: service_healthy
+      admin-backend:
+        condition: service_healthy
 
 volumes:
   exchlotus_pgdata:
   exchlotus_redisdata:
   exchlotus_uploads:
-  certbot_conf:
-  certbot_www:
