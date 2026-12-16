@@ -117,13 +117,21 @@ jobs:
             echo "Updating frontend..."
             "${COMPOSE[@]}" up -d --build --no-deps frontend
 
-            curl --fail --silent --show-error \
-              -H "Host: exchlotus.com" \
-              http://127.0.0.1:8000/ -o /dev/null
-
-            curl --fail --silent --show-error \
-              -H "Host: admin.exchlotus.com" \
-              http://127.0.0.1:8000/ -o /dev/null
+            for host in exchlotus.com admin.exchlotus.com; do
+              echo "Waiting for frontend: $host"
+              ready=0
+              for attempt in $(seq 1 30); do
+                if curl --fail --silent --max-time 5 \
+                  -H "Host: $host" \
+                  http://127.0.0.1:8000/ -o /dev/null; then
+                  ready=1
+                  echo "$host is responding"
+                  break
+                fi
+                sleep 2
+              done
+              test "$ready" -eq 1
+            done
 
             trap - ERR
             echo "Deployment successful: $TARGET_SHA"
