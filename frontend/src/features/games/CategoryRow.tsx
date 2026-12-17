@@ -1,4 +1,6 @@
+import { useRef } from "react"
 import { Link } from "@tanstack/react-router"
+import { ChevronLeft, ChevronRight } from "lucide-react"
 import { useGames } from "@/hooks/useGames"
 import { GameCard } from "./GameCard"
 import type { Game } from "@/types/catalog"
@@ -65,30 +67,49 @@ export function CategoryRowView({
   onPlay: (game: Game) => void
 }) {
   const label = heading ?? name
+  const listRef = useRef<HTMLUListElement>(null)
 
   // Skip categories with nothing synced yet rather than showing an empty shelf.
   if (games.length === 0) return null
 
+  function scrollByPage(direction: 1 | -1) {
+    const el = listRef.current
+    if (!el) return
+    el.scrollBy({ left: direction * el.clientWidth * 0.8, behavior: "smooth" })
+  }
+
+  const arrowClass =
+    "hidden size-9 items-center justify-center rounded-full border border-[color:var(--sb-border)] bg-white/5 text-[color:var(--sb-text-primary)] outline-none transition-colors hover:bg-white/15 focus-visible:ring-2 focus-visible:ring-[color:var(--sb-accent-gold)] sm:flex"
+
   return (
     <div>
       <div className="mb-3 flex items-center justify-between gap-3">
-        <h3 className="flex items-center gap-2.5 text-xl font-extrabold tracking-tight text-[color:var(--sb-text-primary)]">
-          <span aria-hidden="true" className="h-6 w-1.5 shrink-0 rounded-full" style={{ background: "linear-gradient(180deg, var(--sb-accent-gold), transparent)" }} />
+        <h3 className="flex items-center gap-2.5 text-xl font-extrabold tracking-tight text-[color:var(--sb-text-primary)] sm:text-2xl">
+          <span aria-hidden="true" className="h-7 w-1.5 shrink-0 rounded-full" style={{ background: "linear-gradient(180deg, var(--sb-accent-gold), var(--sb-accent-purple-fill))" }} />
           {label}
           {live && <LiveDot />}
         </h3>
-        <Link
-          to="/dashboard/category/$categoryCode"
-          params={{ categoryCode: code }}
-          aria-label={`View all ${name} games`}
-          className="flex min-h-11 shrink-0 items-center rounded-[var(--sb-radius-sm)] px-2 text-sm font-semibold text-[color:var(--sb-accent-gold)] outline-none transition-colors hover:brightness-110 focus-visible:ring-2 focus-visible:ring-[color:var(--sb-accent-gold)]"
-        >
-          More
-        </Link>
+        <div className="flex shrink-0 items-center gap-2">
+          <Link
+            to="/dashboard/category/$categoryCode"
+            params={{ categoryCode: code }}
+            aria-label={`View all ${name} games`}
+            className="flex h-9 items-center gap-1 rounded-full border border-[color:var(--sb-border)] bg-white/5 px-3.5 text-sm font-semibold text-[color:var(--sb-accent-gold)] outline-none transition-colors hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-[color:var(--sb-accent-gold)]"
+          >
+            More
+            <ChevronRight className="size-4" aria-hidden="true" />
+          </Link>
+          <button type="button" onClick={() => scrollByPage(-1)} aria-label={`Scroll ${label} left`} className={arrowClass}>
+            <ChevronLeft className="size-5" aria-hidden="true" />
+          </button>
+          <button type="button" onClick={() => scrollByPage(1)} aria-label={`Scroll ${label} right`} className={arrowClass}>
+            <ChevronRight className="size-5" aria-hidden="true" />
+          </button>
+        </div>
       </div>
-      <ul className="scrollbar-none flex gap-3 overflow-x-auto pb-1">
+      <ul ref={listRef} className="scrollbar-none flex gap-3 overflow-x-auto scroll-smooth pb-2 sm:gap-4">
         {games.map((game) => (
-          <li key={game.id} className="w-28 shrink-0 sm:w-48">
+          <li key={game.id} className="w-32 shrink-0 sm:w-48">
             <GameCard game={game} onPlay={onPlay} />
           </li>
         ))}

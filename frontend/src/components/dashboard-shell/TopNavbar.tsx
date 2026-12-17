@@ -1,7 +1,7 @@
 import { useNavigate } from "@tanstack/react-router"
 import { Link } from "@tanstack/react-router"
 import { DropdownMenu as DropdownMenuPrimitive } from "radix-ui"
-import { Bell, Plus, Wallet } from "lucide-react"
+import { Bell, Wallet } from "lucide-react"
 import { useAuth } from "@/hooks/useAuth"
 import { useWallet } from "@/hooks/useWallet"
 import { useProfile } from "@/hooks/useProfile"
@@ -27,12 +27,12 @@ export function TopNavbar() {
     const { isAuthenticated } = useAuth()
 
     return (
-        <header className="sticky top-0 z-40 flex flex-wrap items-center gap-4 border-b border-(--landing-border-strong) bg-(--landing-bg-1) px-4 py-3 text-(--landing-text-primary) shadow-[0_4px_28px_rgb(0_0_0/25%)] backdrop-blur-xl sm:px-6">
+        <header className="sticky top-2 z-40 mx-2 mt-2 flex flex-wrap items-center gap-4 rounded-[28px] border-[3px] border-[#3fa52a] bg-gradient-to-r from-[#0d2a0d] via-[#0c130c] to-[#0d2a0d] px-4 py-2 text-(--landing-text-primary) shadow-[0_4px_28px_rgb(0_0_0/35%)] backdrop-blur-xl after:pointer-events-none after:absolute after:inset-x-10 after:bottom-0 after:h-0.5 after:rounded-full after:bg-gradient-to-r after:from-(--brand-green) after:via-(--brand-purple) after:to-(--brand-green) sm:mx-3 sm:px-6">
             <Link
                 to={isAuthenticated ? "/dashboard" : "/"}
                 className="rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-(--landing-gold)"
             >
-                <Logo heightClass="h-12 sm:h-16" />
+                <Logo heightClass="h-14 sm:h-[72px]" />
             </Link>
 
             <NavSearchBar />
@@ -85,11 +85,11 @@ export function WalletChip() {
             <Link
                 to="/dashboard/account/deposit"
                 aria-label="Open deposit page"
-                className="flex items-center gap-2 rounded-(--landing-radius-full) border border-(--landing-border) bg-(--landing-bg-2) py-1.5 pr-1.5 pl-3.5 text-sm font-semibold text-(--landing-text-primary) outline-none transition-colors duration-300 group-hover:border-transparent group-hover:bg-(--landing-bg-3) focus-visible:ring-2 focus-visible:ring-(--landing-gold)"
+                className="flex items-center gap-2 rounded-(--landing-radius-full) border border-(--landing-emerald)/40 bg-(--landing-bg-2) py-2.5 pr-5 pl-4 text-base font-extrabold tabular-nums sm:text-lg text-(--landing-text-primary) shadow-[0_0_18px_-6px_var(--landing-emerald)] outline-none transition-colors duration-300 group-hover:border-transparent group-hover:bg-(--landing-bg-3) focus-visible:ring-2 focus-visible:ring-(--landing-gold)"
             >
-                <span className="flex items-center gap-2 sm:gap-2.5">
+                <span className="flex items-center gap-2.5 sm:gap-3">
                     <Wallet
-                        className="size-5.5 shrink-0 text-(--landing-emerald) sm:size-6.5"
+                        className="size-6.5 shrink-0 text-(--landing-emerald) sm:size-7.5"
                         aria-hidden="true"
                         strokeWidth={2}
                     />
@@ -100,9 +100,6 @@ export function WalletChip() {
                             ₹{wallet.balance.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                         </span>
                     )}
-                </span>
-                <span className="landing-glow flex size-7 shrink-0 items-center justify-center rounded-full bg-(--landing-gold) text-(--landing-gold-fg) transition-transform group-hover:scale-105">
-                    <Plus className="size-4.5 sm:size-5.5" aria-hidden="true" strokeWidth={2.6} />
                 </span>
             </Link>
         </div>
@@ -127,12 +124,12 @@ export function NotificationBell() {
                 <button
                     type="button"
                     aria-label={unread > 0 ? `Notifications, ${unread} unread` : "Notifications"}
-                    className="relative flex min-h-13 min-w-13 items-center justify-center rounded-full text-(--landing-text-secondary) outline-none transition-all duration-200 hover:scale-110 hover:bg-(--landing-hover-tint) hover:text-(--landing-gold) focus-visible:ring-2 focus-visible:ring-(--landing-gold)"
+                    className="relative flex min-h-11 min-w-11 items-center justify-center rounded-full border border-(--landing-border-strong) bg-white/8 text-(--landing-text-primary) outline-none transition-all duration-200 hover:scale-110 hover:bg-(--landing-hover-tint) hover:text-(--landing-gold) focus-visible:ring-2 focus-visible:ring-(--landing-gold)"
                 >
-                    <Bell className="size-7.5" aria-hidden="true" strokeWidth={2} />
+                    <Bell className="size-5.5" aria-hidden="true" strokeWidth={2} />
                     {unread > 0 && (
                         <span
-                            className="absolute top-1 right-1 flex size-5.5 items-center justify-center rounded-full bg-(--landing-gold) text-[11px] font-bold text-(--landing-gold-fg)"
+                            className="absolute -top-0.5 -right-0.5 flex size-5 items-center justify-center rounded-full bg-(--landing-gold) text-[10px] font-bold text-(--landing-gold-fg)"
                         >
                             {unread > 9 ? "9+" : unread}
                         </span>

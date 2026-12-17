@@ -45,7 +45,7 @@ function LandingPage() {
       </a>
       <LandingHeader />
       <LandingSidebar />
-      <div className="pb-24 lg:pb-0 lg:pl-44">
+      <div className="pb-24 lg:pb-0 lg:pl-24">
         <main id="main-content">
           <HeroCarousel />
           <SectionContainer ariaLabel="Game providers" className="py-4!">

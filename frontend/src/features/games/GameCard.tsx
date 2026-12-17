@@ -15,12 +15,12 @@ import type { Game } from "@/types/catalog"
  * two accents (green/purple) — no colors outside the theme's palette.
  */
 const categoryArt: Record<string, { icon: LucideIcon; from: string; to: string }> = {
-  slots: { icon: Dices, from: "#131C2A", to: "#357f0f" },
-  "live-casino": { icon: Spade, from: "#021A2A", to: "#761386" },
-  "crash-games": { icon: Rocket, from: "#131C2A", to: "#761386" },
-  "table-games": { icon: Gem, from: "#021A2A", to: "#357f0f" },
+  slots: { icon: Dices, from: "#0f4a12", to: "#7ddc57" },
+  "live-casino": { icon: Spade, from: "#4a044e", to: "#f43f5e" },
+  "crash-games": { icon: Rocket, from: "#7f1d1d", to: "#5fc43a" },
+  "table-games": { icon: Gem, from: "#064e3b", to: "#34d399" },
 }
-const fallbackArt = { icon: Dices, from: "#131C2A", to: "#021A2A" }
+const fallbackArt = { icon: Dices, from: "#081a08", to: "#5fc43a" }
 
 /**
  * Real banner art (450x345 from the provider — a 4:3-ish landscape) already
@@ -35,9 +35,11 @@ export function GameCard({ game, onPlay }: { game: Game; onPlay: (game: Game) =>
   const navigate = useNavigate()
   const { isFavorite, toggleFavorite } = useFavorites()
   const [imgFailed, setImgFailed] = useState(false)
+  const [imgLoaded, setImgLoaded] = useState(false)
   const favorited = isFavorite(game.gameId)
   const art = (game.category?.code && categoryArt[game.category.code]) || fallbackArt
   const ArtIcon = art.icon
+  const showName = !(!!game.bannerUrl && imgLoaded && !imgFailed)
   const hasBanner = !!game.bannerUrl && !imgFailed
   const playingCount = useLivePlayingCount(game.gameId)
   const isLive = !!game.category?.code && isLiveCasinoCategory(game.category.code)
@@ -52,7 +54,7 @@ export function GameCard({ game, onPlay }: { game: Game; onPlay: (game: Game) =>
 
   return (
     <div className="group flex flex-col gap-1 sm:gap-1.5">
-      <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--sb-radius-md)] border border-[color:var(--sb-border)] bg-[color:var(--sb-content-bg)] transition-all duration-200 group-hover:-translate-y-1 group-hover:border-[color:var(--sb-accent-gold)]/40 group-hover:shadow-[0_18px_36px_-20px_rgba(0,0,0,.55)] sm:rounded-[var(--sb-radius-lg)]">
+      <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--sb-radius-md)] border border-[color:var(--sb-border)] bg-[color:var(--sb-content-bg)] transition-all duration-200 group-hover:-translate-y-1 group-hover:border-[color:var(--sb-accent-gold)]/60 group-hover:shadow-[0_0_28px_-6px_var(--sb-accent-gold)] sm:rounded-[var(--sb-radius-lg)]">
         {/* Live indicator badge — small pulsing green dot pinned to the
             card's top-left corner, same ping+dot treatment as the "N
             Playing" badge below (useLivePlayingCount.ts). Derived from the
@@ -67,28 +69,30 @@ export function GameCard({ game, onPlay }: { game: Game; onPlay: (game: Game) =>
           </span>
         )}
 
-        {hasBanner ? (
+        {/* Styled placeholder is ALWAYS rendered underneath the banner, so a
+            slow, blank or failed image never leaves an empty dark box — the
+            image simply fades in on top of it once it has really loaded. */}
+        <div
+          className="absolute inset-0 flex items-center justify-center overflow-hidden"
+          style={{ background: "linear-gradient(135deg, #0d2a0d, #060906 70%)" }}
+        >
+          {/* Blur only: soft theme-green glows behind frosted glass — no
+              per-game colors, no text on the card. */}
+          <span aria-hidden="true" className="absolute -left-8 -top-8 size-28 rounded-full bg-[color:var(--brand-green)] opacity-60 blur-3xl sm:size-44" />
+          <span aria-hidden="true" className="absolute -bottom-10 -right-8 size-28 rounded-full bg-[color:var(--brand-green-text)] opacity-25 blur-3xl sm:size-44" />
+          <span aria-hidden="true" className="absolute inset-0 bg-white/[.04] backdrop-blur-xl" />
+          <ArtIcon className="relative size-14 text-white/25 blur-[2px] sm:size-20" aria-hidden="true" strokeWidth={1.6} />
+        </div>
+
+        {hasBanner && (
           <img
             src={game.bannerUrl!}
             alt={game.gameName}
             loading="lazy"
-            className="absolute inset-0 size-full object-cover transition-transform duration-500 group-hover:scale-105"
+            className={`absolute inset-0 size-full object-cover transition-all duration-500 group-hover:scale-105 ${imgLoaded ? "opacity-100" : "opacity-0"}`}
+            onLoad={() => setImgLoaded(true)}
             onError={() => setImgFailed(true)}
           />
-        ) : (
-          <div
-            className="absolute inset-0 flex flex-col items-center justify-center gap-1 p-1.5 sm:gap-2 sm:p-3"
-            style={{ background: `linear-gradient(135deg, ${art.from}, ${art.to})` }}
-          >
-            <ArtIcon className="absolute inset-0 m-auto size-10 text-white/10 sm:size-20" aria-hidden="true" strokeWidth={1.5} />
-            <span
-              className="relative flex size-6 items-center justify-center rounded-full border border-white/25 bg-white/10 text-xs font-black text-white backdrop-blur-sm sm:size-11 sm:text-lg"
-              aria-hidden="true"
-            >
-              {game.gameName.charAt(0)}
-            </span>
-            <p className="relative hidden max-w-full truncate px-2 text-center text-sm font-bold text-white sm:block">{game.gameName}</p>
-          </div>
         )}
 
         {/* The whole card is the play trigger — image already carries the
@@ -129,6 +133,11 @@ export function GameCard({ game, onPlay }: { game: Game; onPlay: (game: Game) =>
       {/* Simulated social-proof indicator, not a real live count — see
           useLivePlayingCount.ts. aria-hidden: decorative flourish, not
           information a screen reader user needs. */}
+      {showName && (
+        <p className="truncate px-0.5 text-xs font-bold text-[color:var(--sb-text-primary)] sm:text-sm" title={game.gameName}>
+          {game.gameName}
+        </p>
+      )}
       <p className="flex items-center gap-1 px-0.5 text-[10px] font-semibold sm:gap-1.5 sm:text-xs" aria-hidden="true">
         <span className="relative flex size-1.5 sm:size-2">
           <span className="absolute inline-flex size-full animate-ping rounded-full bg-[color:var(--brand-green-text)] opacity-75" />
@@ -136,6 +145,11 @@ export function GameCard({ game, onPlay }: { game: Game; onPlay: (game: Game) =>
         </span>
         <span style={{ color: "var(--sb-text-primary)" }}>{playingCount.toLocaleString()}</span>
         <span style={{ color: "var(--sb-text-secondary)" }}>Playing</span>
+        {game.provider?.name && (
+          <span className="ml-auto max-w-[45%] truncate text-[9px] font-medium uppercase tracking-wide sm:text-[10px]" style={{ color: "var(--sb-text-secondary)" }}>
+            {game.provider.name}
+          </span>
+        )}
       </p>
     </div>
   )

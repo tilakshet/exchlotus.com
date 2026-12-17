@@ -28,7 +28,7 @@ export const CarouselDots = memo(function CarouselDots({ count, activeIndex, onS
                 // Mirrors --brand-gold-bright's value — framer-motion's
                 // animate prop needs a literal color, not a CSS var().
                 width: isActive ? 28 : 8,
-                backgroundColor: isActive ? "#357f0f" : "rgba(255,255,255,.34)",
+                backgroundColor: isActive ? "#4fb82c" : "rgba(255,255,255,.34)",
               }}
               transition={{ duration: 0.25, ease: "easeOut" }}
             />

@@ -216,9 +216,9 @@ export function GameCatalogSection({
                   role="tab"
                   aria-selected={active}
                   onClick={() => setActiveCategory(tab.code || undefined)}
-                  className={`flex min-h-14 shrink-0 items-center gap-2.5 rounded-[14px] border border-transparent px-5 text-base font-semibold text-white transition-colors duration-150 hover:bg-[#00c853] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00c853] ${active ? "!bg-[#00c853] shadow-md" : "bg-[#292929]"}`}
+                  className={`flex min-h-14 shrink-0 items-center gap-2.5 rounded-[14px] border border-transparent px-5 text-base font-semibold transition-colors duration-150 hover:bg-[#4fb82c] hover:text-[#ffffff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4fb82c] ${active ? "!bg-gradient-to-r from-[#7ddc57] to-[#26861a] text-[#ffffff] shadow-[0_0_20px_-4px_#4fb82c]" : "bg-white/10 text-white"}`}
                 >
-                  <Icon className={`size-5.5 shrink-0 ${active ? "text-white" : "text-white/65"}`} aria-hidden="true" />
+                  <Icon className={`size-5.5 shrink-0 ${active ? "text-[#ffffff]" : "text-white/65"}`} aria-hidden="true" />
                   {tab.label}
                 </button>
               )
