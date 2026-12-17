@@ -128,7 +128,7 @@ until one exists.
 ## Provider integration — v2 endpoint set
 
 `gaming-provider.client.ts` calls these, all under `GAMING_PROVIDER_BASE_URL`
-(currently `https://igaming-one-psi.vercel.app/api`), authenticated with
+(currently `https://igaming.nodeyard.sbs/api`), authenticated with
 `Authorization: Bearer ${GAMING_PROVIDER_API_KEY}` on every request:
 
 | Method | Path | Client method |
@@ -340,7 +340,7 @@ integration doc would normally include:
   <details>
   <summary>Original 2026-08-13 finding (kept for history)</summary>
 
-  Confirmed live against `https://igaming-one-psi.vercel.app/api`:
+  Confirmed live against `https://igaming.nodeyard.sbs/api`:
   `POST /v1/sessions/launch` returned `200` with the documented
   `{ game_url, session }` shape for every game/provider tried, but
   `game_url` itself resolved to `https://gator.drakon.casino/game-error` —
