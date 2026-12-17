@@ -27,27 +27,25 @@
      across the whole app in one edit. --brand-gold-bright is the one
      that's actually rendered everywhere; --brand-gold/-dark/-light only
      back the (largely unused) light shadcn theme below.
-     Value is #357f0f, not the source palette's literal #3B8D11 — a ~10%
-     darken, verified (scripts/contrast check, WCAG 2.2 formula) to be the
-     lightest shade of this exact green that still clears 4.5:1 for white
-     text on top of it (raw #3B8D11 only clears ~4.20:1, just under AA) —
-     see button.text on this fill and .text on card/black checks below.
-     Still reads as the same green; not a "random" substitute hue. */
-    --brand-gold: #357f0f;
-    --brand-gold-bright: #357f0f;
-    --brand-gold-dark: color-mix(in srgb, #357f0f 80%, black);
-    --brand-gold-light: color-mix(in srgb, #357f0f 25%, white);
-    --brand-green: #357f0f;
+     Accent fill is green #26861a (white text on it clears ~4.6:1, WCAG AA);
+     --brand-green-text (#7ddc57) is the brighter tint for green text/icons
+     on dark backgrounds. Buttons use a glossy light-to-deep green gradient
+     (see .landing-cta-green / .login-btn-primary). */
+    --brand-gold: #26861a;
+    --brand-gold-bright: #26861a;
+    --brand-gold-dark: color-mix(in srgb, #26861a 78%, #14501a);
+    --brand-gold-light: color-mix(in srgb, #26861a 25%, white);
+    --brand-green: #26861a;
     /* Brighter tint for when green must BE the text/icon color sitting
      directly on a dark bg (e.g. --acc-success-fg, a positive transaction
      amount) rather than a button fill with white text on top — the fill
      shade above (~5:1 vs white-on-it) reads too dark as text-on-black
      itself (~4.2:1 on the darkest navy card, just under AA). This tint
      clears 7–9:1 on every surface tone in this theme. */
-    --brand-green-text: #80b564;
-    --brand-green-soft: color-mix(in srgb, #357f0f 18%, white);
-    --brand-green-dark: color-mix(in srgb, #357f0f 75%, black);
-    --brand-green-deep: color-mix(in srgb, #357f0f 55%, black);
+    --brand-green-text: #7ddc57;
+    --brand-green-soft: color-mix(in srgb, #26861a 18%, white);
+    --brand-green-dark: color-mix(in srgb, #26861a 70%, #14501a);
+    --brand-green-deep: color-mix(in srgb, #26861a 55%, black);
     --brand-white: #ffffff;
     /* Foreground text/icon color for anything sitting on the (green)
      accent fill — was a dark "ink" tone back when the accent was a light
@@ -55,7 +53,7 @@
      (--landing-gold-fg, --sb-accent-gold-fg, and HeroCarousel's few direct
      text-(--brand-ink) usages) is exclusively "text on the accent color",
      so repointing this one variable is safe and complete. */
-    --brand-ink: var(--brand-white);
+    --brand-ink: #ffffff;
     --brand-text: #212529;
     --brand-text-muted: #5b6b60;
 
@@ -68,12 +66,12 @@
      .landing-cta-purple). --brand-purple/-bright/-dark/-deep/-soft are for
      that fill role; --brand-purple-text below is the separate, brighter
      tint for every "purple IS the visible text/icon" case. */
-    --brand-purple: #761386;
-    --brand-purple-bright: #761386;
-    --brand-purple-text: #b47dbc;
-    --brand-purple-dark: color-mix(in srgb, #761386 75%, black);
-    --brand-purple-deep: color-mix(in srgb, #761386 55%, black);
-    --brand-purple-soft: color-mix(in srgb, #761386 18%, white);
+    --brand-purple: #7c3aed;
+    --brand-purple-bright: #7c3aed;
+    --brand-purple-text: #c4b5fd;
+    --brand-purple-dark: color-mix(in srgb, #7c3aed 75%, black);
+    --brand-purple-deep: color-mix(in srgb, #7c3aed 55%, black);
+    --brand-purple-soft: color-mix(in srgb, #7c3aed 18%, white);
 
     /* Login page's floating-game-tile display panel, which relies on
      mix-blend-mode: screen against a dark backdrop to render the tile
@@ -81,8 +79,8 @@
      theme (the "showcase vitrine dark under bright gallery lighting"
      exception), otherwise the tiles would blend to invisible. Snapped to
      the theme's own black/raised-navy pair instead of a bespoke navy. */
-    --brand-showcase-bg-1: #000000;
-    --brand-showcase-bg-2: #021A2A;
+    --brand-showcase-bg-1: #060906;
+    --brand-showcase-bg-2: #0c130c;
 }
 
 /* ---------------------------------------------------------------------
@@ -343,9 +341,9 @@
      three distinct tokens (not two) because several components already
      rely on a subtler in-between step (chips nested inside a card), not
      because the source palette defines three. */
-    --landing-bg-1: #000000;
-    --landing-bg-2: #021A2A;
-    --landing-bg-3: #131C2A;
+    --landing-bg-1: #060906;
+    --landing-bg-2: #0c130c;
+    --landing-bg-3: #131d13;
 
     --landing-text-primary: #FFFFFF;
     --landing-text-secondary: #D6D9E0;
@@ -394,7 +392,8 @@
 .exchlotus-logo {
     width: auto;
     object-fit: contain;
-    filter: drop-shadow(0 0 6px color-mix(in srgb, var(--landing-gold) 18%, transparent));
+    /* Original blue logo, with a soft blue glow. */
+    filter: drop-shadow(0 0 10px rgba(56, 150, 255, 0.35));
 }
 
 /* Flat panel: the base of every card in the landing UI. Elevation reads
@@ -483,9 +482,14 @@
 /* Sign Up CTA — a green gradient pill, the theme's PRIMARY action (same
    treatment as .landing-cta-purple, the secondary/Login action). */
 .landing-cta-green {
-  background: linear-gradient(135deg, var(--brand-green), var(--brand-green-dark));
-  color: #fff;
-  box-shadow: 0 10px 28px -12px color-mix(in srgb, var(--brand-green) 60%, transparent);
+  /* Glossy bevelled green: light yellow-green top-left fading to deep forest
+     green, thin dark border and an inner top highlight — the classic
+     "BET" button look. */
+  background: linear-gradient(160deg, #78d63f 0%, #2f9a1e 48%, #145c10 100%);
+  color: var(--brand-ink);
+  border: 1px solid #0d4a0b;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 45%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 45%), 0 10px 28px -12px color-mix(in srgb, var(--brand-green) 60%, transparent);
   transition: transform 200ms ease, box-shadow 200ms ease, filter 200ms ease;
 }
 .landing-cta-green:hover {
@@ -505,7 +509,10 @@
    (the generic "AI landing page" look). One confident, slow effect reads
    as intentional; five ambient ones read as a template. */
 .login-gaming-bg {
-    background: linear-gradient(135deg, var(--landing-bg-1), var(--landing-bg-2) 48%, var(--landing-bg-1));
+    background:
+        radial-gradient(ellipse 60% 50% at 85% 10%, color-mix(in srgb, var(--brand-green) 28%, transparent), transparent 70%),
+        radial-gradient(ellipse 50% 45% at 8% 92%, color-mix(in srgb, var(--brand-purple) 22%, transparent), transparent 70%),
+        linear-gradient(135deg, var(--landing-bg-1), var(--landing-bg-2) 48%, var(--landing-bg-1));
 }
 
 .login-gaming-bg::before {
@@ -532,31 +539,36 @@
    accent line, not a blurred glow halo. */
 .login-card {
     position: relative;
-    border: 1px solid var(--landing-border-strong);
+    border: 3px solid #3fa52a;
+    border-radius: 28px;
+    box-shadow: 0 0 40px -8px rgb(79 184 44 / 45%), 0 24px 60px -24px rgb(0 0 0 / 80%);
 }
 
 .login-card::before {
     content: "";
     position: absolute;
     inset: 0 0 auto 0;
-    height: 2px;
+    height: 3px;
     border-radius: inherit;
-    background: linear-gradient(90deg, transparent, var(--landing-gold), transparent);
+    background: linear-gradient(90deg, transparent, var(--brand-green-text), transparent);
 }
 
 /* Login form submit buttons — solid, a tight grounded shadow instead of a
    soft color-bleed glow, small lift on hover. */
 .login-btn-primary {
-    background: var(--landing-gold);
-    color: var(--landing-gold-fg);
-    box-shadow: 0 10px 24px -14px rgb(0 0 0 / 45%);
+    background: linear-gradient(160deg, #78d63f 0%, #2f9a1e 48%, #145c10 100%);
+    color: #ffffff;
+    border: 1px solid #0d4a0b;
+    text-shadow: 0 1px 2px rgb(0 0 0 / 45%);
+    letter-spacing: 0.02em;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 45%), 0 12px 28px -12px rgb(79 184 44 / 70%);
     transition: transform 150ms ease, box-shadow 150ms ease, filter 150ms ease;
 }
 
 .login-btn-primary:hover {
-    transform: translateY(-1px);
-    filter: brightness(1.06);
-    box-shadow: 0 14px 28px -14px rgb(0 0 0 / 50%);
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 55%), 0 16px 32px -12px rgb(79 184 44 / 80%);
 }
 
 .login-btn-primary:active {
@@ -572,16 +584,63 @@
    whatever's actually focused inside it — the icon, the input, doesn't
    matter which. */
 .login-input-box {
+    min-height: 54px;
+    border-radius: 14px !important;
     transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
 }
 
-.login-input-box:hover {
-    border-color: var(--landing-border-strong);
+.login-input-box input {
+    font-size: 15px;
+    font-weight: 500;
 }
 
+.login-input-box:hover {
+    border-color: rgb(255 255 255 / 30%) !important;
+    background: rgb(255 255 255 / 9%) !important;
+}
+
+/* Icon + border + soft glow all light up together when the field is active. */
 .login-input-box:focus-within {
-    border-color: color-mix(in srgb, var(--landing-gold) 55%, var(--landing-border-strong));
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--landing-gold) 14%, transparent);
+    border-color: var(--brand-green-text) !important;
+    background: rgb(255 255 255 / 9%) !important;
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand-green-text) 22%, transparent), 0 0 22px -4px color-mix(in srgb, var(--brand-green-text) 55%, transparent);
+}
+
+/* Field icon = a boxed chip on the LEFT edge, split from the text by a
+   divider, with real breathing room before the typed text/number so the two
+   never feel stuck together. (+91 / the number / the password stay to its
+   right; the show/hide-password button stays at the far right.) */
+.login-input-box {
+    overflow: hidden;
+    padding-left: 0 !important;
+    padding-right: 12px !important;
+    gap: 16px !important;
+}
+
+.login-input-box > svg {
+    box-sizing: content-box;
+    width: 20px !important;
+    height: 20px !important;
+    padding: 15px 16px;
+    margin-right: 2px;
+    border-right: 2px solid rgb(255 255 255 / 16%);
+    background: rgb(255 255 255 / 7%);
+    color: var(--landing-text-secondary) !important;
+    transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease;
+}
+
+.login-input-box:focus-within > svg {
+    color: #ffffff !important;
+    background: color-mix(in srgb, var(--brand-green) 70%, transparent);
+    border-right-color: var(--brand-green-text);
+}
+
+/* Browser autofill otherwise paints a pale yellow/white box over the dark field. */
+.login-input-box input:-webkit-autofill {
+    -webkit-text-fill-color: #fff;
+    caret-color: #fff;
+    transition: background-color 9999s ease-out 0s;
+    box-shadow: 0 0 0 1000px #131d13 inset;
 }
 
 /* Small icon-in-a-box buttons on the auth card (e.g. the password

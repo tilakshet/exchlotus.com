@@ -8,7 +8,7 @@ interface CarouselNavigationProps {
 }
 
 const navButton =
-  "absolute top-1/2 z-20 hidden size-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-white/10 text-white opacity-0 shadow-[0_0_32px_-10px_rgba(232,199,102,.9)] backdrop-blur-xl transition duration-200 hover:border-(--brand-gold-bright)/70 hover:bg-(--brand-gold-bright)/20 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-(--brand-gold-bright) md:flex group-hover:opacity-100"
+  "absolute top-1/2 z-20 hidden size-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-white/10 text-white opacity-0 shadow-[0_0_32px_-10px_rgba(79,184,44,.9)] backdrop-blur-xl transition duration-200 hover:border-(--brand-gold-bright)/70 hover:bg-(--brand-gold-bright)/20 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-(--brand-gold-bright) md:flex group-hover:opacity-100"
 
 export const CarouselNavigation = memo(function CarouselNavigation({ onPrevious, onNext }: CarouselNavigationProps) {
   return (

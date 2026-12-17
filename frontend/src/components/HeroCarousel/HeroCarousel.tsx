@@ -35,7 +35,7 @@ export const HeroCarousel = memo(function HeroCarousel({ compact = false }: { co
 
   useEffect(() => {
     if (!sectionNode) return
-    const observer = new IntersectionObserver(([entry]) => setIsInView(entry?.isIntersecting ?? false), { threshold: 0.35 })
+    const observer = new IntersectionObserver(([entry]) => setIsInView(entry?.isIntersecting ?? false), { threshold: 0.1 })
     observer.observe(sectionNode)
     return () => observer.disconnect()
   }, [sectionNode])
@@ -105,7 +105,7 @@ export const HeroCarousel = memo(function HeroCarousel({ compact = false }: { co
     // logo grows) with a small breathing gap — was pt-40 (160px), roughly
     // double the header's actual height, which is what left the large empty
     // gap between the header and the carousel.
-    <section ref={setSectionNode} className={`w-full px-4 sm:px-6 lg:px-8 ${compact ? "" : "pt-20 sm:pt-24"}`} aria-label="Featured games">
+    <section ref={setSectionNode} className={`w-full px-4 sm:px-6 lg:px-8 ${compact ? "" : "pt-24 sm:pt-28"}`} aria-label="Featured games">
       <div
         tabIndex={0}
         // Box is sized to the banner art's own ~2.69:1 aspect ratio
@@ -120,7 +120,7 @@ export const HeroCarousel = memo(function HeroCarousel({ compact = false }: { co
         // leaving a blank gap on the right. w-full forces width to stay
         // 100% of the parent regardless; object-cover then crops the image
         // (not the box) to fit.
-        className="group relative aspect-[1926/716] max-h-[520px] w-full overflow-hidden rounded-[24px] border border-white/[.08] bg-(--brand-showcase-bg-1) shadow-[0_34px_100px_-52px_rgba(0,0,0,.92)] outline-none focus-visible:ring-2 focus-visible:ring-(--brand-gold-bright)"
+        className="group relative mx-auto aspect-[1926/716] w-full max-w-[1700px] overflow-hidden rounded-[24px] border border-white/[.08] bg-(--brand-showcase-bg-1) shadow-[0_34px_100px_-52px_rgba(0,0,0,.92)] outline-none focus-visible:ring-2 focus-visible:ring-(--brand-gold-bright)"
         {...carousel.handlers}
       >
         {banners.map((banner, index) => (

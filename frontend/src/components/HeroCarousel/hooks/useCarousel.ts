@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
-import type { KeyboardEvent, TouchEvent } from "react"
+import type { FocusEvent, KeyboardEvent, TouchEvent } from "react"
 
 interface CarouselOptions {
   count: number
@@ -9,7 +9,12 @@ interface CarouselOptions {
 
 export function useCarousel({ count, intervalMs = 5000, enabled = true }: CarouselOptions) {
   const [activeIndex, setActiveIndex] = useState(0)
-  const [isPaused, setIsPaused] = useState(false)
+  // Hover and keyboard-focus are tracked separately. A mouse click that merely
+  // leaves focus on a slide/dot/arrow must NOT keep the carousel paused
+  // forever — only genuine keyboard focus (:focus-visible) pauses it.
+  const [isHovered, setIsHovered] = useState(false)
+  const [isKeyboardFocused, setIsKeyboardFocused] = useState(false)
+  const isPaused = isHovered || isKeyboardFocused
   const touchStartX = useRef<number | null>(null)
 
   const goTo = useCallback(
@@ -37,11 +42,15 @@ export function useCarousel({ count, intervalMs = 5000, enabled = true }: Carous
 
   const handlers = useMemo(
     () => ({
-      onMouseEnter: () => setIsPaused(true),
-      onMouseLeave: () => setIsPaused(false),
-      onFocus: () => setIsPaused(true),
-      onBlur: () => setIsPaused(false),
+      onMouseEnter: () => setIsHovered(true),
+      onMouseLeave: () => setIsHovered(false),
+      onFocus: (event: FocusEvent) => {
+        const target = event.target as HTMLElement
+        if (target.matches?.(":focus-visible")) setIsKeyboardFocused(true)
+      },
+      onBlur: () => setIsKeyboardFocused(false),
       onTouchStart: (event: TouchEvent) => {
+        setIsHovered(false)
         touchStartX.current = event.touches[0]?.clientX ?? null
       },
       onTouchEnd: (event: TouchEvent) => {

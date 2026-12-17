@@ -7,3 +7,6 @@ deploy/certbot/www/
 # never meant to be committed. The live DB is seeded via scp + psql
 # directly (see docs/deployment.md), not through git.
 backend/data/
+
+# Local-only compose overrides (e.g. dev DB port)
+docker-compose.override.yml

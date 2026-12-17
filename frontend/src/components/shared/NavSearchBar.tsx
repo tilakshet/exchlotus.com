@@ -25,7 +25,7 @@ export function NavSearchBar() {
     <form
       role="search"
       onSubmit={handleSubmit}
-      className="hidden min-w-0 max-w-56 flex-1 items-center gap-2 rounded-(--landing-radius-full) border border-(--landing-border) bg-(--landing-bg-2) px-3.5 py-2 text-(--landing-text-primary) focus-within:border-(--landing-gold) lg:flex"
+      className="hidden min-w-0 max-w-72 flex-1 items-center gap-2 rounded-(--landing-radius-full) border border-white/20 bg-white/8 px-3.5 py-2 text-(--landing-text-primary) shadow-[inset_0_1px_0_rgba(255,255,255,.12)] backdrop-blur transition-all focus-within:border-(--landing-gold-text) focus-within:shadow-[0_0_20px_-4px_rgba(125,220,87,.6)] lg:flex"
     >
       <Search className="size-5 shrink-0 text-(--landing-text-secondary)" aria-hidden="true" />
       <label htmlFor="nav-search" className="sr-only">

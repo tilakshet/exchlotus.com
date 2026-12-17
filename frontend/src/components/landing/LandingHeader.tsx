@@ -31,19 +31,21 @@ export function LandingHeader() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 border-b backdrop-blur-xl transition-all duration-300 ${
+      className={`fixed inset-x-2 top-2 z-50 rounded-[28px] border-[3px] backdrop-blur-xl transition-all duration-300 sm:inset-x-3 ${
         scrolled
-          ? "bg-(--landing-bg-1) border-(--landing-border-strong) shadow-[0_4px_28px_rgb(0_0_0/45%)]"
-          : "bg-[color-mix(in_srgb,var(--landing-bg-1)_68%,transparent)] border-(--landing-border)"
+          ? "bg-(--landing-bg-1) border-[#3fa52a] shadow-[0_4px_28px_rgb(0_0_0/45%)]"
+          : "bg-[color-mix(in_srgb,var(--landing-bg-1)_68%,transparent)] border-[#3fa52a]"
       }`}
     >
-      <div className="flex items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
-        <a
-          href="#hero"
+      <div className="flex items-center justify-between gap-4 px-4 py-2 sm:px-6 lg:px-8">
+        <Link
+          to="/"
+          aria-label="exchlotus home"
+          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
           className="group rounded-sm px-1 outline-none transition-transform duration-200 hover:scale-[1.03] focus-visible:ring-2 focus-visible:ring-(--landing-gold)"
         >
-          <Logo heightClass="h-12 sm:h-16" />
-        </a>
+          <Logo heightClass="h-14 sm:h-[72px]" />
+        </Link>
 
         <div className="ml-auto flex min-w-0 items-center justify-end gap-3">
           <NavSearchBar />

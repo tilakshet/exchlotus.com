@@ -3,7 +3,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { Check, Eye, EyeOff, Lock, Phone, Ticket, X } from "lucide-react";
+import { Check, Eye, EyeOff, Lock, Phone, Ticket, User, X } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import * as authApi from "@/api/auth.api";
 import { ApiError, friendlyErrorMessage } from "@/api/api-error";
@@ -138,6 +138,13 @@ function LoginPage() {
     navigate({ to: "/login", search: (prev) => ({ ...prev, view: next }), replace: true });
   }
 
+  const taglineByView: Record<View, string> = {
+    login: "Welcome back — your games are waiting.",
+    register: "Create your account in under a minute and start playing.",
+    forgot: "Enter your number and we'll help you get back in.",
+    reset: "Choose a new password for your account.",
+  };
+
   const titleByView: Record<View, string> = {
     login: "Login",
     register: "Sign Up",
@@ -165,11 +172,19 @@ function LoginPage() {
           </div>
 
           <h1
-            className="mt-7 text-3xl font-black tracking-tight"
+            className="mt-7 text-4xl font-black tracking-tight"
             style={{ color: "var(--landing-text-primary)" }}
           >
             {titleByView[view]}
           </h1>
+          <span
+            aria-hidden="true"
+            className="mt-2 block h-1 w-16 rounded-full"
+            style={{ background: "linear-gradient(90deg, var(--brand-green-text), transparent)" }}
+          />
+          <p className="mt-3 text-sm" style={{ color: "var(--landing-text-secondary)" }}>
+            {taglineByView[view]}
+          </p>
           {redirect && view === "login" && !suspended && !idle && !sessionRevoked && (
             <p
               className="mt-1.5 text-xs"
@@ -377,8 +392,8 @@ function FormError({ message }: { message: string | null }) {
 /** Solid, flat input surface — no glass/blur. */
 function inputBoxStyle() {
   return {
-    background: "var(--landing-bg-2)",
-    border: "1px solid var(--landing-border)",
+    background: "rgb(255 255 255 / 6%)",
+    border: "2px solid rgb(255 255 255 / 16%)",
   };
 }
 
@@ -415,17 +430,11 @@ function PhoneField({
           style={{ color: "var(--landing-text-muted)" }}
           aria-hidden="true"
         />
-        <span
-          className="text-sm font-semibold"
-          style={{ color: "var(--landing-text-primary)" }}
-        >
-          +91
-        </span>
         <input
           id={id}
           type="tel"
           inputMode="numeric"
-          placeholder="98765 43210"
+          placeholder="Enter 10-digit mobile number"
           aria-invalid={!!error}
           readOnly={readOnly}
           className="w-full bg-transparent py-3 text-sm outline-none placeholder:text-(--landing-text-muted) read-only:opacity-70"
@@ -787,6 +796,11 @@ function RegisterForm({ onSuccess, initialReferralCode }: { onSuccess: () => voi
           className="login-input-box flex items-center gap-2 rounded-(--landing-radius-sm) px-3"
           style={inputBoxStyle()}
         >
+          <User
+            className="size-4.5 shrink-0"
+            style={{ color: "var(--landing-text-muted)" }}
+            aria-hidden="true"
+          />
           <input
             id="signup-username"
             type="text"
