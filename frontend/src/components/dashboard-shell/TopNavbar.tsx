@@ -27,7 +27,7 @@ export function TopNavbar() {
     const { isAuthenticated } = useAuth()
 
     return (
-        <header className="sticky top-2 z-40 mx-2 mt-2 flex flex-wrap items-center gap-4 rounded-[28px] border-[3px] border-[#3fa52a] bg-gradient-to-r from-[#0d2a0d] via-[#0c130c] to-[#0d2a0d] px-4 py-2 text-(--landing-text-primary) shadow-[0_4px_28px_rgb(0_0_0/35%)] backdrop-blur-xl after:pointer-events-none after:absolute after:inset-x-10 after:bottom-0 after:h-0.5 after:rounded-full after:bg-gradient-to-r after:from-(--brand-green) after:via-(--brand-purple) after:to-(--brand-green) sm:mx-3 sm:px-6">
+        <header className="sticky top-2 z-40 mx-2 mt-2 flex flex-wrap items-center gap-4 rounded-[28px] bg-gradient-to-r from-[#0d2a0d] via-[#0c130c] to-[#0d2a0d] px-4 py-2 text-(--landing-text-primary) shadow-[0_4px_28px_rgb(0_0_0/35%)] backdrop-blur-xl after:pointer-events-none after:absolute after:inset-x-10 after:bottom-0 after:h-0.5 after:rounded-full after:bg-gradient-to-r after:from-(--brand-green) after:via-(--brand-purple) after:to-(--brand-green) sm:mx-3 sm:px-6">
             <Link
                 to={isAuthenticated ? "/dashboard" : "/"}
                 className="rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-(--landing-gold)"
