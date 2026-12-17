@@ -49,7 +49,7 @@ export function LandingSidebar() {
   return (
     <nav
       aria-label="Main"
-      className="fixed top-[104px] left-2 bottom-3 z-40 hidden w-20 flex-col gap-1 overflow-y-auto rounded-[36px] border-[3px] border-[#3fa52a] shadow-[0_0_36px_-10px_rgba(79,184,44,.22)] bg-gradient-to-b from-[#0d2a0d] via-[#0c130c] to-[#060906] px-2 py-5 scrollbar-none lg:flex"
+      className="fixed top-[104px] left-2 bottom-3 z-40 hidden w-20 flex-col gap-1 overflow-y-auto rounded-[36px] border-[3px] border-white/35 shadow-[0_0_18px_rgb(255_255_255/18%),0_4px_28px_rgb(0_0_0/55%)] bg-gradient-to-b from-[#0d2a0d] via-[#0c130c] to-[#060906] px-2 py-5 scrollbar-none lg:flex"
     >
       {DASHBOARD_NAV_ITEMS.map((item) => (
         <NavRow key={item.id} item={item} />

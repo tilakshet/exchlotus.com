@@ -33,8 +33,8 @@ export function LandingHeader() {
     <header
       className={`fixed inset-x-2 top-2 z-50 rounded-[28px] border-[3px] backdrop-blur-xl transition-all duration-300 sm:inset-x-3 ${
         scrolled
-          ? "bg-(--landing-bg-1) border-[#3fa52a] shadow-[0_4px_28px_rgb(0_0_0/45%)]"
-          : "bg-[color-mix(in_srgb,var(--landing-bg-1)_68%,transparent)] border-[#3fa52a]"
+          ? "bg-(--landing-bg-1) border-transparent shadow-[0_4px_28px_rgb(0_0_0/45%)]"
+          : "bg-[color-mix(in_srgb,var(--landing-bg-1)_68%,transparent)] border-transparent"
       }`}
     >
       <div className="flex items-center justify-between gap-4 px-4 py-2 sm:px-6 lg:px-8">
