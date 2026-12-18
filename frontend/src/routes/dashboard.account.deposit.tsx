@@ -7,6 +7,7 @@ import { CreditCard, IndianRupee, QrCode } from "lucide-react"
 import { useCreateDepositOrder } from "@/hooks/useWallet"
 import { ApiError, friendlyErrorMessage } from "@/api/api-error"
 import { ComingSoon } from "@/features/account/ComingSoon"
+import { UpiPaymentPanel } from "@/features/account/UpiPaymentPanel"
 import { StepHeading } from "@/features/account/StepHeading"
 import { formatInr } from "@/lib/utils"
 
@@ -38,6 +39,8 @@ function DepositPage() {
   const { status } = Route.useSearch()
   const deposit = useCreateDepositOrder()
   const [couponMessage, setCouponMessage] = useState<string | null>(null)
+  // Set when the gateway returns a raw `upi://` intent link instead of a hosted page.
+  const [upiIntent, setUpiIntent] = useState<{ url: string; amount: number } | null>(null)
 
   const {
     register,
@@ -53,11 +56,22 @@ function DepositPage() {
   async function onSubmit(values: DepositValues) {
     try {
       const order = await deposit.mutateAsync(values.amount)
-      // Verapay returns a hosted checkout URL. Only the verified backend callback credits the wallet.
-      window.location.href = order.paymentUrl
+      // A `upi://` intent link has no page to open: show our own checkout (QR on
+      // desktop, UPI app buttons on mobile). A hosted https URL is opened as-is.
+      // Either way only the verified backend callback credits the wallet.
+      if (/^upi:/i.test(order.paymentUrl)) setUpiIntent({ url: order.paymentUrl, amount: values.amount })
+      else window.location.href = order.paymentUrl
     } catch {
       // Surfaced via deposit.isError/deposit.error below.
     }
+  }
+
+  if (upiIntent) {
+    return (
+      <div className="flex flex-col gap-4">
+        <UpiPaymentPanel paymentUrl={upiIntent.url} amount={upiIntent.amount} onCancel={() => setUpiIntent(null)} />
+      </div>
+    )
   }
 
   return (
