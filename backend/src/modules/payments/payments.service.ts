@@ -8,7 +8,13 @@ import { checkFirstDepositReferralBonus, evaluateQualificationForPlayer } from "
 // are never returned to the browser. Other gateway clients remain available.
 import { createVerapayPayin } from "./gateway/verapay.client"
 
-class PaymentError extends Error {}
+/** A deposit failure with a message that is safe to show the player (no gateway internals). */
+export class PaymentError extends Error {
+  constructor(readonly code: "PLAYER_NOT_FOUND" | "PHONE_REQUIRED", message: string) {
+    super(message)
+    this.name = "PaymentError"
+  }
+}
 
 // PaymentOrder.id (a hyphenated UUID) can't be sent to Oro as-is: their live
 // /payin/data endpoint validates order_id as `digits_between:1,25` — numeric
@@ -39,10 +45,10 @@ function fromStrippedUuid(stripped: string): string {
 export async function createDepositOrder(playerExternalId: string, amount: number) {
   const player = await prisma.player.findUnique({ where: { externalId: playerExternalId } })
   if (!player) {
-    throw new PaymentError(`No player found for externalId ${playerExternalId}`)
+    throw new PaymentError("PLAYER_NOT_FOUND", "We couldn't find your account. Please log in again.")
   }
   if (!player.phone) {
-    throw new PaymentError("A phone number is required on the account before depositing")
+    throw new PaymentError("PHONE_REQUIRED", "Please add a mobile number to your account before depositing.")
   }
 
   const order = await prisma.paymentOrder.create({
