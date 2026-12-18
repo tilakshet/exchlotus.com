@@ -42,6 +42,22 @@ export function buildIOSAppLinks(paymentUrl: string): { name: string; url: strin
   return IOS_UPI_APPS.map(({ name, scheme }) => ({ name, url: query ? `${scheme}?${query}` : scheme }))
 }
 
+/**
+ * Android can target one specific app with an `intent://` URI naming its
+ * package; if that app isn't installed Chrome simply ignores the tap, so the
+ * generic "Open UPI App" chooser stays available below as a fallback.
+ */
+const ANDROID_UPI_APPS = [
+  { name: "GPay", pkg: "com.google.android.apps.nbu.paisa.user" },
+  { name: "PhonePe", pkg: "com.phonepe.app" },
+  { name: "Paytm", pkg: "net.one97.paytm" },
+] as const
+
+export function buildAndroidAppLinks(paymentUrl: string): { name: string; url: string }[] {
+  const query = paymentUrl.split("?")[1] ?? ""
+  return ANDROID_UPI_APPS.map(({ name, pkg }) => ({ name, url: `intent://pay?${query}#Intent;scheme=upi;package=${pkg};end` }))
+}
+
 const IOS_APP_ATTEMPT_TIMEOUT_MS = 1200
 
 /**
@@ -100,6 +116,7 @@ export function UpiPaymentPanel({ paymentUrl, amount, onCancel }: { paymentUrl: 
   const onAndroid = isAndroid()
   const isMobile = onIOS || onAndroid
   const iosAppLinks = onIOS ? buildIOSAppLinks(paymentUrl) : []
+  const androidAppLinks = onAndroid ? buildAndroidAppLinks(paymentUrl) : []
 
   useEffect(() => {
     // QR is desktop-only UI (see doc comment above) — skip generating it on
@@ -167,13 +184,27 @@ export function UpiPaymentPanel({ paymentUrl, amount, onCancel }: { paymentUrl: 
         </div>
       ) : (
         onAndroid && (
-          <a
-            href={paymentUrl}
-            className="flex h-12 w-full items-center justify-center rounded-[var(--acc-radius-md)] px-8 text-base font-bold outline-none transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-[color:var(--acc-accent)] sm:w-auto"
-            style={{ background: "var(--acc-accent)", color: "var(--acc-accent-fg)" }}
-          >
-            Open UPI App
-          </a>
+          <div className="flex w-full flex-col gap-2.5">
+            <div className="grid grid-cols-3 gap-2">
+              {androidAppLinks.map(({ name, url }) => (
+                <a
+                  key={name}
+                  href={url}
+                  className="flex h-11 items-center justify-center rounded-[var(--acc-radius-md)] px-2 text-sm font-bold outline-none transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-[color:var(--acc-accent)]"
+                  style={{ background: "var(--acc-accent)", color: "var(--acc-accent-fg)" }}
+                >
+                  {name}
+                </a>
+              ))}
+            </div>
+            <a
+              href={paymentUrl}
+              className="flex h-12 w-full items-center justify-center rounded-[var(--acc-radius-md)] border px-8 text-base font-bold outline-none transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-[color:var(--acc-accent)]"
+              style={{ borderColor: "var(--acc-accent)", color: "var(--acc-text-primary)" }}
+            >
+              Other UPI App
+            </a>
+          </div>
         )
       )}
 
