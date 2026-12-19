@@ -3,7 +3,7 @@ import { Server as SocketIoServer } from "socket.io"
 import { createAdapter } from "@socket.io/redis-adapter"
 import { verifyAccessToken } from "../modules/auth/token.util"
 import { appEvents } from "../lib/events"
-import { redis } from "../lib/redis"
+import { redis, closeRedisClient } from "../lib/redis"
 import { env } from "../lib/env"
 import { logger } from "../lib/logger"
 
@@ -28,7 +28,20 @@ import { logger } from "../lib/logger"
  * — see README "Not yet done". Rather than emit synthetic data on them,
  * they simply aren't emitted until a real feature produces real events.
  */
-export function createSocketServer(httpServer: HttpServer) {
+export interface SocketServerHandle {
+  io: SocketIoServer
+  /**
+   * Disconnects every client and stops the Socket.IO engine. Clients see a
+   * normal transport close and reconnect on their own (to the new instance
+   * during a deploy). Socket.IO also asks the shared HTTP server to close,
+   * which is harmless when shutdown has already done so.
+   */
+  closeConnections(): Promise<void>
+  /** Closes the three dedicated Redis connections (adapter pub/sub + notifications subscriber). Call after closeConnections(). */
+  closeRedis(): Promise<void>
+}
+
+export function createSocketServer(httpServer: HttpServer): SocketServerHandle {
   const io = new SocketIoServer(httpServer, {
     cors: { origin: env.CORS_ORIGIN ? env.CORS_ORIGIN.split(",") : true, credentials: true },
   })
@@ -112,7 +125,13 @@ export function createSocketServer(httpServer: HttpServer) {
     }
   })
 
-  return io
+  return {
+    io,
+    closeConnections: () => io.close(),
+    closeRedis: async () => {
+      await Promise.all([closeRedisClient(pubClient), closeRedisClient(subClient), closeRedisClient(subscriber)])
+    },
+  }
 }
 
 function playerRoom(externalId: string) {

@@ -3,6 +3,9 @@ import { env } from "./lib/env"
 import { logger } from "./lib/logger"
 import { createApp } from "./app"
 import { createSocketServer } from "./socket/socket.server"
+import { redis, closeRedisClient } from "./lib/redis"
+import { prisma } from "./lib/prisma"
+import { registerGracefulShutdown } from "./lib/shutdown"
 import { startMockProviderServer } from "./mocks/gaming-provider-mock.server"
 
 // Every Redis-touching path in this app is deliberately built to degrade,
@@ -25,7 +28,22 @@ if (env.GAMING_PROVIDER_BASE_URL.includes("127.0.0.1") || env.GAMING_PROVIDER_BA
 
 const app = createApp()
 const httpServer = createServer(app)
-createSocketServer(httpServer)
+const socketServer = createSocketServer(httpServer)
+
+// SIGTERM is what `docker stop` / a compose recreate sends. Without a handler
+// the process is killed at the grace-period deadline with Redis and Postgres
+// connections still open and in-flight requests (payments, provider webhooks)
+// cut off mid-response.
+registerGracefulShutdown({
+  httpServer,
+  timeoutMs: env.SHUTDOWN_TIMEOUT_MS,
+  duringDrain: [{ name: "socket.io", run: () => socketServer.closeConnections() }],
+  afterDrain: [
+    { name: "socket-redis", run: () => socketServer.closeRedis() },
+    { name: "redis", run: () => closeRedisClient(redis) },
+    { name: "prisma", run: () => prisma.$disconnect() },
+  ],
+})
 
 httpServer.listen(env.PORT, () => {
   logger.info(`exchlotus backend (HTTP + Socket.IO) listening on http://127.0.0.1:${env.PORT}`)
