@@ -86,13 +86,19 @@ Edit all three:
 ```bash
 chmod +x deploy/init-letsencrypt.sh
 ./deploy/init-letsencrypt.sh
-docker compose --env-file .env.production -f docker-compose.prod.yml up -d --build
+COMPOSE="docker compose --env-file .env.production -f docker-compose.prod.yml"
+$COMPOSE up -d postgres redis
+$COMPOSE build backend
+# Migrations are no longer run when the backend starts — apply them explicitly:
+$COMPOSE --profile migrate run --rm -T --no-deps migrate
+$COMPOSE up -d --build
 ```
 
-The backend runs `prisma migrate deploy` automatically on every start (see
-`backend/docker-entrypoint.sh`) — this applies the schema for BOTH apps,
-since they share one migration history (see `backend/prisma/schema.prisma`'s
-admin models). Visit `https://yourdomain.com` to confirm the player app.
+The `migrate` service runs `prisma migrate deploy` from the same image as the
+backend. It applies the schema for BOTH apps, since they share one migration
+history (see `backend/prisma/schema.prisma`'s admin models). The deploy
+workflow runs it automatically once per release (see "Deploys and
+migrations" below). Visit `https://yourdomain.com` to confirm the player app.
 
 **7. Seed admin roles/permissions and the first Super Admin:**
 
@@ -129,6 +135,59 @@ variables → Actions:
 
 Once these are set, merging to `main` runs `git pull` + rebuilds/restarts
 the changed containers on the VPS automatically.
+
+## Deploys and migrations
+
+`.github/workflows/deploy.yml` deploys in this order, and any failure stops
+the deploy before the next step (the previous images are tagged for rollback):
+
+1. Database backup (`pg_dump`).
+2. Work out which images changed since the last deploy; only those are built,
+   one at a time, **before** any running container is touched.
+3. Apply database migrations once (`migrate` service). Only when the backend
+   image changed.
+4. Replace `backend`, then `admin-backend`, then `frontend`, each health-checked.
+   PostgreSQL and Redis are never restarted and `docker compose down` is never used.
+
+**Migrations run while the previous release is still serving traffic**, so each
+migration must work with both the old and the new code:
+
+- Add tables/columns as nullable or with a default. Don't make an existing
+  column `NOT NULL` or change its type in the same release.
+- Don't drop or rename a column/table in the release that stops using it. Ship
+  the code first; drop it in a later release.
+- Migrations are never rolled back automatically. A rollback restores the
+  previous *application* images only; the database stays at the new schema,
+  which is why the rules above matter. The pre-deploy backup is the escape hatch.
+
+### Graceful shutdown
+
+Both backends handle `SIGTERM`/`SIGINT`: they stop accepting connections, let
+in-flight requests finish, close Socket.IO clients (they reconnect to the new
+container), then close Redis and Prisma. `SHUTDOWN_TIMEOUT_MS` (default 20000)
+bounds the whole sequence and must stay below the containers' 30s
+`stop_grace_period`. Requests still open when the drain budget (60% of the
+timeout) runs out are closed forcefully.
+
+The nginx edge re-resolves `backend`/`admin-backend` every 5s, so a recreated
+backend is picked up without restarting the frontend container.
+
+### What "zero downtime" means here
+
+This is a single VPS where each service is one container with a fixed name,
+and CloudPanel proxies to a single published port. A backend deploy therefore
+**stops the old container and starts the new one**: API requests during that
+window (typically 5–20s until the health check passes) get `502`, and
+Socket.IO clients reconnect automatically. Graceful shutdown makes sure nothing
+in flight is cut off, but it does not remove the window. Frontend-only deploys
+have no such window beyond nginx's own restart.
+
+True zero downtime needs two backend instances running side by side with the
+edge switching between them (blue/green or replicas behind a load balancer).
+That means doubling backend RAM during deploys and routing changes in the
+edge/CloudPanel setup, so it is not enabled. Prerequisites that are already in
+place: stateless backends, the Redis Socket.IO adapter, and DNS re-resolution in
+nginx.
 
 ## Local dev against the shared backend
 

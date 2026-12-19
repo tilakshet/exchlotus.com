@@ -30,7 +30,14 @@ services:
 
   backend:
     build: ./backend
+    # Explicit (it equals compose's default `<project>-<service>` name) so the
+    # `migrate` service below can run the very same image without a second
+    # build, and so deploy.yml's rollback tags keep pointing at it.
+    image: exchlotus-prod-backend
     restart: unless-stopped
+    # Time for the graceful shutdown in src/lib/shutdown.ts (SHUTDOWN_TIMEOUT_MS,
+    # default 20s) to finish before Docker sends SIGKILL. Compose's default is 10s.
+    stop_grace_period: 30s
     env_file:
       - backend/.env.production
     volumes:
@@ -45,19 +52,33 @@ services:
         condition: service_healthy
       redis:
         condition: service_healthy
-    # docker-entrypoint.sh runs `prisma migrate deploy` before starting the
-    # server, so /health only becomes reachable once migrations have
-    # actually finished — admin-backend depending on service_healthy
-    # (below) closes the race where it could otherwise start querying
-    # columns a still-running migration hasn't added yet. Plain `node -e`
-    # rather than curl/wget: the alpine base image has neither installed,
-    # and Node itself is always present.
+    # Migrations are NOT run on startup any more — deploy.yml applies them
+    # once via the `migrate` service before replacing any container. Plain
+    # `node -e` rather than curl/wget: the alpine base image has neither
+    # installed, and Node itself is always present.
     healthcheck:
       test: ["CMD", "node", "-e", "require('http').get('http://127.0.0.1:4000/health', r => process.exit(r.statusCode === 200 ? 0 : 1)).on('error', () => process.exit(1))"]
       interval: 5s
       timeout: 5s
       retries: 20
       start_period: 10s
+
+  # One-off migration job, never started by `up`. deploy.yml runs it once per
+  # deployment, before the application containers are replaced:
+  #   docker compose --env-file .env.production -f docker-compose.prod.yml \
+  #     --profile migrate run --rm -T --no-deps migrate
+  # Same image as `backend`; `migrate deploy` only applies pending migrations.
+  migrate:
+    image: exchlotus-prod-backend
+    pull_policy: never
+    profiles: ["migrate"]
+    restart: "no"
+    env_file:
+      - backend/.env.production
+    command: ["npx", "prisma", "migrate", "deploy"]
+    depends_on:
+      postgres:
+        condition: service_healthy
 
   # Separate app, separate auth/RBAC, separate deployable — but shares this
   # same PostgreSQL as source of truth (see admin/backend/README and the
@@ -69,6 +90,7 @@ services:
       context: .
       dockerfile: admin/backend/Dockerfile
     restart: unless-stopped
+    stop_grace_period: 30s
     env_file:
       - admin/backend/.env.production
     volumes:

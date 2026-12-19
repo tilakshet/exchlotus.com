@@ -17,11 +17,21 @@ limit_req_zone $exchlotus_client_ip zone=admin_api_general:10m rate=20r/s;
 limit_req_zone $exchlotus_client_ip zone=admin_api_auth:10m rate=5r/s;
 limit_req_status 429;
 
+# Re-resolve the backend service names while running (Docker's embedded DNS).
+# A literal hostname in proxy_pass is resolved ONCE, at nginx start, so after
+# `backend` is recreated (new container IP) a still-running frontend would
+# keep sending traffic to the dead address and return 502 until it was
+# restarted. Using a variable in proxy_pass makes nginx honour this resolver
+# and pick up the new IP within `valid`. It also lets nginx start while a
+# backend is briefly down instead of failing with "host not found".
+resolver 127.0.0.11 valid=5s ipv6=off;
+
 
 
 server {
     listen 80;
     server_name ${DOMAIN} www.${DOMAIN};
+    set $backend_upstream http://backend:4000;
     add_header X-Frame-Options "DENY" always;
     add_header X-Content-Type-Options "nosniff" always;
     add_header Referrer-Policy "strict-origin-when-cross-origin" always;
@@ -36,7 +46,7 @@ server {
     # mirroring the apiLimiter exemption in app.ts (a per-IP cap would drop
     # legitimate callbacks from the gaming provider's own infrastructure).
     location /api/gaming_webhook {
-        proxy_pass http://backend:4000;
+        proxy_pass $backend_upstream;
         proxy_set_header Host $host;
         proxy_set_header X-Real-IP $http_x_real_ip;
         proxy_set_header X-Forwarded-For $http_x_real_ip;
@@ -48,7 +58,7 @@ server {
     # but keeping it above the general block here is the readable ordering.
     location /api/auth/ {
         limit_req zone=api_auth burst=10 nodelay;
-        proxy_pass http://backend:4000;
+        proxy_pass $backend_upstream;
         proxy_set_header Host $host;
         proxy_set_header X-Real-IP $http_x_real_ip;
         proxy_set_header X-Forwarded-For $http_x_real_ip;
@@ -65,7 +75,7 @@ server {
         # nothing for the fast paths.
         proxy_read_timeout 300s;
         proxy_send_timeout 300s;
-        proxy_pass http://backend:4000;
+        proxy_pass $backend_upstream;
         proxy_set_header Host $host;
         proxy_set_header X-Real-IP $http_x_real_ip;
         proxy_set_header X-Forwarded-For $http_x_real_ip;
@@ -73,7 +83,7 @@ server {
     }
 
     location /socket.io/ {
-        proxy_pass http://backend:4000;
+        proxy_pass $backend_upstream;
         proxy_http_version 1.1;
         proxy_set_header Upgrade $http_upgrade;
         proxy_set_header Connection "upgrade";
@@ -100,6 +110,7 @@ server {
 server {
     listen 80;
     server_name admin.${DOMAIN};
+    set $admin_upstream http://admin-backend:4600;
     add_header X-Frame-Options "DENY" always;
     add_header X-Content-Type-Options "nosniff" always;
     add_header Referrer-Policy "strict-origin-when-cross-origin" always;
@@ -115,7 +126,7 @@ server {
 
     location /admin-api/auth/ {
         limit_req zone=admin_api_auth burst=10 nodelay;
-        proxy_pass http://admin-backend:4600;
+        proxy_pass $admin_upstream;
         proxy_set_header Host $host;
         proxy_set_header X-Real-IP $http_x_real_ip;
         proxy_set_header X-Forwarded-For $http_x_real_ip;
@@ -130,7 +141,7 @@ server {
         # mid-stream. Same override as /api/'s catalog-sync exception above.
         proxy_read_timeout 300s;
         proxy_send_timeout 300s;
-        proxy_pass http://admin-backend:4600;
+        proxy_pass $admin_upstream;
         proxy_set_header Host $host;
         proxy_set_header X-Real-IP $http_x_real_ip;
         proxy_set_header X-Forwarded-For $http_x_real_ip;
