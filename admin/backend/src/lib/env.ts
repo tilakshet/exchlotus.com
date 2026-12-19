@@ -7,6 +7,9 @@ const envSchema = z.object({
   PORT: z.coerce.number().int().positive().default(4600),
   NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
 
+  /** Upper bound for graceful shutdown on SIGTERM/SIGINT. Keep below the container's stop_grace_period (docker-compose.prod.yml). */
+  SHUTDOWN_TIMEOUT_MS: z.coerce.number().int().min(1000).default(20000),
+
   /** Comma-separated allowed origins. Unset = allow all (local dev only). */
   CORS_ORIGIN: z.string().optional(),
 

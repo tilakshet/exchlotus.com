@@ -32,6 +32,25 @@ redis.on("error", (err) => {
 })
 
 /**
+ * Closes a Redis connection for shutdown: a graceful QUIT first (lets queued
+ * commands finish), and a hard disconnect if QUIT fails or Redis is
+ * unreachable — either way the client stops reconnecting. Safe to call on an
+ * already-closed client.
+ */
+export async function closeRedisClient(client: Redis): Promise<void> {
+  if (client.status === "end") return
+  try {
+    await Promise.race([
+      client.quit(),
+      new Promise<never>((_, reject) => setTimeout(() => reject(new Error("Redis QUIT timed out")), 2000).unref()),
+    ])
+  } catch (err) {
+    logger.warn({ err }, "Graceful Redis close failed — disconnecting")
+    client.disconnect()
+  }
+}
+
+/**
  * Cache-aside read: serve from Redis when present, otherwise call `fetcher`
  * (the real Postgres query) and populate the cache for `ttlSeconds`. Any
  * Redis failure (down, timeout) is swallowed and falls through to

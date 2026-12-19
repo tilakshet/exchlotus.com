@@ -106,16 +106,59 @@ jobs:
             git_as_exchlotus reset --hard "$TARGET_SHA"
             "${COMPOSE[@]}" config --quiet
 
+            # ---- 1. Rebuild only images whose files changed ------------------
+            # If the diff can't be computed or an image is missing, build all.
+            BUILD_ALL=0
+            if ! CHANGED="$(git_as_exchlotus diff --name-only "$PREVIOUS_SHA" "$TARGET_SHA")"; then
+              echo "Could not diff $PREVIOUS_SHA..$TARGET_SHA — building all images"
+              BUILD_ALL=1
+              CHANGED=""
+            fi
+
+            needs_build() {
+              # $1 = image name, $2 = regex of repo paths that affect that image
+              if [ "$BUILD_ALL" -eq 1 ] || ! docker image inspect "$1" >/dev/null 2>&1; then
+                return 0
+              fi
+              printf '%s\n' "$CHANGED" | grep -Eq "$2"
+            }
+
+            BUILD_SERVICES=()
+            needs_build exchlotus-prod-backend '^(backend/|docker-compose\.prod\.yml$)' && BUILD_SERVICES+=(backend)
+            needs_build exchlotus-prod-admin-backend '^(admin/backend/|backend/prisma/|docker-compose\.prod\.yml$)' && BUILD_SERVICES+=(admin-backend)
+            needs_build exchlotus-prod-frontend '^(frontend/|admin/frontend/|docker-compose\.prod\.yml$)' && BUILD_SERVICES+=(frontend)
+            echo "Images to rebuild: ${BUILD_SERVICES[*]:-none}"
+
+            # ---- 2. Build first, one at a time (no parallel memory spike) -----
+            # A build failure aborts the deploy with every container untouched.
+            for service in "${BUILD_SERVICES[@]}"; do
+              echo "Building $service..."
+              "${COMPOSE[@]}" build "$service"
+            done
+
+            # ---- 3. Database migrations, once, before any container is replaced
+            # The old release is still serving, so migrations must stay
+            # backward-compatible (see docs/deployment.md). A failure aborts the
+            # deploy before anything is replaced; migrations are never rolled back.
+            if printf '%s\n' "${BUILD_SERVICES[@]}" | grep -qx backend; then
+              echo "Applying database migrations..."
+              "${COMPOSE[@]}" --profile migrate run --rm -T --no-deps migrate
+            else
+              echo "Backend image unchanged — skipping migrations"
+            fi
+
+            # ---- 4. Replace containers one at a time, health-checked ----------
+            # --no-build: images were built in step 2.
             echo "Updating player backend..."
-            "${COMPOSE[@]}" up -d --build --no-deps backend
+            "${COMPOSE[@]}" up -d --no-build --no-deps backend
             wait_healthy exchlotus-prod-backend-1
 
             echo "Updating admin backend..."
-            "${COMPOSE[@]}" up -d --build --no-deps admin-backend
+            "${COMPOSE[@]}" up -d --no-build --no-deps admin-backend
             wait_healthy exchlotus-prod-admin-backend-1
 
             echo "Updating frontend..."
-            "${COMPOSE[@]}" up -d --build --no-deps frontend
+            "${COMPOSE[@]}" up -d --no-build --no-deps frontend
 
             for host in exchlotus.com admin.exchlotus.com; do
               echo "Waiting for frontend: $host"
