@@ -25,7 +25,11 @@ jobs:
           key: ${{ secrets.VPS_SSH_KEY }}
           port: ${{ secrets.VPS_PORT }}
           command_timeout: 35m
-          script_stop: true
+          # script_stop is deliberately off: it injects an exit-code check after
+          # every script line and kills the deploy on any non-zero status, even
+          # a harmless "no match" from grep/test. The script below already
+          # stops on errors itself (set -Eeuo pipefail + the rollback trap).
+          script_stop: false
           script: |
             set -Eeuo pipefail
 
@@ -124,11 +128,7 @@ jobs:
 
             needs_build() {
               # $1 = image name, $2 = regex of repo paths that affect that image
-              # NOTE: appleboy/ssh-action (script_stop) injects an exit-code
-              # check after every line and runs `exit` on any non-zero status.
-              # So a "no match" must never be the status of a line: every
-              # false result is handled inside an `if`, and callers use
-              # `if ...; then ...; fi` (which always ends with status 0).
+              # Returns 0 (build needed) or 1 (not needed); call it from an `if`.
               if [ "$BUILD_ALL" -eq 1 ] || ! docker image inspect "$1" >/dev/null 2>&1; then
                 return 0
               fi
