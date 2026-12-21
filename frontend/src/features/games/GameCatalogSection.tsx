@@ -91,7 +91,7 @@ function GameCarouselSkeleton() {
     <div className="scrollbar-none flex gap-3 overflow-hidden">
       {Array.from({ length: 5 }, (_, i) => (
         <div key={i} className="w-36 shrink-0 overflow-hidden rounded-[var(--sb-radius-lg)] border border-[color:var(--sb-border)] bg-[color:var(--sb-content-alt)] sm:w-48">
-          <div className="aspect-[4/3] animate-pulse" />
+          <div className="mj-skeleton aspect-[4/3]" />
         </div>
       ))}
     </div>
@@ -102,7 +102,7 @@ function GameGridSkeleton() {
   return (
     <div className="grid grid-cols-3 gap-3 sm:grid-cols-[repeat(auto-fill,minmax(11rem,1fr))]">
       {Array.from({ length: 15 }, (_, i) => (
-        <div key={i} className="aspect-[4/3] animate-pulse rounded-[var(--sb-radius-lg)] border border-[color:var(--sb-border)] bg-[color:var(--sb-content-alt)]" />
+        <div key={i} className="mj-skeleton aspect-[4/3] rounded-[var(--sb-radius-lg)] border border-[color:var(--sb-border)]" />
       ))}
     </div>
   )
@@ -216,9 +216,9 @@ export function GameCatalogSection({
                   role="tab"
                   aria-selected={active}
                   onClick={() => setActiveCategory(tab.code || undefined)}
-                  className={`flex min-h-14 shrink-0 items-center gap-2.5 rounded-[14px] border border-transparent px-5 text-base font-semibold transition-colors duration-150 hover:bg-[#4fb82c] hover:text-[#ffffff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4fb82c] ${active ? "!bg-gradient-to-r from-[#7ddc57] to-[#26861a] text-[#ffffff] shadow-[0_0_20px_-4px_#4fb82c]" : "bg-white/10 text-white"}`}
+                  className={`flex min-h-12 shrink-0 items-center gap-2.5 rounded-[8px] border px-[18px] text-sm font-semibold transition-colors duration-150 hover:border-white/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#20D982] ${active ? "!border-transparent !bg-[#20D982] !text-[#06130C]" : "border-white/10 bg-[#10251A] text-[#F2F5F2]"}`}
                 >
-                  <Icon className={`size-5.5 shrink-0 ${active ? "text-[#ffffff]" : "text-white/65"}`} aria-hidden="true" />
+                  <Icon className={`size-5.5 shrink-0 ${active ? "text-[#06130C]" : "text-[#64F0AD]/70"}`} aria-hidden="true" />
                   {tab.label}
                 </button>
               )

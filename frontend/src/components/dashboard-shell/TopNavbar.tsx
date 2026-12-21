@@ -1,7 +1,7 @@
 import { useNavigate } from "@tanstack/react-router"
 import { Link } from "@tanstack/react-router"
 import { DropdownMenu as DropdownMenuPrimitive } from "radix-ui"
-import { Bell, Wallet } from "lucide-react"
+import { Bell, Plus, Wallet } from "lucide-react"
 import { useAuth } from "@/hooks/useAuth"
 import { useWallet } from "@/hooks/useWallet"
 import { useProfile } from "@/hooks/useProfile"
@@ -27,12 +27,12 @@ export function TopNavbar() {
     const { isAuthenticated } = useAuth()
 
     return (
-        <header className="sticky top-2 z-40 mx-2 mt-2 flex flex-wrap items-center gap-4 rounded-[28px] bg-gradient-to-r from-[#0d2a0d] via-[#0c130c] to-[#0d2a0d] px-4 py-2 text-(--landing-text-primary) shadow-[0_4px_28px_rgb(0_0_0/35%)] backdrop-blur-xl after:pointer-events-none after:absolute after:inset-x-10 after:bottom-0 after:h-0.5 after:rounded-full after:bg-gradient-to-r after:from-(--brand-green) after:via-(--brand-purple) after:to-(--brand-green) sm:mx-3 sm:px-6">
+        <header className="mj-panel border-b sticky top-0 z-40 flex items-center gap-[12px] px-[12px] py-[8px] text-(--landing-text-primary) sm:gap-[16px] sm:px-[20px]">
             <Link
                 to={isAuthenticated ? "/dashboard" : "/"}
                 className="rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-(--landing-gold)"
             >
-                <Logo heightClass="h-14 sm:h-[72px]" />
+                <Logo heightClass="h-11 sm:h-14" />
             </Link>
 
             <NavSearchBar />
@@ -41,6 +41,7 @@ export function TopNavbar() {
                 {isAuthenticated ? (
                     <>
                         <WalletChip />
+                        <DepositButton />
                         <NotificationBell />
                         <ProfileChip />
                     </>
@@ -58,13 +59,13 @@ function LoggedOutActions() {
             <Link
                 to="/login"
                 search={{ view: "register" }}
-                className="landing-cta-green landing-shine flex items-center justify-center gap-1.5 rounded-(--landing-radius-sm) px-8 py-4 text-sm font-black outline-none focus-visible:ring-2 focus-visible:ring-(--landing-text-primary)"
+                className="landing-cta-green flex items-center justify-center gap-1.5 rounded-(--landing-radius-sm) px-[18px] py-2.5 text-sm font-black outline-none focus-visible:ring-2 focus-visible:ring-(--landing-text-primary) sm:px-[26px]"
             >
                 Sign Up
             </Link>
             <Link
                 to="/login"
-                className="landing-cta-purple landing-shine flex items-center justify-center gap-1.5 rounded-(--landing-radius-sm) px-8 py-4 text-sm font-black outline-none focus-visible:ring-2 focus-visible:ring-(--landing-text-primary)"
+                className="landing-cta-purple flex items-center justify-center gap-1.5 rounded-(--landing-radius-sm) px-[18px] py-2.5 text-sm font-black outline-none focus-visible:ring-2 focus-visible:ring-(--landing-text-primary) sm:px-[26px]"
             >
                 Login
             </Link>
@@ -75,7 +76,7 @@ function LoggedOutActions() {
 export function WalletChip() {
     const { data: wallet, isLoading: walletLoading } = useWallet()
     return (
-        <div className="group relative transition-transform duration-300 ease-out hover:-translate-y-1">
+        <div className="group relative">
             {/* Decorative multi-color ring, hidden until hover — bleeds past the
                 pill's edge via -inset-0.5 + blur, sits behind it via -z-10. */}
             <span
@@ -85,11 +86,11 @@ export function WalletChip() {
             <Link
                 to="/dashboard/account/deposit"
                 aria-label="Open deposit page"
-                className="flex items-center gap-2 rounded-(--landing-radius-full) border border-(--landing-emerald)/40 bg-(--landing-bg-2) py-2.5 pr-5 pl-4 text-base font-extrabold tabular-nums sm:text-lg text-(--landing-text-primary) shadow-[0_0_18px_-6px_var(--landing-emerald)] outline-none transition-colors duration-300 group-hover:border-transparent group-hover:bg-(--landing-bg-3) focus-visible:ring-2 focus-visible:ring-(--landing-gold)"
+                className="flex items-center gap-2 rounded-[10px] border border-white/10 bg-(--landing-bg-1) py-[8px] pr-[14px] pl-[12px] text-sm font-bold tabular-nums text-(--landing-text-primary) outline-none transition-colors duration-150 hover:border-white/25 focus-visible:ring-2 focus-visible:ring-(--landing-gold) sm:text-base"
             >
                 <span className="flex items-center gap-2.5 sm:gap-3">
                     <Wallet
-                        className="size-6.5 shrink-0 text-(--landing-emerald) sm:size-7.5"
+                        className="size-[20px] shrink-0 text-(--brand-green-text) sm:size-[22px]"
                         aria-hidden="true"
                         strokeWidth={2}
                     />
@@ -103,6 +104,20 @@ export function WalletChip() {
                 </span>
             </Link>
         </div>
+    )
+}
+
+/** Primary deposit CTA — links to the existing deposit route. */
+export function DepositButton() {
+    return (
+        <Link
+            to="/dashboard/account/deposit"
+            className="landing-cta-green flex h-10 items-center justify-center gap-1.5 rounded-[10px] px-3.5 text-sm font-black outline-none focus-visible:ring-2 focus-visible:ring-(--landing-text-primary) sm:h-11 sm:px-[20px]"
+        >
+            <Plus className="size-[16px]" aria-hidden="true" strokeWidth={3} />
+            <span className="hidden min-[420px]:inline">Deposit</span>
+            <span className="sr-only min-[420px]:hidden">Deposit</span>
+        </Link>
     )
 }
 
@@ -124,9 +139,9 @@ export function NotificationBell() {
                 <button
                     type="button"
                     aria-label={unread > 0 ? `Notifications, ${unread} unread` : "Notifications"}
-                    className="relative flex min-h-11 min-w-11 items-center justify-center rounded-full border border-(--landing-border-strong) bg-white/8 text-(--landing-text-primary) outline-none transition-all duration-200 hover:scale-110 hover:bg-(--landing-hover-tint) hover:text-(--landing-gold) focus-visible:ring-2 focus-visible:ring-(--landing-gold)"
+                    className="mj-icon-btn relative flex size-10 items-center justify-center rounded-[10px] text-(--landing-text-primary) outline-none focus-visible:ring-2 focus-visible:ring-(--landing-gold) sm:size-11"
                 >
-                    <Bell className="size-5.5" aria-hidden="true" strokeWidth={2} />
+                    <Bell className="size-[20px]" aria-hidden="true" strokeWidth={2} />
                     {unread > 0 && (
                         <span
                             className="absolute -top-0.5 -right-0.5 flex size-5 items-center justify-center rounded-full bg-(--landing-gold) text-[10px] font-bold text-(--landing-gold-fg)"
@@ -140,7 +155,7 @@ export function NotificationBell() {
                 <DropdownMenuPrimitive.Content
                     align="end"
                     sideOffset={10}
-                    className="landing-card z-50 max-h-96 w-80 overflow-y-auto rounded-(--landing-radius-md) p-2 text-sm text-(--landing-text-primary)"
+                    className="mj-menu z-50 max-h-96 w-80 max-w-[calc(100vw-1.5rem)] overflow-y-auto rounded-(--landing-radius-md) p-2 text-sm text-(--landing-text-primary)"
                 >
                     {items.length === 0 ? (
                         <p className="px-3 py-6 text-center text-(--landing-text-secondary)">No notifications yet</p>
@@ -179,9 +194,9 @@ export function ProfileChip() {
         <Link
             to="/dashboard/account"
             aria-label="My Account"
-            className="flex items-center gap-2 rounded-full border border-(--landing-border) bg-(--landing-bg-2) p-1 outline-none transition-colors duration-200 hover:border-(--landing-gold) hover:bg-(--landing-bg-3) hover:shadow-[0_0_0_4px_color-mix(in_srgb,var(--landing-gold)_25%,transparent)] focus-visible:ring-2 focus-visible:ring-(--landing-gold)"
+            className="flex items-center rounded-full border border-white/10 p-[2px] outline-none transition-colors duration-150 hover:border-white/30 focus-visible:ring-2 focus-visible:ring-(--landing-gold)"
         >
-            <UserAvatar sizeClassName="size-9" background="var(--landing-gold)" color="var(--landing-gold-fg)" className="ring-2 ring-(--landing-gold)/30" gender={profile?.gender} />
+            <UserAvatar sizeClassName="size-[32px] sm:size-9" background="var(--landing-gold)" color="var(--landing-gold-fg)" className="" gender={profile?.gender} />
         </Link>
     )
 }

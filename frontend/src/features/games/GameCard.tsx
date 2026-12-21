@@ -15,12 +15,12 @@ import type { Game } from "@/types/catalog"
  * two accents (green/purple) — no colors outside the theme's palette.
  */
 const categoryArt: Record<string, { icon: LucideIcon; from: string; to: string }> = {
-  slots: { icon: Dices, from: "#0f4a12", to: "#7ddc57" },
-  "live-casino": { icon: Spade, from: "#4a044e", to: "#f43f5e" },
-  "crash-games": { icon: Rocket, from: "#7f1d1d", to: "#5fc43a" },
+  slots: { icon: Dices, from: "#0F3D2A", to: "#64F0AD" },
+  "live-casino": { icon: Spade, from: "#2e2118", to: "#C6A66A" },
+  "crash-games": { icon: Rocket, from: "#0F3D2A", to: "#64F0AD" },
   "table-games": { icon: Gem, from: "#064e3b", to: "#34d399" },
 }
-const fallbackArt = { icon: Dices, from: "#081a08", to: "#5fc43a" }
+const fallbackArt = { icon: Dices, from: "#070D0A", to: "#20D982" }
 
 /**
  * Real banner art (450x345 from the provider — a 4:3-ish landscape) already
@@ -54,7 +54,7 @@ export function GameCard({ game, onPlay }: { game: Game; onPlay: (game: Game) =>
 
   return (
     <div className="group flex flex-col gap-1 sm:gap-1.5">
-      <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--sb-radius-md)] border border-[color:var(--sb-border)] bg-[color:var(--sb-content-bg)] transition-all duration-200 group-hover:-translate-y-1 group-hover:border-[color:var(--sb-accent-gold)]/60 group-hover:shadow-[0_0_28px_-6px_var(--sb-accent-gold)] sm:rounded-[var(--sb-radius-lg)]">
+      <div className="relative aspect-[4/3] overflow-hidden rounded-[8px] border border-white/10 bg-[color:var(--sb-content-bg)] shadow-[0_6px_14px_-8px_rgb(0_0_0/80%)] transition-colors duration-200 group-hover:border-white/30 sm:rounded-[12px]">
         {/* Live indicator badge — small pulsing green dot pinned to the
             card's top-left corner, same ping+dot treatment as the "N
             Playing" badge below (useLivePlayingCount.ts). Derived from the
@@ -64,7 +64,6 @@ export function GameCard({ game, onPlay }: { game: Game; onPlay: (game: Game) =>
             Casino/slots/crash games, in any row this card renders in. */}
         {isLive && (
           <span aria-hidden="true" className="absolute left-1.5 top-1.5 z-10 flex size-2 sm:left-3 sm:top-3 sm:size-2.5">
-            <span className="absolute inline-flex size-full animate-ping rounded-full bg-[color:var(--brand-green-text)] opacity-75" />
             <span className="relative inline-flex size-2 rounded-full bg-[color:var(--brand-green-text)] sm:size-2.5" />
           </span>
         )}
@@ -72,16 +71,8 @@ export function GameCard({ game, onPlay }: { game: Game; onPlay: (game: Game) =>
         {/* Styled placeholder is ALWAYS rendered underneath the banner, so a
             slow, blank or failed image never leaves an empty dark box — the
             image simply fades in on top of it once it has really loaded. */}
-        <div
-          className="absolute inset-0 flex items-center justify-center overflow-hidden"
-          style={{ background: "linear-gradient(135deg, #0d2a0d, #060906 70%)" }}
-        >
-          {/* Blur only: soft theme-green glows behind frosted glass — no
-              per-game colors, no text on the card. */}
-          <span aria-hidden="true" className="absolute -left-8 -top-8 size-28 rounded-full bg-[color:var(--brand-green)] opacity-60 blur-3xl sm:size-44" />
-          <span aria-hidden="true" className="absolute -bottom-10 -right-8 size-28 rounded-full bg-[color:var(--brand-green-text)] opacity-25 blur-3xl sm:size-44" />
-          <span aria-hidden="true" className="absolute inset-0 bg-white/[.04] backdrop-blur-xl" />
-          <ArtIcon className="relative size-14 text-white/25 blur-[2px] sm:size-20" aria-hidden="true" strokeWidth={1.6} />
+        <div className="absolute inset-0 flex items-center justify-center bg-[#10251A]">
+          <ArtIcon className="size-12 text-white/15 sm:size-16" aria-hidden="true" strokeWidth={1.4} />
         </div>
 
         {hasBanner && (
@@ -89,7 +80,7 @@ export function GameCard({ game, onPlay }: { game: Game; onPlay: (game: Game) =>
             src={game.bannerUrl!}
             alt={game.gameName}
             loading="lazy"
-            className={`absolute inset-0 size-full object-cover transition-all duration-500 group-hover:scale-105 ${imgLoaded ? "opacity-100" : "opacity-0"}`}
+            className={`absolute inset-0 size-full object-cover transition-[transform,opacity] duration-500 ease-out group-hover:scale-[1.04] ${imgLoaded ? "opacity-100" : "opacity-0"}`}
             onLoad={() => setImgLoaded(true)}
             onError={() => setImgFailed(true)}
           />
@@ -107,10 +98,10 @@ export function GameCard({ game, onPlay }: { game: Game; onPlay: (game: Game) =>
         >
           <span
             aria-hidden="true"
-            className="absolute inset-0 flex items-center justify-center bg-black/45 opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100"
+            className="absolute inset-0 flex items-center justify-center bg-[#070D0A]/45 opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-within:opacity-100"
           >
             <span
-              className="flex items-center gap-1 rounded-full px-2.5 py-1.5 text-xs font-bold text-[color:var(--sb-accent-gold-fg)] shadow-[0_8px_24px_-6px_rgba(0,0,0,.6)] sm:gap-2 sm:px-5 sm:py-2.5 sm:text-sm"
+              className="flex items-center gap-1 rounded-[8px] px-2.5 py-1.5 text-xs font-bold text-[color:var(--sb-accent-gold-fg)] sm:gap-2 sm:px-5 sm:py-2.5 sm:text-sm"
               style={{ background: "var(--sb-accent-gold)" }}
             >
               <Play className="size-3.5 fill-current sm:size-6" aria-hidden="true" />
@@ -124,9 +115,9 @@ export function GameCard({ game, onPlay }: { game: Game; onPlay: (game: Game) =>
           onClick={() => toggleFavorite(game.gameId)}
           aria-pressed={favorited}
           aria-label={favorited ? `Remove ${game.gameName} from favorites` : `Add ${game.gameName} to favorites`}
-          className="absolute right-1.5 top-1.5 z-10 flex size-6 items-center justify-center rounded-full bg-black/45 outline-none backdrop-blur-sm transition-colors hover:bg-black/65 focus-visible:ring-2 focus-visible:ring-[color:var(--sb-accent-gold)] sm:right-3 sm:top-3 sm:size-9"
+          className="absolute right-1.5 top-1.5 z-10 flex size-6 items-center justify-center rounded-[8px] bg-[#070D0A]/60 outline-none transition-colors hover:bg-[#070D0A]/90 focus-visible:ring-2 focus-visible:ring-[color:var(--sb-accent-gold)] sm:right-3 sm:top-3 sm:size-9"
         >
-          <Heart className={`size-3 sm:size-4.5 ${favorited ? "fill-red-500 text-red-500" : "text-white"}`} aria-hidden="true" />
+          <Heart className={`size-3 sm:size-4.5 ${favorited ? "fill-[#20D982] text-[#20D982]" : "text-[#F2F5F2]"}`} aria-hidden="true" />
         </button>
       </div>
 
@@ -140,7 +131,6 @@ export function GameCard({ game, onPlay }: { game: Game; onPlay: (game: Game) =>
       )}
       <p className="flex items-center gap-1 px-0.5 text-[10px] font-semibold sm:gap-1.5 sm:text-xs" aria-hidden="true">
         <span className="relative flex size-1.5 sm:size-2">
-          <span className="absolute inline-flex size-full animate-ping rounded-full bg-[color:var(--brand-green-text)] opacity-75" />
           <span className="relative inline-flex size-1.5 rounded-full bg-[color:var(--brand-green-text)] sm:size-2" />
         </span>
         <span style={{ color: "var(--sb-text-primary)" }}>{playingCount.toLocaleString()}</span>

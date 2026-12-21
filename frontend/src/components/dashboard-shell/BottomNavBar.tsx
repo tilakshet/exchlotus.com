@@ -29,27 +29,17 @@ export interface BottomNavItem {
  */
 export function BottomNavBar({ items }: { items: BottomNavItem[] }) {
   return (
-    <div className="fixed inset-x-3 bottom-3 z-40 sm:inset-x-6 lg:hidden" style={{ marginBottom: "env(safe-area-inset-bottom)" }}>
-      <nav
-        aria-label="Main"
-        className="flex items-stretch gap-1 overflow-visible rounded-[var(--sb-radius-full)] border border-[color:var(--sb-border)] bg-[color:var(--sb-content-bg)] px-2 py-2 shadow-[0_14px_32px_-10px_rgb(0_0_0/35%)] backdrop-blur-xl"
-      >
+    <div className="fixed inset-x-0 bottom-0 z-40 lg:hidden" style={{ paddingBottom: "env(safe-area-inset-bottom)", background: "#0B1A12" }}>
+      <nav aria-label="Main" className="flex items-stretch border-t border-white/10">
         {items.map((item) => (
           <Link
             key={item.to}
             to={item.to}
             activeOptions={{ exact: item.exact ?? false }}
-            className="group relative flex min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-[var(--sb-radius-full)] px-1 py-1 text-[11px] font-semibold text-[color:var(--sb-text-secondary)] outline-none transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-[color:var(--sb-accent-gold)] data-[status=active]:text-[color:var(--sb-accent-gold)]"
+            className="group relative flex min-w-0 flex-1 flex-col items-center justify-center gap-[3px] px-1 py-[8px] text-[11px] font-medium text-[color:var(--sb-text-secondary)] outline-none transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[color:var(--sb-accent-gold)] data-[status=active]:text-[color:var(--brand-green-text)]"
           >
-            <span
-              aria-hidden="true"
-              className="flex size-9 items-center justify-center rounded-full transition-all duration-300 ease-out group-data-[status=active]:-translate-y-[18px] group-data-[status=active]:scale-110 group-data-[status=active]:bg-[color:var(--sb-accent-gold)] group-data-[status=active]:shadow-[0_8px_18px_-4px_var(--sb-accent-gold)] group-data-[status=active]:ring-[5px] group-data-[status=active]:ring-[color:var(--sb-content-bg)]"
-            >
-              <item.icon
-                className="size-5.5 shrink-0 transition-colors duration-300 group-data-[status=active]:text-[color:var(--sb-accent-gold-fg)]"
-                aria-hidden="true"
-              />
-            </span>
+            <span aria-hidden="true" className="absolute inset-x-[22%] top-0 h-[2px] scale-x-0 bg-[color:var(--brand-green-text)] transition-transform duration-150 group-data-[status=active]:scale-x-100" />
+            <item.icon className="size-[22px] shrink-0" aria-hidden="true" strokeWidth={1.8} />
             <span className="truncate">{item.label}</span>
           </Link>
         ))}

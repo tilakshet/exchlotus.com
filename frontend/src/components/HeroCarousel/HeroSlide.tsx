@@ -9,7 +9,7 @@ interface HeroSlideProps {
 }
 
 /** Plain dark backdrop (the theme's own black/navy tones, no bespoke hues) so the CTA stays legible when a banner has no real image. */
-const FALLBACK_BACKGROUND = "linear-gradient(135deg, #14501a, #081a08 48%, #060906)"
+const FALLBACK_BACKGROUND = "linear-gradient(135deg, #0F3D2A, #070D0A 48%, #070D0A)"
 
 export const HeroSlide = memo(function HeroSlide({ banner, isActive, onPlay }: HeroSlideProps) {
   const [imageFailed, setImageFailed] = useState(false)
@@ -19,8 +19,8 @@ export const HeroSlide = memo(function HeroSlide({ banner, isActive, onPlay }: H
       aria-hidden={!isActive}
       className="absolute inset-0"
       initial={false}
-      animate={{ opacity: isActive ? 1 : 0, scale: isActive ? 1 : 1.015, filter: isActive ? "blur(0px)" : "blur(10px)" }}
-      transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+      animate={{ opacity: isActive ? 1 : 0 }}
+      transition={{ duration: 0.4, ease: "easeOut" }}
     >
       {banner.backgroundImage && !imageFailed ? (
         // The carousel box is sized to match the promo art's own aspect
@@ -33,7 +33,7 @@ export const HeroSlide = memo(function HeroSlide({ banner, isActive, onPlay }: H
           loading={isActive ? "eager" : "lazy"}
           decoding="async"
           onError={() => setImageFailed(true)}
-          className="absolute inset-0 size-full object-cover brightness-[1.15]"
+          className="absolute inset-0 size-full object-cover brightness-100"
         />
       ) : (
         <div className="absolute inset-0" style={{ background: FALLBACK_BACKGROUND }} />

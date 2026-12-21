@@ -1,5 +1,6 @@
 import { useState } from "react"
-import { Flame } from "lucide-react"
+import { Link } from "@tanstack/react-router"
+import { ArrowRight, Flame } from "lucide-react"
 import { useGames } from "@/hooks/useGames"
 import { TRENDING_GAME_IDS } from "@/data/trendingGames"
 import { GameCard } from "@/features/games/GameCard"
@@ -62,9 +63,18 @@ export function TrendingGamesRow() {
 
 function TrendingGamesRowTitle() {
   return (
-    <h3 className="mb-3 flex items-center gap-2.5 text-xl font-extrabold tracking-tight text-(--landing-text-primary)">
-      <Flame className="size-5.5 shrink-0 text-(--landing-gold)" aria-hidden="true" />
-      Trending Games
-    </h3>
+    <div className="mb-3 flex items-center justify-between gap-3">
+      <h3 className="flex items-center gap-2.5 text-lg font-bold tracking-tight text-(--landing-text-primary) sm:text-2xl">
+        <Flame className="size-[20px] shrink-0 text-(--brand-green-text)" aria-hidden="true" />
+        Trending Games
+      </h3>
+      <Link
+        to="/dashboard/casino"
+        className="mj-icon-btn flex h-9 items-center gap-1.5 rounded-[8px] px-3.5 text-sm font-semibold text-[color:var(--sb-text-primary)] outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--sb-accent-gold)]"
+      >
+        Explore Games
+        <ArrowRight className="size-[16px]" aria-hidden="true" />
+      </Link>
+    </div>
   )
 }

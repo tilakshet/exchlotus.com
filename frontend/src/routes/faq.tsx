@@ -16,12 +16,12 @@ const faqCategories: { title: string; items: AccordionItemData[] }[] = [
       {
         id: "general-what-is",
         question: "What is EXCHLOTUS?",
-        answer: "EXCHLOTUS is a gaming and rewards platform bringing sportsbook, live casino, and slots together with one wallet and one login.",
+        answer: "EXCHLOTUS is an online gaming platform with slots, crash games, card games and live casino from game providers, played from one wallet with one login.",
       },
       {
         id: "general-devices",
         question: "Which devices can I use EXCHLOTUS on?",
-        answer: "EXCHLOTUS runs in any modern desktop or mobile browser — there's no separate app required to play.",
+        answer: "Any modern desktop or mobile browser. There is no app to install.",
       },
       {
         id: "general-contact",
@@ -48,12 +48,12 @@ const faqCategories: { title: string; items: AccordionItemData[] }[] = [
       {
         id: "account-create",
         question: "How do I create an account?",
-        answer: "Tap Login / Sign Up, enter your mobile number and verify it with the OTP we text you, set a password, and your account is created immediately.",
+        answer: "Choose Sign Up, enter your mobile number, verify it with the OTP we send, and set a password.",
       },
       {
         id: "account-password",
         question: "I forgot my password — what do I do?",
-        answer: "Use Forgot Password on the login page — enter your registered mobile number, verify it with the OTP we text you, and set a new password.",
+        answer: "Use Forgot Password on the login page. Enter your registered mobile number, verify the OTP, and set a new password.",
       },
       {
         id: "account-profile",
@@ -68,7 +68,7 @@ const faqCategories: { title: string; items: AccordionItemData[] }[] = [
       {
         id: "payments-deposit",
         question: "How do I deposit funds?",
-        answer: "Open your wallet from the dashboard and select Deposit, then follow the on-screen steps to add funds.",
+        answer: "Go to My Account → Deposit, enter an amount and pay by UPI. Your balance is credited once the payment is confirmed.",
       },
       {
         id: "payments-transactions",
@@ -78,7 +78,7 @@ const faqCategories: { title: string; items: AccordionItemData[] }[] = [
       {
         id: "payments-secure",
         question: "Are my payments secure?",
-        answer: "Yes — wallet transactions are processed through encrypted, audited operations, and every change is recorded in your transaction history.",
+        answer: "Payments are made through a hosted UPI checkout, and every wallet change is recorded in your transaction history.",
       },
     ],
   },
@@ -88,7 +88,7 @@ const faqCategories: { title: string; items: AccordionItemData[] }[] = [
       {
         id: "withdrawals-how",
         question: "How do I withdraw?",
-        answer: "Go to My Account → Withdraw, enter the amount, and confirm — your available wallet balance updates immediately.",
+        answer: "Go to My Account → Withdraw, choose a bank account, enter the amount and submit. Requests are reviewed before payout to your bank account.",
       },
       {
         id: "withdrawals-minimum",
@@ -103,12 +103,12 @@ const faqCategories: { title: string; items: AccordionItemData[] }[] = [
       {
         id: "games-catalog",
         question: "Where can I find all the available games?",
-        answer: "Browse the full catalog from the homepage or dashboard — you can filter by category and provider.",
+        answer: "Open Casino or Live Casino from the menu. You can filter by category and provider, or search by name.",
       },
       {
         id: "games-fair",
         question: "Are the games fair?",
-        answer: "Every game runs on our providers' own certified engines — EXCHLOTUS doesn't alter odds or outcomes.",
+        answer: "Game outcomes are determined by each game provider's own system. EXCHLOTUS does not change them.",
       },
     ],
   },
@@ -118,12 +118,7 @@ const faqCategories: { title: string; items: AccordionItemData[] }[] = [
       {
         id: "rewards-how",
         question: "How do rewards work?",
-        answer: "Regular play moves you through loyalty tiers, unlocking rewards and promotions — check My Account → Loyalty for your current tier and progress.",
-      },
-      {
-        id: "rewards-promotions",
-        question: "Where can I see current promotions?",
-        answer: "Visit the Promotions page from the dashboard for all active offers.",
+        answer: "Your loyalty tier and progress are shown under My Account → Loyalty. Bonus coins and referrals are under Bonus and Refer & Earn.",
       },
     ],
   },
@@ -133,12 +128,12 @@ const faqCategories: { title: string; items: AccordionItemData[] }[] = [
       {
         id: "security-account",
         question: "How can I keep my account secure?",
-        answer: "Use a strong, unique password, never share your OTP or login details with anyone, and log out on shared devices.",
+        answer: "Use a unique password, never share your OTP or login details, and log out on shared devices.",
       },
       {
         id: "security-otp",
         question: "Will EXCHLOTUS ever ask for my OTP over phone or chat?",
-        answer: "No. EXCHLOTUS staff will never ask you to share your OTP or password. Treat any such request as fraudulent.",
+        answer: "No. We will never ask for your OTP or password. Treat any such request as fraud.",
       },
     ],
   },
@@ -147,14 +142,14 @@ const faqCategories: { title: string; items: AccordionItemData[] }[] = [
 function FaqPage() {
   return (
     <InfoPageLayout>
-      <PageHero eyebrow="FAQ" title="Frequently Asked Questions" description="Answers to the questions we hear most often." />
+      <PageHero title="FAQ" description="Answers to common questions about accounts, payments and games." />
 
       <SectionContainer ariaLabel="FAQ categories">
-        <div className="mx-auto flex max-w-3xl flex-col gap-14">
+        <div className="mx-auto flex max-w-7xl flex-col gap-[36px]">
           {faqCategories.map((category) => (
             <div key={category.title}>
-              <SectionHeading eyebrow="Category" title={category.title} />
-              <div className="mt-6">
+              <SectionHeading title={category.title} />
+              <div className="mt-[16px] max-w-3xl">
                 <InfoAccordion items={category.items} />
               </div>
             </div>
