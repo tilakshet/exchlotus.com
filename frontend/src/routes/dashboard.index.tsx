@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router"
 import { HeroCarousel } from "@/components/HeroCarousel/HeroCarousel"
+import { ProviderLogoCarousel } from "@/components/shared/ProviderLogoCarousel"
 import { CategoryGameRows } from "@/features/games/CategoryGameRows"
 import { TrendingGamesRow } from "@/features/games/TrendingGamesRow"
 
@@ -13,6 +14,8 @@ function Dashboard() {
       <div className="-mx-4 sm:-mx-6">
         <HeroCarousel compact />
       </div>
+
+      <ProviderLogoCarousel />
 
       <TrendingGamesRow />
 

@@ -4,6 +4,7 @@ import { LandingSidebar } from "@/components/landing/LandingSidebar"
 import { BottomNavBar } from "@/components/dashboard-shell/BottomNavBar"
 import { DASHBOARD_NAV_ITEMS } from "@/data/dashboardShell"
 import { HeroCarousel } from "@/components/HeroCarousel/HeroCarousel"
+import { ProviderLogoCarousel } from "@/components/shared/ProviderLogoCarousel"
 import { TrendingGamesRow } from "@/components/landing/TrendingGamesRow"
 import { CategoryGameRows } from "@/components/landing/CategoryGameRows"
 import { SectionContainer } from "@/components/landing/shared/SectionContainer"
@@ -39,6 +40,9 @@ function LandingPage() {
       <div className="pb-24 lg:pb-0 lg:pl-24">
         <main id="main-content">
           <HeroCarousel />
+          <SectionContainer ariaLabel="Game providers" className="py-[16px]!">
+            <ProviderLogoCarousel />
+          </SectionContainer>
           <SectionContainer ariaLabel="Trending games" className="py-8!">
             <TrendingGamesRow />
           </SectionContainer>

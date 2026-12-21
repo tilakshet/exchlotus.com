@@ -958,8 +958,16 @@ function RegisterForm({ onSuccess, initialReferralCode }: { onSuccess: () => voi
             aria-invalid={!!errors.agreeTerms}
             {...register("agreeTerms")}
           />
-          I certify that I am 18 years old and I agree to the T&amp;Cs and
-          Privacy Policy
+          <span>
+            I certify that I am 18 years old and I agree to the{" "}
+            <Link to="/terms" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
+              T&amp;Cs
+            </Link>{" "}
+            and{" "}
+            <Link to="/privacy" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
+              Privacy Policy
+            </Link>
+          </span>
         </label>
         <FieldError message={errors.agreeTerms?.message} />
       </div>

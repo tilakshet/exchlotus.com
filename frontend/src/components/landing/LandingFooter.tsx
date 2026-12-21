@@ -128,7 +128,13 @@ export function LandingFooter() {
             </span>
           </p>
         </div>
-        <div className="flex items-center gap-[16px] lg:justify-end">
+        <div className="flex flex-wrap items-center gap-x-[16px] gap-y-[8px] lg:justify-end">
+          <Link to="/terms" className="rounded-sm underline underline-offset-2 hover:text-(--landing-text-primary)">
+            Terms &amp; Conditions
+          </Link>
+          <Link to="/privacy" className="rounded-sm underline underline-offset-2 hover:text-(--landing-text-primary)">
+            Privacy Policy
+          </Link>
           <p>© {new Date().getFullYear()} EXCHLOTUS</p>
           <button
             type="button"
