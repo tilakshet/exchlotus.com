@@ -5,19 +5,11 @@ import { BottomNavBar } from "@/components/dashboard-shell/BottomNavBar"
 import { DASHBOARD_NAV_ITEMS } from "@/data/dashboardShell"
 import { HeroCarousel } from "@/components/HeroCarousel/HeroCarousel"
 import { ProviderLogoCarousel } from "@/components/shared/ProviderLogoCarousel"
-import { RecentBigWinsRow } from "@/components/landing/RecentBigWinsRow"
 import { TrendingGamesRow } from "@/components/landing/TrendingGamesRow"
 import { CategoryGameRows } from "@/components/landing/CategoryGameRows"
 import { SectionContainer } from "@/components/landing/shared/SectionContainer"
-import { WhyExchlotusSection } from "@/components/landing/WhyExchlotusSection"
-import { HowItWorksSection } from "@/components/landing/HowItWorksSection"
-import { RewardsPreviewSection } from "@/components/landing/RewardsPreviewSection"
-import { SecurityTrustSection } from "@/components/landing/SecurityTrustSection"
-import { ResponsibleGamingPreviewSection } from "@/components/landing/ResponsibleGamingPreviewSection"
-import { FinalCtaSection } from "@/components/landing/FinalCtaSection"
 import { LandingFooter } from "@/components/landing/LandingFooter"
 import { GameCatalogSection } from "@/features/games/GameCatalogSection"
-import { ScrollToTop } from "@/components/shared/ScrollToTop"
 
 export const Route = createFileRoute("/")({
   component: LandingPage,
@@ -48,11 +40,8 @@ function LandingPage() {
       <div className="pb-24 lg:pb-0 lg:pl-24">
         <main id="main-content">
           <HeroCarousel />
-          <SectionContainer ariaLabel="Game providers" className="py-4!">
+          <SectionContainer ariaLabel="Game providers" className="py-[16px]!">
             <ProviderLogoCarousel />
-          </SectionContainer>
-          <SectionContainer ariaLabel="Recent big wins" className="py-8!">
-            <RecentBigWinsRow />
           </SectionContainer>
           <SectionContainer ariaLabel="Trending games" className="py-8!">
             <TrendingGamesRow />
@@ -63,17 +52,10 @@ function LandingPage() {
           <SectionContainer id="trending" ariaLabel="Game catalog" className="py-8!">
             <GameCatalogSection showCategoryTabs />
           </SectionContainer>
-          <WhyExchlotusSection />
-          <HowItWorksSection />
-          <RewardsPreviewSection />
-          <SecurityTrustSection />
-          <ResponsibleGamingPreviewSection />
-          <FinalCtaSection />
         </main>
         <LandingFooter />
       </div>
       <BottomNavBar items={DASHBOARD_NAV_ITEMS} />
-      <ScrollToTop />
     </div>
   )
 }

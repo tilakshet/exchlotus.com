@@ -3,11 +3,10 @@ import { createFileRoute, Link } from "@tanstack/react-router"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { z } from "zod"
-import { CheckCircle2, Clock, Mail, MapPin, Phone, Send, TriangleAlert } from "lucide-react"
+import { CheckCircle2, TriangleAlert } from "lucide-react"
 import { InfoPageLayout } from "@/components/landing/shared/InfoPageLayout"
 import { PageHero } from "@/components/landing/shared/PageHero"
 import { SectionContainer } from "@/components/landing/shared/SectionContainer"
-import { Card } from "@/components/landing/shared/Card"
 
 export const Route = createFileRoute("/contact")({
   component: ContactPage,
@@ -23,11 +22,10 @@ const contactSchema = z.object({
 })
 type ContactValues = z.infer<typeof contactSchema>
 
-const contactInfo: { icon: typeof Mail; title: string; detail: string; href?: string }[] = [
-  { icon: Mail, title: "Email", detail: SUPPORT_EMAIL, href: `mailto:${SUPPORT_EMAIL}` },
-  { icon: Phone, title: "Phone", detail: "Phone support is coming soon — email is fastest for now." },
-  { icon: Clock, title: "Support Hours", detail: "We aim to reply to every email within 24 hours." },
-  { icon: MapPin, title: "Location", detail: "Pune, India — remote-friendly team." },
+const contactInfo: { title: string; detail: string; href?: string }[] = [
+  { title: "Email", detail: SUPPORT_EMAIL, href: `mailto:${SUPPORT_EMAIL}` },
+  { title: "Response time", detail: "We aim to reply to every email within 24 hours." },
+  { title: "Location", detail: "Pune, India" },
 ]
 
 /**
@@ -62,32 +60,31 @@ function ContactPage() {
 
   return (
     <InfoPageLayout>
-      <PageHero eyebrow="Get in touch" title="Contact EXCHLOTUS" description="We're here to help." />
+      <PageHero title="Contact us" description="Email is the fastest way to reach support." />
 
       <SectionContainer ariaLabel="Contact EXCHLOTUS">
-        <div className="mx-auto grid max-w-5xl grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
-          <div className="flex flex-col gap-5">
-            {contactInfo.map(({ icon: Icon, title, detail, href }) => (
-              <Card key={title} className="flex items-start gap-4">
-                <span className="flex size-11 shrink-0 items-center justify-center rounded-(--landing-radius-md) bg-(--landing-gold)/15">
-                  <Icon className="size-5.5 text-(--landing-gold-text)" aria-hidden="true" />
-                </span>
-                <div>
-                  <h3 className="text-sm font-bold text-(--landing-text-primary)">{title}</h3>
-                  {href ? (
-                    <a href={href} className="mt-1 block text-sm text-(--landing-text-secondary) underline-offset-2 hover:underline">
-                      {detail}
-                    </a>
-                  ) : (
-                    <p className="mt-1 text-sm text-(--landing-text-secondary)">{detail}</p>
-                  )}
+        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
+          <div className="flex flex-col gap-[24px]">
+            <dl className="flex flex-col gap-[20px]">
+              {contactInfo.map(({ title, detail, href }) => (
+                <div key={title} className="border-t border-white/10 pt-[16px]">
+                  <dt className="text-sm font-semibold text-(--landing-text-primary)">{title}</dt>
+                  <dd className="mt-[4px] text-sm text-(--landing-text-secondary)">
+                    {href ? (
+                      <a href={href} className="underline underline-offset-2 hover:text-(--landing-text-primary)">
+                        {detail}
+                      </a>
+                    ) : (
+                      detail
+                    )}
+                  </dd>
                 </div>
-              </Card>
-            ))}
-            <p className="text-xs text-(--landing-text-muted)">
-              Looking for a quick answer instead?{" "}
+              ))}
+            </dl>
+            <p className="text-sm text-(--landing-text-muted)">
+              For a quick answer, try the{" "}
               <Link to="/faq" className="underline underline-offset-2 hover:text-(--landing-text-primary)">
-                Check our FAQ
+                FAQ
               </Link>{" "}
               or the{" "}
               <Link to="/help-center" className="underline underline-offset-2 hover:text-(--landing-text-primary)">
@@ -96,11 +93,10 @@ function ContactPage() {
               .
             </p>
           </div>
-
-          <Card className="p-7 sm:p-8">
+          <div className="rounded-[10px] border border-white/10 bg-(--landing-bg-2) p-[20px] sm:p-[28px]">
             {status === "success" ? (
-              <div className="flex flex-col items-center gap-3 py-10 text-center">
-                <CheckCircle2 className="size-12 text-(--landing-emerald)" aria-hidden="true" />
+              <div className="flex flex-col items-center gap-[12px] py-10 text-center">
+                <CheckCircle2 className="size-[40px] text-(--landing-emerald)" aria-hidden="true" />
                 <h3 className="text-lg font-bold text-(--landing-text-primary)">Your email app should be opening now</h3>
                 <p className="max-w-sm text-sm text-(--landing-text-secondary)">
                   Finish sending the message from there. Didn't open?{" "}
@@ -112,16 +108,16 @@ function ContactPage() {
                 <button
                   type="button"
                   onClick={() => setStatus("idle")}
-                  className="mt-2 text-sm font-bold text-(--landing-gold-text) underline underline-offset-2"
+                  className="mt-[8px] text-sm font-bold text-(--landing-gold-text) underline underline-offset-2"
                 >
                   Send another message
                 </button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit(onSubmit)} noValidate className="flex flex-col gap-5">
+              <form onSubmit={handleSubmit(onSubmit)} noValidate className="flex flex-col gap-[20px]">
                 {status === "error" && (
-                  <p role="alert" className="flex items-center gap-2 rounded-(--landing-radius-sm) border border-red-500/30 bg-red-500/10 px-3 py-2 text-xs text-red-300">
-                    <TriangleAlert className="size-4 shrink-0" aria-hidden="true" />
+                  <p role="alert" className="flex items-center gap-[8px] rounded-(--landing-radius-sm) border border-red-500/30 bg-red-500/10 px-[12px] py-[8px] text-xs text-red-300">
+                    <TriangleAlert className="size-[16px] shrink-0" aria-hidden="true" />
                     Couldn't open your email client. Please email {SUPPORT_EMAIL} directly.
                   </p>
                 )}
@@ -129,8 +125,7 @@ function ContactPage() {
                 <Field label="Full Name" error={errors.fullName?.message}>
                   <input
                     type="text"
-                    placeholder="Jordan Patel"
-                    className="w-full rounded-(--landing-radius-sm) border border-(--landing-border) bg-(--landing-glass) px-3.5 py-3 text-sm text-(--landing-text-primary) outline-none placeholder:text-(--landing-text-muted) focus-visible:ring-2 focus-visible:ring-(--landing-gold)"
+                                        className="w-full rounded-[8px] border border-white/15 bg-(--landing-bg-1) px-3.5 py-[12px] text-sm text-(--landing-text-primary) outline-none placeholder:text-(--landing-text-muted) focus-visible:ring-2 focus-visible:ring-(--landing-gold)"
                     {...register("fullName")}
                   />
                 </Field>
@@ -138,8 +133,7 @@ function ContactPage() {
                 <Field label="Email" error={errors.email?.message}>
                   <input
                     type="email"
-                    placeholder="you@example.com"
-                    className="w-full rounded-(--landing-radius-sm) border border-(--landing-border) bg-(--landing-glass) px-3.5 py-3 text-sm text-(--landing-text-primary) outline-none placeholder:text-(--landing-text-muted) focus-visible:ring-2 focus-visible:ring-(--landing-gold)"
+                                        className="w-full rounded-[8px] border border-white/15 bg-(--landing-bg-1) px-3.5 py-[12px] text-sm text-(--landing-text-primary) outline-none placeholder:text-(--landing-text-muted) focus-visible:ring-2 focus-visible:ring-(--landing-gold)"
                     {...register("email")}
                   />
                 </Field>
@@ -147,8 +141,7 @@ function ContactPage() {
                 <Field label="Subject" error={errors.subject?.message}>
                   <input
                     type="text"
-                    placeholder="How can we help?"
-                    className="w-full rounded-(--landing-radius-sm) border border-(--landing-border) bg-(--landing-glass) px-3.5 py-3 text-sm text-(--landing-text-primary) outline-none placeholder:text-(--landing-text-muted) focus-visible:ring-2 focus-visible:ring-(--landing-gold)"
+                                        className="w-full rounded-[8px] border border-white/15 bg-(--landing-bg-1) px-3.5 py-[12px] text-sm text-(--landing-text-primary) outline-none placeholder:text-(--landing-text-muted) focus-visible:ring-2 focus-visible:ring-(--landing-gold)"
                     {...register("subject")}
                   />
                 </Field>
@@ -156,8 +149,7 @@ function ContactPage() {
                 <Field label="Message" error={errors.message?.message}>
                   <textarea
                     rows={5}
-                    placeholder="Tell us more..."
-                    className="w-full resize-none rounded-(--landing-radius-sm) border border-(--landing-border) bg-(--landing-glass) px-3.5 py-3 text-sm text-(--landing-text-primary) outline-none placeholder:text-(--landing-text-muted) focus-visible:ring-2 focus-visible:ring-(--landing-gold)"
+                                        className="w-full resize-none rounded-[8px] border border-white/15 bg-(--landing-bg-1) px-3.5 py-[12px] text-sm text-(--landing-text-primary) outline-none placeholder:text-(--landing-text-muted) focus-visible:ring-2 focus-visible:ring-(--landing-gold)"
                     {...register("message")}
                   />
                 </Field>
@@ -165,14 +157,13 @@ function ContactPage() {
                 <button
                   type="submit"
                   disabled={status === "submitting"}
-                  className="landing-glow mt-2 flex items-center justify-center gap-2 rounded-(--landing-radius-sm) bg-(--landing-gold) py-3.5 text-sm font-black text-(--landing-gold-fg) outline-none transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-(--landing-text-primary) disabled:cursor-not-allowed disabled:opacity-60"
+                  className="landing-cta-green mt-[8px] flex items-center justify-center gap-[8px] rounded-[8px] py-[12px] text-sm font-black text-(--landing-gold-fg) outline-none transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-(--landing-text-primary) disabled:cursor-not-allowed disabled:opacity-60"
                 >
-                  <Send className="size-4.5" aria-hidden="true" />
                   {status === "submitting" ? "Opening your email app…" : "Send Message"}
                 </button>
               </form>
             )}
-          </Card>
+          </div>
         </div>
       </SectionContainer>
     </InfoPageLayout>

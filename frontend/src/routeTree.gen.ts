@@ -18,7 +18,9 @@ import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as HelpCenterRouteImport } from './routes/help-center'
 import { Route as LoginRouteImport } from './routes/login'
+import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ResponsibleGamingRouteImport } from './routes/responsible-gaming'
+import { Route as TermsRouteImport } from './routes/terms'
 import { Route as DashboardIndexRouteImport } from './routes/dashboard.index'
 import { Route as DashboardAccountRouteImport } from './routes/dashboard.account'
 import { Route as DashboardBonusRouteImport } from './routes/dashboard.bonus'
@@ -90,9 +92,19 @@ const LoginRoute = LoginRouteImport.update({
   path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ResponsibleGamingRoute = ResponsibleGamingRouteImport.update({
   id: '/responsible-gaming',
   path: '/responsible-gaming',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DashboardIndexRoute = DashboardIndexRouteImport.update({
@@ -235,7 +247,9 @@ export interface FileRoutesByFullPath {
   '/faq': typeof FaqRoute
   '/help-center': typeof HelpCenterRoute
   '/login': typeof LoginRoute
+  '/privacy': typeof PrivacyRoute
   '/responsible-gaming': typeof ResponsibleGamingRoute
+  '/terms': typeof TermsRoute
   '/dashboard/account': typeof DashboardAccountRouteWithChildren
   '/dashboard/bonus': typeof DashboardBonusRoute
   '/dashboard/casino': typeof DashboardCasinoRoute
@@ -271,7 +285,9 @@ export interface FileRoutesByTo {
   '/faq': typeof FaqRoute
   '/help-center': typeof HelpCenterRoute
   '/login': typeof LoginRoute
+  '/privacy': typeof PrivacyRoute
   '/responsible-gaming': typeof ResponsibleGamingRoute
+  '/terms': typeof TermsRoute
   '/dashboard/bonus': typeof DashboardBonusRoute
   '/dashboard/casino': typeof DashboardCasinoRoute
   '/dashboard/exchange': typeof DashboardExchangeRoute
@@ -307,7 +323,9 @@ export interface FileRoutesById {
   '/faq': typeof FaqRoute
   '/help-center': typeof HelpCenterRoute
   '/login': typeof LoginRoute
+  '/privacy': typeof PrivacyRoute
   '/responsible-gaming': typeof ResponsibleGamingRoute
+  '/terms': typeof TermsRoute
   '/dashboard/account': typeof DashboardAccountRouteWithChildren
   '/dashboard/bonus': typeof DashboardBonusRoute
   '/dashboard/casino': typeof DashboardCasinoRoute
@@ -346,7 +364,9 @@ export interface FileRouteTypes {
     | '/faq'
     | '/help-center'
     | '/login'
+    | '/privacy'
     | '/responsible-gaming'
+    | '/terms'
     | '/dashboard/account'
     | '/dashboard/bonus'
     | '/dashboard/casino'
@@ -382,7 +402,9 @@ export interface FileRouteTypes {
     | '/faq'
     | '/help-center'
     | '/login'
+    | '/privacy'
     | '/responsible-gaming'
+    | '/terms'
     | '/dashboard/bonus'
     | '/dashboard/casino'
     | '/dashboard/exchange'
@@ -417,7 +439,9 @@ export interface FileRouteTypes {
     | '/faq'
     | '/help-center'
     | '/login'
+    | '/privacy'
     | '/responsible-gaming'
+    | '/terms'
     | '/dashboard/account'
     | '/dashboard/bonus'
     | '/dashboard/casino'
@@ -455,7 +479,9 @@ export interface RootRouteChildren {
   FaqRoute: typeof FaqRoute
   HelpCenterRoute: typeof HelpCenterRoute
   LoginRoute: typeof LoginRoute
+  PrivacyRoute: typeof PrivacyRoute
   ResponsibleGamingRoute: typeof ResponsibleGamingRoute
+  TermsRoute: typeof TermsRoute
   GameGameSlugRoute: typeof GameGameSlugRoute
 }
 
@@ -524,11 +550,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/responsible-gaming': {
       id: '/responsible-gaming'
       path: '/responsible-gaming'
       fullPath: '/responsible-gaming'
       preLoaderRoute: typeof ResponsibleGamingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/dashboard/': {
@@ -798,7 +838,9 @@ const rootRouteChildren: RootRouteChildren = {
   FaqRoute: FaqRoute,
   HelpCenterRoute: HelpCenterRoute,
   LoginRoute: LoginRoute,
+  PrivacyRoute: PrivacyRoute,
   ResponsibleGamingRoute: ResponsibleGamingRoute,
+  TermsRoute: TermsRoute,
   GameGameSlugRoute: GameGameSlugRoute,
 }
 export const routeTree = rootRouteImport

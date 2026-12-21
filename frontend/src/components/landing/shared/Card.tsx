@@ -6,15 +6,11 @@ interface CardProps {
   as?: "div" | "li"
 }
 
-/**
- * The base card surface used across Featured Categories, Trending Games,
- * Promotions, etc. — flat background, real 1px border, border brightens on
- * hover/focus. No blur, no gradient border, no glow.
- */
+/** Flat surface with a hairline border. No hover effects: cards here are content, not controls. */
 export function Card({ children, className = "", as = "div" }: CardProps) {
   const Comp = as
   return (
-    <Comp className={`landing-card landing-card-hover group rounded-(--landing-radius-lg) p-6 ${className}`}>
+    <Comp className={`rounded-[10px] border border-white/10 bg-(--landing-bg-2) p-[20px] sm:p-[24px] ${className}`}>
       {children}
     </Comp>
   )

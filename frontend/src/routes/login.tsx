@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
+import promoImage from "@/assets/hero.png";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -8,7 +9,6 @@ import { useAuth } from "@/hooks/useAuth";
 import * as authApi from "@/api/auth.api";
 import { ApiError, friendlyErrorMessage } from "@/api/api-error";
 import { Logo } from "@/components/shared/Logo";
-import promoImage from "@/assets/hero.png";
 import type { Gender } from "@/types/profile";
 
 interface LoginSearch {
@@ -139,9 +139,9 @@ function LoginPage() {
   }
 
   const taglineByView: Record<View, string> = {
-    login: "Welcome back — your games are waiting.",
-    register: "Create your account in under a minute and start playing.",
-    forgot: "Enter your number and we'll help you get back in.",
+    login: "Log in with your mobile number and password.",
+    register: "Sign up with your mobile number.",
+    forgot: "Enter your registered mobile number to reset your password.",
     reset: "Choose a new password for your account.",
   };
 
@@ -156,7 +156,7 @@ function LoginPage() {
     <div className="login-gaming-bg relative flex min-h-screen items-center justify-center overflow-hidden px-4 py-12 sm:px-6 lg:px-8">
       <div className="relative grid w-full max-w-7xl grid-cols-1 items-center gap-12 lg:grid-cols-[minmax(460px,560px)_1fr] lg:gap-16">
         <div
-          className="login-card landing-glow relative rounded-(--landing-radius-lg) p-7 shadow-token-4 sm:p-10 lg:min-h-[620px]"
+          className="login-card relative rounded-(--landing-radius-lg) p-7 shadow-token-4 sm:p-10 lg:min-h-[620px]"
           style={{ background: "var(--landing-bg-3)" }}
         >
           <Link
@@ -306,63 +306,22 @@ function LoginPage() {
           </p>
         </div>
 
+
         <AvatarPanel />
       </div>
     </div>
   );
 }
 
-/**
- * Real promo banner asset (src/assets/hero.png) on a clean solid panel —
- * one deliberate custom touch (the image tilts toward the pointer) rather
- * than a stack of ambient background effects.
- */
+/** Promo artwork (src/assets/hero.png) on a flat panel, desktop only. */
 function AvatarPanel() {
-  const imgRef = useRef<HTMLDivElement>(null);
-  const [tilt, setTilt] = useState({ x: 0, y: 0 });
-
-  function handleMouseMove(e: MouseEvent<HTMLDivElement>) {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const rect = imgRef.current?.getBoundingClientRect();
-    if (!rect) return;
-    const px = (e.clientX - rect.left) / rect.width - 0.5;
-    const py = (e.clientY - rect.top) / rect.height - 0.5;
-    setTilt({ x: py * -8, y: px * 8 });
-  }
-
-  function handleMouseLeave() {
-    setTilt({ x: 0, y: 0 });
-  }
-
   return (
-    <div
-      aria-hidden="true"
-      className="hidden justify-self-end lg:block"
-      style={{ perspective: "1200px" }}
-    >
+    <div aria-hidden="true" className="hidden justify-self-end lg:block">
       <div
-        ref={imgRef}
-        onMouseMove={handleMouseMove}
-        onMouseLeave={handleMouseLeave}
-        className="login-card relative aspect-[1448/1086] w-[660px] overflow-hidden rounded-(--landing-radius-lg) transition-transform duration-150 ease-out"
-        style={{
-          background: "var(--brand-showcase-bg-2)",
-          transform: `rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`,
-          transformStyle: "preserve-3d",
-        }}
+        className="login-card relative aspect-[1448/1086] w-[660px] overflow-hidden"
+        style={{ background: "var(--brand-showcase-bg-2)" }}
       >
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(145deg, color-mix(in srgb, var(--brand-showcase-bg-2) 88%, var(--landing-gold)), var(--brand-showcase-bg-1))",
-          }}
-        />
-        <img
-          src={promoImage}
-          alt=""
-          className="absolute inset-0 z-20 h-full w-full object-contain object-center drop-shadow-2xl"
-        />
+        <img src={promoImage} alt="" className="absolute inset-0 h-full w-full object-contain object-center" />
       </div>
     </div>
   );
@@ -999,8 +958,16 @@ function RegisterForm({ onSuccess, initialReferralCode }: { onSuccess: () => voi
             aria-invalid={!!errors.agreeTerms}
             {...register("agreeTerms")}
           />
-          I certify that I am 18 years old and I agree to the T&amp;Cs and
-          Privacy Policy
+          <span>
+            I certify that I am 18 years old and I agree to the{" "}
+            <Link to="/terms" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
+              T&amp;Cs
+            </Link>{" "}
+            and{" "}
+            <Link to="/privacy" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
+              Privacy Policy
+            </Link>
+          </span>
         </label>
         <FieldError message={errors.agreeTerms?.message} />
       </div>

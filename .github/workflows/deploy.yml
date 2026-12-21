@@ -29,6 +29,13 @@ jobs:
           script: |
             set -Eeuo pipefail
 
+            # Diagnostics: keep a copy of the full output and trace every
+            # command, so a failure always shows which command exited.
+            DEPLOY_LOG="/var/tmp/exchlotus-deploy-$(date -u +%Y%m%d-%H%M%S).log"
+            exec > >(tee -a "$DEPLOY_LOG") 2>&1
+            trap 'rc=$?; if [ "$rc" -ne 0 ]; then echo "DEPLOY SCRIPT EXITED rc=$rc at line $LINENO, last command: $BASH_COMMAND"; echo "Full log: $DEPLOY_LOG"; fi' EXIT
+            set -x
+
             APP_DIR="/home/exchlotus/apps/exchlotus"
             cd "$APP_DIR"
             test -f .env.production
