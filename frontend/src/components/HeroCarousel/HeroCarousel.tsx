@@ -120,7 +120,7 @@ export const HeroCarousel = memo(function HeroCarousel({ compact = false }: { co
         // leaving a blank gap on the right. w-full forces width to stay
         // 100% of the parent regardless; object-cover then crops the image
         // (not the box) to fit.
-        className="group relative mx-auto aspect-[1926/716] w-full max-w-[1700px] overflow-hidden rounded-[24px] border border-white/[.08] bg-(--brand-showcase-bg-1) shadow-[0_34px_100px_-52px_rgba(0,0,0,.92)] outline-none focus-visible:ring-2 focus-visible:ring-(--brand-gold-bright)"
+        className="group relative mx-auto aspect-[1926/716] w-full max-w-[1700px] overflow-hidden rounded-[12px] border border-white/10 bg-(--brand-showcase-bg-1) shadow-[0_16px_40px_-24px_rgba(0,0,0,.9)] outline-none focus-visible:ring-2 focus-visible:ring-(--brand-gold-bright)"
         {...carousel.handlers}
       >
         {banners.map((banner, index) => (

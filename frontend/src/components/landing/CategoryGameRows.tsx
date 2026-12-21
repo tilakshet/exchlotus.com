@@ -38,7 +38,7 @@ function GameSection({ title, games, onPlay }: { title: string; games: Game[]; o
   if (games.length === 0) return null
   return (
     <section aria-label={title}>
-      <h3 className="mb-3 flex items-center gap-2.5 text-xl font-extrabold tracking-tight text-(--landing-text-primary)">
+      <h3 className="mb-3 flex items-center gap-2.5 text-lg font-bold tracking-tight text-(--landing-text-primary) sm:text-2xl">
         <span aria-hidden="true" className="h-6 w-1.5 shrink-0 rounded-full" style={{ background: "linear-gradient(180deg, var(--landing-gold-text), transparent)" }} />
         {title}
       </h3>

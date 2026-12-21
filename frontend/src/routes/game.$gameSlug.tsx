@@ -24,7 +24,7 @@ function GamePage() {
         </Link>
 
         {gameQuery.isLoading && (
-          <div className="mt-8 h-[420px] animate-pulse rounded-[24px] border border-[color:var(--sb-border)] bg-[color:var(--sb-content-alt)]" />
+          <div className="mt-8 h-[420px] animate-pulse rounded-[12px] border border-[color:var(--sb-border)] bg-[color:var(--sb-content-alt)]" />
         )}
 
         {gameQuery.isError && (
@@ -44,7 +44,7 @@ function GamePage() {
         )}
 
         {game && (
-          <section className="mt-8 overflow-hidden rounded-[24px] border border-[color:var(--sb-border)] bg-[color:var(--sb-content-alt)]">
+          <section className="mt-8 overflow-hidden rounded-[12px] border border-[color:var(--sb-border)] bg-[color:var(--sb-content-alt)]">
             <div className="relative h-[360px] bg-(--brand-showcase-bg-1)">
               {game.bannerUrl && <img src={game.bannerUrl} alt="" className="absolute inset-0 size-full object-cover" />}
               <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(14,23,18,.95),rgba(14,23,18,.34))]" />
@@ -52,12 +52,12 @@ function GamePage() {
                 <p className="text-sm font-black uppercase text-[color:var(--sb-accent-gold)]">{game.provider.name}</p>
                 <h1 className="mt-2 text-4xl font-black text-[color:var(--sb-text-primary)]">{game.gameName}</h1>
                 <p className="mt-3 text-sm text-[color:var(--sb-text-secondary)]">
-                  {game.category?.name ?? "Premium game"} {game.rtp ? `with ${game.rtp}% RTP` : "from a certified provider"}.
+                  {[game.category?.name, game.rtp ? `${game.rtp}% RTP` : null].filter(Boolean).join(" · ")}
                 </p>
                 <button
                   type="button"
                   onClick={() => setLaunchingGame(game)}
-                  className="mt-7 inline-flex h-12 w-fit items-center gap-2 rounded-[14px] bg-[color:var(--sb-accent-gold)] px-5 text-sm font-black text-[color:var(--sb-accent-gold-fg)] outline-none focus-visible:ring-2 focus-visible:ring-white"
+                  className="mt-7 inline-flex h-12 w-fit items-center gap-2 rounded-[8px] bg-[color:var(--sb-accent-gold)] px-5 text-sm font-black text-[color:var(--sb-accent-gold-fg)] outline-none focus-visible:ring-2 focus-visible:ring-white"
                 >
                   <Play className="size-6.5" aria-hidden="true" />
                   Launch Game

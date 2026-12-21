@@ -25,9 +25,9 @@ export function NavSearchBar() {
     <form
       role="search"
       onSubmit={handleSubmit}
-      className="hidden min-w-0 max-w-72 flex-1 items-center gap-2 rounded-(--landing-radius-full) border border-white/20 bg-white/8 px-3.5 py-2 text-(--landing-text-primary) shadow-[inset_0_1px_0_rgba(255,255,255,.12)] backdrop-blur transition-all focus-within:border-(--landing-gold-text) focus-within:shadow-[0_0_20px_-4px_rgba(125,220,87,.6)] lg:flex"
+      className="hidden min-w-0 max-w-md flex-1 items-center gap-2.5 rounded-[10px] border border-white/10 bg-(--landing-bg-1) px-[16px] py-2.5 text-(--landing-text-primary) transition-colors duration-150 hover:border-white/25 focus-within:border-(--brand-green-text)/70 lg:flex"
     >
-      <Search className="size-5 shrink-0 text-(--landing-text-secondary)" aria-hidden="true" />
+      <Search className="size-[18px] shrink-0 text-(--landing-text-secondary)" aria-hidden="true" />
       <label htmlFor="nav-search" className="sr-only">
         Search games
       </label>

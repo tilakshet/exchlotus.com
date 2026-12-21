@@ -3,7 +3,6 @@ import { HeroCarousel } from "@/components/HeroCarousel/HeroCarousel"
 import { ProviderLogoCarousel } from "@/components/shared/ProviderLogoCarousel"
 import { CategoryGameRows } from "@/features/games/CategoryGameRows"
 import { TrendingGamesRow } from "@/features/games/TrendingGamesRow"
-import { RecentBigWinsRow } from "@/features/wins/RecentBigWinsRow"
 
 export const Route = createFileRoute("/dashboard/")({
   component: Dashboard,
@@ -11,14 +10,12 @@ export const Route = createFileRoute("/dashboard/")({
 
 function Dashboard() {
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-[32px]">
       <div className="-mx-4 sm:-mx-6">
         <HeroCarousel compact />
       </div>
 
       <ProviderLogoCarousel />
-
-      <RecentBigWinsRow />
 
       <TrendingGamesRow />
 

@@ -10,7 +10,7 @@ export function CategoryRowSkeleton() {
     <div className="scrollbar-none flex gap-3 overflow-x-auto">
       {Array.from({ length: 4 }, (_, i) => (
         <div key={i} className="w-28 shrink-0 overflow-hidden rounded-[var(--sb-radius-lg)] border border-[color:var(--sb-border)] sm:w-48">
-          <div className="aspect-[4/3] animate-pulse bg-[color:var(--sb-content-alt)]" />
+          <div className="mj-skeleton aspect-[4/3]" />
         </div>
       ))}
     </div>
@@ -25,7 +25,6 @@ export function CategoryRowSkeleton() {
 function LiveDot() {
   return (
     <span aria-hidden="true" className="relative flex size-2.5 shrink-0">
-      <span className="absolute inline-flex size-full animate-ping rounded-full bg-[color:var(--brand-green-text)] opacity-75" />
       <span className="relative inline-flex size-2.5 rounded-full bg-[color:var(--brand-green-text)]" />
     </span>
   )
@@ -79,13 +78,13 @@ export function CategoryRowView({
   }
 
   const arrowClass =
-    "hidden size-9 items-center justify-center rounded-full border border-[color:var(--sb-border)] bg-white/5 text-[color:var(--sb-text-primary)] outline-none transition-colors hover:bg-white/15 focus-visible:ring-2 focus-visible:ring-[color:var(--sb-accent-gold)] sm:flex"
+    "mj-icon-btn hidden size-9 items-center justify-center rounded-[8px] text-[color:var(--sb-text-primary)] outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--sb-accent-gold)] sm:flex"
 
   return (
     <div>
       <div className="mb-3 flex items-center justify-between gap-3">
-        <h3 className="flex items-center gap-2.5 text-xl font-extrabold tracking-tight text-[color:var(--sb-text-primary)] sm:text-2xl">
-          <span aria-hidden="true" className="h-7 w-1.5 shrink-0 rounded-full" style={{ background: "linear-gradient(180deg, var(--sb-accent-gold), var(--sb-accent-purple-fill))" }} />
+        <h3 className="flex items-center gap-2.5 text-lg font-bold tracking-tight text-[color:var(--sb-text-primary)] sm:text-2xl">
+          <span aria-hidden="true" className="mj-rule h-7 w-[4px] shrink-0 rounded-full" />
           {label}
           {live && <LiveDot />}
         </h3>
@@ -94,7 +93,7 @@ export function CategoryRowView({
             to="/dashboard/category/$categoryCode"
             params={{ categoryCode: code }}
             aria-label={`View all ${name} games`}
-            className="flex h-9 items-center gap-1 rounded-full border border-[color:var(--sb-border)] bg-white/5 px-3.5 text-sm font-semibold text-[color:var(--sb-accent-gold)] outline-none transition-colors hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-[color:var(--sb-accent-gold)]"
+            className="mj-icon-btn flex h-9 items-center gap-1 rounded-[8px] px-3.5 text-sm font-semibold text-[color:var(--sb-text-primary)] outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--sb-accent-gold)]"
           >
             More
             <ChevronRight className="size-4" aria-hidden="true" />
@@ -107,9 +106,9 @@ export function CategoryRowView({
           </button>
         </div>
       </div>
-      <ul ref={listRef} className="scrollbar-none flex gap-3 overflow-x-auto scroll-smooth pb-2 sm:gap-4">
+      <ul ref={listRef} className="scrollbar-none flex gap-3 overflow-x-auto scroll-smooth pb-[12px] pt-[4px] sm:gap-4">
         {games.map((game) => (
-          <li key={game.id} className="w-32 shrink-0 sm:w-48">
+          <li key={game.id} className="w-36 shrink-0 sm:w-48">
             <GameCard game={game} onPlay={onPlay} />
           </li>
         ))}
@@ -142,8 +141,8 @@ export function CategoryRow({
     const label = heading ?? name
     return (
       <div>
-        <h3 className="mb-3 flex items-center gap-2.5 text-xl font-extrabold tracking-tight text-[color:var(--sb-text-primary)]">
-          <span aria-hidden="true" className="h-6 w-1.5 shrink-0 rounded-full" style={{ background: "linear-gradient(180deg, var(--sb-accent-gold), transparent)" }} />
+        <h3 className="mb-3 flex items-center gap-2.5 text-lg font-bold tracking-tight text-[color:var(--sb-text-primary)]">
+          <span aria-hidden="true" className="mj-rule h-6 w-[4px] shrink-0 rounded-full" />
           {label}
           {live && <LiveDot />}
         </h3>

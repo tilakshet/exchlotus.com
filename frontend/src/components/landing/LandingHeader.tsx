@@ -1,12 +1,10 @@
-import { useEffect, useState } from "react"
 import { Link } from "@tanstack/react-router"
-import { Wallet } from "lucide-react"
 import { useAuth } from "@/hooks/useAuth"
-import { useWallet } from "@/hooks/useWallet"
 import { useProfile } from "@/hooks/useProfile"
 import { Logo } from "@/components/shared/Logo"
 import { UserAvatar } from "@/components/shared/UserAvatar"
 import { NavSearchBar } from "@/components/shared/NavSearchBar"
+import { DepositButton, NotificationBell, WalletChip } from "@/components/dashboard-shell/TopNavbar"
 
 /**
  * Sticky header: logo, search (desktop only, see NavSearchBar), auth —
@@ -19,32 +17,20 @@ import { NavSearchBar } from "@/components/shared/NavSearchBar"
  * into a fully solid bar.
  */
 export function LandingHeader() {
-  const [scrolled, setScrolled] = useState(false)
   const { isAuthenticated } = useAuth()
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24)
-    onScroll()
-    window.addEventListener("scroll", onScroll, { passive: true })
-    return () => window.removeEventListener("scroll", onScroll)
-  }, [])
 
   return (
     <header
-      className={`fixed inset-x-2 top-2 z-50 rounded-[28px] border-[3px] backdrop-blur-xl transition-all duration-300 sm:inset-x-3 ${
-        scrolled
-          ? "bg-(--landing-bg-1) border-transparent shadow-[0_4px_28px_rgb(0_0_0/45%)]"
-          : "bg-[color-mix(in_srgb,var(--landing-bg-1)_68%,transparent)] border-transparent"
-      }`}
+      className="mj-panel border-b fixed inset-x-0 top-0 z-50"
     >
-      <div className="flex items-center justify-between gap-4 px-4 py-2 sm:px-6 lg:px-8">
+      <div className="flex items-center justify-between gap-4 px-[12px] py-[8px] sm:px-[20px]">
         <Link
           to="/"
           aria-label="exchlotus home"
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
           className="group rounded-sm px-1 outline-none transition-transform duration-200 hover:scale-[1.03] focus-visible:ring-2 focus-visible:ring-(--landing-gold)"
         >
-          <Logo heightClass="h-14 sm:h-[72px]" />
+          <Logo heightClass="h-11 sm:h-14" />
         </Link>
 
         <div className="ml-auto flex min-w-0 items-center justify-end gap-3">
@@ -57,14 +43,14 @@ export function LandingHeader() {
               <Link
                 to="/login"
                 search={{ view: "register" }}
-                className="landing-cta-green landing-shine shrink-0 whitespace-nowrap rounded-(--landing-radius-sm) px-8 py-4 text-sm font-black outline-none focus-visible:ring-2 focus-visible:ring-(--landing-text-primary)"
+                className="landing-cta-green shrink-0 whitespace-nowrap rounded-(--landing-radius-sm) px-[18px] py-2.5 text-sm font-black sm:px-[26px] outline-none focus-visible:ring-2 focus-visible:ring-(--landing-text-primary)"
               >
                 Sign Up
               </Link>
               <Link
                 to="/login"
                 search={{ view: "login" }}
-                className="landing-cta-purple landing-shine shrink-0 whitespace-nowrap rounded-(--landing-radius-sm) px-8 py-4 text-sm font-black outline-none focus-visible:ring-2 focus-visible:ring-(--landing-text-primary)"
+                className="landing-cta-purple shrink-0 whitespace-nowrap rounded-(--landing-radius-sm) px-[18px] py-2.5 text-sm font-black sm:px-[26px] outline-none focus-visible:ring-2 focus-visible:ring-(--landing-text-primary)"
               >
                 Login
               </Link>
@@ -82,30 +68,21 @@ export function LandingHeader() {
 // in — landing/dashboard is a single unified auth session either way.
 function ProfileMenu() {
   const { user } = useAuth()
-  const { data: wallet, isLoading: walletLoading } = useWallet()
   const { data: profile } = useProfile()
 
   if (!user) return null
 
   return (
-    <div className="flex items-center gap-2.5">
-      <div className="hidden origin-center items-center gap-2 rounded-(--landing-radius-sm) border border-(--landing-border) px-4 py-2.5 text-base text-(--landing-text-primary) transition-transform duration-300 ease-out hover:scale-110 sm:flex">
-        <Wallet className="size-6.5 text-(--landing-emerald)" aria-hidden="true" />
-        {walletLoading || !wallet ? (
-          <span className="inline-block h-4 w-14 animate-pulse rounded bg-(--landing-border-strong)" aria-label="Loading wallet balance" />
-        ) : (
-          <span aria-label={`Wallet balance ${wallet.balance.toLocaleString("en-IN")} rupees`}>
-            ₹{wallet.balance.toLocaleString("en-IN")}
-          </span>
-        )}
-      </div>
-
+    <div className="flex items-center gap-2 sm:gap-2.5">
+      <WalletChip />
+      <DepositButton />
+      <NotificationBell />
       <Link
         to="/dashboard/account"
         aria-label="My Account"
-        className="flex items-center gap-2 rounded-full border border-(--landing-border) bg-(--landing-bg-2) p-1 outline-none transition-colors duration-200 hover:border-(--landing-gold) hover:bg-(--landing-bg-3) hover:shadow-[0_0_0_4px_color-mix(in_srgb,var(--landing-gold)_25%,transparent)] focus-visible:ring-2 focus-visible:ring-(--landing-gold)"
+        className="flex items-center rounded-full border border-white/10 p-[2px] outline-none transition-colors duration-150 hover:border-white/30 focus-visible:ring-2 focus-visible:ring-(--landing-gold)"
       >
-        <UserAvatar sizeClassName="size-9" background="var(--landing-gold)" color="var(--landing-gold-fg)" className="ring-2 ring-(--landing-gold)/30" gender={profile?.gender} />
+        <UserAvatar sizeClassName="size-[32px] sm:size-9" background="var(--landing-gold)" color="var(--landing-gold-fg)" className="" gender={profile?.gender} />
       </Link>
     </div>
   )

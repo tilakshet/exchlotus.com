@@ -1,51 +1,26 @@
 import { Link } from "@tanstack/react-router"
-import { Headset, Lock, ShieldCheck, Trophy, Wallet, Zap } from "lucide-react"
 import { FaDiscord, FaInstagram, FaTelegram, FaXTwitter } from "react-icons/fa6"
 import { socialLinks, type SocialId } from "@/data/landing"
 import { Logo } from "@/components/shared/Logo"
-
-const paymentMethods = ["UPI", "Netbanking", "Cards", "Wallets"]
-
-// Only claims that are actually true of this build (real TLS over HTTPS in
-// production, instant balance writes) — no fabricated licences, audits or
-// payment-partner certifications.
-const trustBadges = [
-  { icon: ShieldCheck, label: "SSL Secured" },
-  { icon: Lock, label: "Data Encrypted" },
-  { icon: Zap, label: "Instant Deposits" },
-  { icon: Zap, label: "Instant Withdrawals" },
-  { icon: Trophy, label: "Fair Play" },
-  { icon: Headset, label: "24/7 Support" },
-]
 
 // Account links go through real pages that redirect logged-out visitors to
 // /login (see dashboard.account.tsx's beforeLoad guard) — not dead links.
 const columns = [
   {
-    title: "Account",
-    links: [
-      { label: "My Profile", to: "/dashboard/account/profile" },
-      { label: "My Wallet", to: "/dashboard/account" },
-      { label: "Transactions", to: "/dashboard/account/history" },
-      { label: "Withdraw", to: "/dashboard/account/withdraw" },
-    ],
-  },
-  {
     title: "Games",
     links: [
       { label: "Casino", to: "/dashboard/casino" },
-      { label: "Sportsbook", to: "/dashboard/sportsbook" },
       { label: "Live Casino", to: "/dashboard/live-casino" },
-      { label: "Promotions", to: "/dashboard/promotions" },
+      { label: "Providers", to: "/dashboard/providers" },
     ],
   },
   {
-    title: "Company",
+    title: "Account",
     links: [
-      { label: "About Us", to: "/about" },
-      { label: "Careers", to: "/careers" },
-      { label: "Blog", to: "/blog" },
-      { label: "Contact Us", to: "/contact" },
+      { label: "Wallet", to: "/dashboard/account" },
+      { label: "Deposit", to: "/dashboard/account/deposit" },
+      { label: "Withdraw", to: "/dashboard/account/withdraw" },
+      { label: "Transactions", to: "/dashboard/account/history" },
     ],
   },
   {
@@ -53,12 +28,18 @@ const columns = [
     links: [
       { label: "Help Center", to: "/help-center" },
       { label: "FAQ", to: "/faq" },
+      { label: "Contact Us", to: "/contact" },
+    ],
+  },
+  {
+    title: "Company",
+    links: [
+      { label: "About Us", to: "/about" },
       { label: "Responsible Gaming", to: "/responsible-gaming" },
     ],
   },
 ] as const
 
-// Real brand marks (react-icons/fa6), not lucide's generic shapes.
 const socialIcon: Record<SocialId, typeof FaTelegram> = {
   telegram: FaTelegram,
   x: FaXTwitter,
@@ -66,78 +47,53 @@ const socialIcon: Record<SocialId, typeof FaTelegram> = {
   discord: FaDiscord,
 }
 
-// Shared by both the external <a> and the /dashboard fallback <Link> below.
-const socialIconClass =
-  "flex size-10 items-center justify-center rounded-full border bg-(--landing-glass) text-(--landing-text-secondary) outline-none transition-all duration-200 hover:-translate-y-0.5 hover:scale-105 hover:border-(--landing-gold) hover:bg-(--landing-gold) hover:text-(--landing-gold-fg) focus-visible:ring-2 focus-visible:ring-(--landing-gold) active:scale-95"
-const socialIconStyle = { borderColor: "var(--landing-border-strong)" } as const
-
 export function LandingFooter() {
-  return (
-    <footer
-      className="relative overflow-hidden border-t-[3px] px-4 pt-8 pb-6 sm:px-6 lg:px-8"
-      style={{
-        background: "linear-gradient(160deg, var(--landing-bg-3), var(--landing-bg-2) 45%, var(--landing-bg-1) 85%)",
-        borderColor: "var(--landing-gold)",
-      }}
-    >
-      {/* Soft blue spotlight bleeding down from the top border. */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-48"
-        style={{ background: "radial-gradient(ellipse 60% 100% at 50% 0%, color-mix(in srgb, var(--landing-gold) 18%, transparent), transparent 75%)" }}
-      />
+  // Only channels that are actually configured (VITE_SOCIAL_*_URL) are shown.
+  const socials = socialLinks.filter((s) => s.href)
 
-      <div className="relative flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between lg:gap-10">
-        {/* Brand + socials */}
-        <div className="flex shrink-0 flex-col gap-3 lg:w-60">
+  return (
+    <footer className="border-t border-white/10 bg-(--landing-bg-1) px-[16px] pt-10 pb-[24px] sm:px-[24px] lg:px-[32px]">
+      <div className="mx-auto grid max-w-7xl gap-x-[32px] gap-y-[32px] sm:grid-cols-2 lg:grid-cols-[1.4fr_repeat(4,1fr)]">
+        <div className="sm:col-span-2 lg:col-span-1">
           <Link
             to="/"
             aria-label="exchlotus home"
-            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            onClick={() => window.scrollTo({ top: 0 })}
             className="inline-flex w-fit rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-(--landing-gold)"
           >
-            <Logo heightClass="h-16" />
+            <Logo heightClass="h-12" />
           </Link>
-          <p className="max-w-xs text-sm text-(--landing-text-secondary)">
-            Sportsbook, live casino, and slots on one platform.
+          <p className="mt-[12px] max-w-xs text-sm text-(--landing-text-secondary)">
+            Slots, crash games, card games and live casino, played from one wallet.
           </p>
-          {/* socialLinks always has all four — a channel with no
-              VITE_SOCIAL_*_URL configured (href: null) goes to /dashboard
-              in-app instead of an external link, see data/landing.ts. */}
-          <ul className="flex gap-3">
-            {socialLinks.map((social) => {
-              const Icon = socialIcon[social.id]
-              return (
-                <li key={social.id}>
-                  {social.href ? (
+          {socials.length > 0 && (
+            <ul className="mt-[16px] flex gap-[8px]">
+              {socials.map((social) => {
+                const Icon = socialIcon[social.id]
+                return (
+                  <li key={social.id}>
                     <a
-                      href={social.href}
+                      href={social.href!}
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`${social.label} (opens in a new tab)`}
-                      className={socialIconClass}
-                      style={socialIconStyle}
+                      className="flex size-9 items-center justify-center rounded-[8px] border border-white/10 text-(--landing-text-secondary) outline-none transition-colors hover:border-white/30 hover:text-(--landing-text-primary) focus-visible:ring-2 focus-visible:ring-(--landing-gold)"
                     >
-                      <Icon className="size-4.5" aria-hidden="true" />
+                      <Icon className="size-[18px]" aria-hidden="true" />
                     </a>
-                  ) : (
-                    <Link to="/dashboard" aria-label={social.label} className={socialIconClass} style={socialIconStyle}>
-                      <Icon className="size-4.5" aria-hidden="true" />
-                    </Link>
-                  )}
-                </li>
-              )
-            })}
-          </ul>
+                  </li>
+                )
+              })}
+            </ul>
+          )}
         </div>
 
-        {/* Link columns */}
-        <div className="grid flex-1 grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-4">
+        {/* Two columns side by side on phones, one per grid track on desktop. */}
+        <div className="grid grid-cols-2 gap-x-[24px] gap-y-[28px] sm:col-span-2 sm:grid-cols-4 lg:col-span-4">
           {columns.map((col) => (
-            <div key={col.title}>
-              <h3 className="text-sm font-bold tracking-[0.08em] uppercase text-(--landing-gold-text)">{col.title}</h3>
-              <span aria-hidden="true" className="mt-2 block h-[3px] w-9 rounded-full" style={{ background: "linear-gradient(90deg, var(--landing-gold), transparent)" }} />
-              <ul className="mt-3 flex flex-col gap-2">
+            <nav key={col.title} aria-label={col.title}>
+              <h3 className="text-xs font-semibold tracking-[0.08em] text-(--landing-text-primary) uppercase">{col.title}</h3>
+              <ul className="mt-[12px] flex flex-col gap-2.5">
                 {col.links.map((link) => (
                   <li key={link.label}>
                     <Link
@@ -149,59 +105,45 @@ export function LandingFooter() {
                   </li>
                 ))}
               </ul>
-            </div>
+            </nav>
           ))}
         </div>
-
-        {/* Secure & trusted badges */}
-        <div className="shrink-0 lg:w-64">
-          <h3 className="text-sm font-bold tracking-[0.08em] uppercase text-(--landing-gold-text)">Secure &amp; Trusted</h3>
-          <span aria-hidden="true" className="mt-2 block h-[3px] w-9 rounded-full" style={{ background: "linear-gradient(90deg, var(--landing-gold), transparent)" }} />
-          <div className="mt-3 grid grid-cols-3 gap-2 lg:grid-cols-2">
-            {trustBadges.map(({ icon: Icon, label }) => (
-              <div
-                key={label}
-                className="group landing-card-hover flex flex-col items-center gap-1.5 rounded-(--landing-radius-md) border px-2 py-2.5 text-center"
-                style={{ borderColor: "var(--landing-border)", background: "var(--landing-glass)" }}
-              >
-                <span
-                  className="flex size-8 shrink-0 items-center justify-center rounded-full transition-transform duration-200 group-hover:scale-110"
-                  style={{ background: "color-mix(in srgb, var(--landing-emerald) 25%, transparent)", boxShadow: "0 0 0 1px color-mix(in srgb, var(--landing-emerald) 40%, transparent)" }}
-                >
-                  <Icon className="size-4" style={{ color: "var(--landing-gold-text)" }} aria-hidden="true" strokeWidth={2.1} />
-                </span>
-                <span className="text-[11px] leading-tight font-semibold text-(--landing-text-primary)">{label}</span>
-              </div>
-            ))}
-          </div>
-        </div>
       </div>
 
-      {/* Payments + 18+ strip and legal line */}
-      <div
-        className="relative mt-8 flex flex-col gap-3 border-t pt-4 text-sm text-(--landing-text-primary) sm:flex-row sm:items-center sm:justify-between"
-        style={{ borderColor: "var(--landing-border)" }}
-      >
-        <div className="flex items-center gap-2 font-semibold">
-          <Wallet className="size-5" style={{ color: "var(--landing-gold-text)" }} aria-hidden="true" />
-          {paymentMethods.join(" · ")}
+      <div className="mx-auto mt-10 grid max-w-7xl gap-[16px] border-t border-white/10 pt-[24px] text-xs text-(--landing-text-muted) lg:grid-cols-[1fr_auto] lg:items-start lg:gap-x-[40px]">
+        <div className="flex flex-col gap-[10px]">
+          <p>
+            <span className="font-semibold text-(--landing-text-secondary)">Payments.</span> Deposits by UPI. Withdrawals by bank
+            transfer to your registered account, after review.
+          </p>
+          <p className="flex items-start gap-[10px]">
+            <span className="mt-px inline-flex h-[20px] shrink-0 items-center rounded-[4px] border border-(--landing-gold)/60 px-[6px] text-[11px] font-bold text-(--landing-gold)">
+              18+
+            </span>
+            <span className="max-w-3xl">
+              You must be 18 or older to play. Gambling can be addictive; play within your means.{" "}
+              <Link to="/responsible-gaming" className="underline underline-offset-2 hover:text-(--landing-text-primary)">
+                Responsible gaming
+              </Link>
+            </span>
+          </p>
         </div>
-        <span className="flex items-center gap-2 font-medium">
-          <span
-            className="flex size-7 items-center justify-center rounded-full text-[11px] font-black"
-            style={{ background: "var(--landing-gold)", color: "var(--landing-gold-fg)" }}
+        <div className="flex flex-wrap items-center gap-x-[16px] gap-y-[8px] lg:justify-end">
+          <Link to="/terms" className="rounded-sm underline underline-offset-2 hover:text-(--landing-text-primary)">
+            Terms &amp; Conditions
+          </Link>
+          <Link to="/privacy" className="rounded-sm underline underline-offset-2 hover:text-(--landing-text-primary)">
+            Privacy Policy
+          </Link>
+          <p>© {new Date().getFullYear()} EXCHLOTUS</p>
+          <button
+            type="button"
+            onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })}
+            className="rounded-sm text-(--landing-text-secondary) underline underline-offset-2 outline-none hover:text-(--landing-text-primary) focus-visible:ring-2 focus-visible:ring-(--landing-gold)"
           >
-            18+
-          </span>
-          Play Responsibly
-        </span>
-      </div>
-
-      <div className="relative mt-3 flex flex-col gap-1 text-xs text-(--landing-text-muted) sm:flex-row sm:items-center sm:justify-between">
-        <p className="max-w-2xl">
-          18+ only. Gambling can be addictive — please play responsibly and within your means.
-        </p>
-        <p>© {new Date().getFullYear()} exchlotus. All rights reserved.</p>
+            Back to top
+          </button>
+        </div>
       </div>
     </footer>
   )
