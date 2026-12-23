@@ -15,12 +15,12 @@ import type { Game } from "@/types/catalog"
  * two accents (green/purple) — no colors outside the theme's palette.
  */
 const categoryArt: Record<string, { icon: LucideIcon; from: string; to: string }> = {
-  slots: { icon: Dices, from: "#0F3D2A", to: "#64F0AD" },
-  "live-casino": { icon: Spade, from: "#2e2118", to: "#C6A66A" },
-  "crash-games": { icon: Rocket, from: "#0F3D2A", to: "#64F0AD" },
+  slots: { icon: Dices, from: "#0D3A0A", to: "#7BE06C" },
+  "live-casino": { icon: Spade, from: "#2e2118", to: "#22D3C5" },
+  "crash-games": { icon: Rocket, from: "#0D3A0A", to: "#7BE06C" },
   "table-games": { icon: Gem, from: "#064e3b", to: "#34d399" },
 }
-const fallbackArt = { icon: Dices, from: "#070D0A", to: "#20D982" }
+const fallbackArt = { icon: Dices, from: "#0A0A0A", to: "#4CC73C" }
 
 /**
  * Real banner art (450x345 from the provider — a 4:3-ish landscape) already
@@ -71,7 +71,7 @@ export function GameCard({ game, onPlay }: { game: Game; onPlay: (game: Game) =>
         {/* Styled placeholder is ALWAYS rendered underneath the banner, so a
             slow, blank or failed image never leaves an empty dark box — the
             image simply fades in on top of it once it has really loaded. */}
-        <div className="absolute inset-0 flex items-center justify-center bg-[#10251A]">
+        <div className="absolute inset-0 flex items-center justify-center bg-[#171717]">
           <ArtIcon className="size-12 text-white/15 sm:size-16" aria-hidden="true" strokeWidth={1.4} />
         </div>
 
@@ -98,7 +98,7 @@ export function GameCard({ game, onPlay }: { game: Game; onPlay: (game: Game) =>
         >
           <span
             aria-hidden="true"
-            className="absolute inset-0 flex items-center justify-center bg-[#070D0A]/45 opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-within:opacity-100"
+            className="absolute inset-0 flex items-center justify-center bg-[#0A0A0A]/45 opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-within:opacity-100"
           >
             <span
               className="flex items-center gap-1 rounded-[8px] px-2.5 py-1.5 text-xs font-bold text-[color:var(--sb-accent-gold-fg)] sm:gap-2 sm:px-5 sm:py-2.5 sm:text-sm"
@@ -115,9 +115,9 @@ export function GameCard({ game, onPlay }: { game: Game; onPlay: (game: Game) =>
           onClick={() => toggleFavorite(game.gameId)}
           aria-pressed={favorited}
           aria-label={favorited ? `Remove ${game.gameName} from favorites` : `Add ${game.gameName} to favorites`}
-          className="absolute right-1.5 top-1.5 z-10 flex size-6 items-center justify-center rounded-[8px] bg-[#070D0A]/60 outline-none transition-colors hover:bg-[#070D0A]/90 focus-visible:ring-2 focus-visible:ring-[color:var(--sb-accent-gold)] sm:right-3 sm:top-3 sm:size-9"
+          className="absolute right-1.5 top-1.5 z-10 flex size-6 items-center justify-center rounded-[8px] bg-[#0A0A0A]/60 outline-none transition-colors hover:bg-[#0A0A0A]/90 focus-visible:ring-2 focus-visible:ring-[color:var(--sb-accent-gold)] sm:right-3 sm:top-3 sm:size-9"
         >
-          <Heart className={`size-3 sm:size-4.5 ${favorited ? "fill-[#20D982] text-[#20D982]" : "text-[#F2F5F2]"}`} aria-hidden="true" />
+          <Heart className={`size-3 sm:size-4.5 ${favorited ? "fill-[#4CC73C] text-[#4CC73C]" : "text-[#F5F5F5]"}`} aria-hidden="true" />
         </button>
       </div>
 

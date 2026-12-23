@@ -27,12 +27,12 @@ export function TopNavbar() {
     const { isAuthenticated } = useAuth()
 
     return (
-        <header className="mj-panel border-b sticky top-0 z-40 flex min-h-[60px] items-center gap-[12px] px-[12px] py-[8px] text-(--landing-text-primary) sm:min-h-[73px] sm:gap-[16px] sm:px-[20px]">
+        <header className="mj-panel border-b sticky top-0 z-40 after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-gradient-to-r after:from-transparent after:via-[#4CC73C]/55 after:to-transparent flex min-h-[60px] items-center gap-[12px] px-[12px] py-[8px] max-[359px]:gap-[6px] max-[359px]:px-[8px] text-(--landing-text-primary) sm:min-h-[73px] sm:gap-[16px] sm:px-[20px]">
             <Link
                 to={isAuthenticated ? "/dashboard" : "/"}
                 className="rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-(--landing-gold)"
             >
-                <Logo heightClass="h-[26px] sm:h-[34px]" />
+                <Logo heightClass="h-[22px] min-[360px]:h-[26px] sm:h-[34px]" />
             </Link>
 
             <NavSearchBar />
@@ -59,13 +59,13 @@ function LoggedOutActions() {
             <Link
                 to="/login"
                 search={{ view: "register" }}
-                className="landing-cta-green flex h-[34px] items-center justify-center gap-1.5 rounded-[8px] px-[14px] text-[13px] font-bold outline-none sm:h-[40px] sm:rounded-(--landing-radius-sm) sm:text-sm sm:font-black focus-visible:ring-2 focus-visible:ring-(--landing-text-primary) sm:px-[26px]"
+                className="landing-cta-green flex h-[34px] items-center justify-center gap-1.5 rounded-[8px] px-[14px] max-[359px]:px-[9px] text-[13px] font-bold outline-none sm:h-[40px] sm:rounded-(--landing-radius-sm) sm:text-sm sm:font-black focus-visible:ring-2 focus-visible:ring-(--landing-text-primary) sm:px-[26px]"
             >
                 Sign Up
             </Link>
             <Link
                 to="/login"
-                className="landing-cta-purple flex h-[34px] items-center justify-center gap-1.5 rounded-[8px] px-[14px] text-[13px] font-bold outline-none sm:h-[40px] sm:rounded-(--landing-radius-sm) sm:text-sm sm:font-black focus-visible:ring-2 focus-visible:ring-(--landing-text-primary) sm:px-[26px]"
+                className="border border-[#4A4A4A] bg-white/5 text-(--landing-text-primary) transition-colors hover:bg-white/10 flex h-[34px] items-center justify-center gap-1.5 rounded-[8px] px-[14px] max-[359px]:px-[9px] text-[13px] font-bold outline-none sm:h-[40px] sm:rounded-(--landing-radius-sm) sm:text-sm sm:font-black focus-visible:ring-2 focus-visible:ring-(--landing-text-primary) sm:px-[26px]"
             >
                 Login
             </Link>
@@ -86,11 +86,11 @@ export function WalletChip() {
             <Link
                 to="/dashboard/account/deposit"
                 aria-label="Open deposit page"
-                className="flex items-center gap-2 rounded-[10px] border border-white/10 bg-(--landing-bg-1) py-[8px] pr-[14px] pl-[12px] text-sm font-bold tabular-nums text-(--landing-text-primary) outline-none transition-colors duration-150 hover:border-white/25 focus-visible:ring-2 focus-visible:ring-(--landing-gold) sm:text-base"
+                className="flex items-center gap-2 rounded-[10px] border border-[#2B2B2B] bg-(--landing-bg-1) py-[8px] pr-[14px] pl-[12px] text-sm font-bold tabular-nums text-(--landing-text-primary) outline-none transition-colors duration-150 hover:border-white/25 focus-visible:ring-2 focus-visible:ring-(--landing-gold) sm:text-base"
             >
                 <span className="flex items-center gap-2.5 sm:gap-3">
                     <Wallet
-                        className="size-[20px] shrink-0 text-(--brand-green-text) sm:size-[22px]"
+                        className="size-[20px] shrink-0 text-(--landing-gold-text) sm:size-[22px]"
                         aria-hidden="true"
                         strokeWidth={2}
                     />
@@ -112,7 +112,7 @@ export function DepositButton() {
     return (
         <Link
             to="/dashboard/account/deposit"
-            className="landing-cta-green flex h-10 items-center justify-center gap-1.5 rounded-[10px] px-3.5 text-sm font-black outline-none focus-visible:ring-2 focus-visible:ring-(--landing-text-primary) sm:h-11 sm:px-[20px]"
+            className="landing-cta-green flex max-[359px]:hidden h-10 items-center justify-center gap-1.5 rounded-[10px] px-3.5 text-sm font-black outline-none focus-visible:ring-2 focus-visible:ring-(--landing-text-primary) sm:h-11 sm:px-[20px]"
         >
             <Plus className="size-[16px]" aria-hidden="true" strokeWidth={3} />
             <span className="hidden min-[420px]:inline">Deposit</span>
@@ -194,7 +194,7 @@ export function ProfileChip() {
         <Link
             to="/dashboard/account"
             aria-label="My Account"
-            className="flex items-center rounded-full border border-white/10 p-[2px] outline-none transition-colors duration-150 hover:border-white/30 focus-visible:ring-2 focus-visible:ring-(--landing-gold)"
+            className="flex items-center rounded-full border border-[#2B2B2B] p-[2px] outline-none transition-colors duration-150 hover:border-white/30 focus-visible:ring-2 focus-visible:ring-(--landing-gold)"
         >
             <UserAvatar sizeClassName="size-[32px] sm:size-9" background="var(--landing-gold)" color="var(--landing-gold-fg)" className="" gender={profile?.gender} />
         </Link>

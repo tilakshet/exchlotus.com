@@ -16,10 +16,10 @@ export function RailTooltip({ label, children }: { label: string; children: Reac
           <Tooltip.Content
             side="right"
             sideOffset={12}
-            className="z-[60] rounded-lg bg-[#20D982] px-3 py-1.5 text-sm font-bold text-[#06130C] shadow-[0_8px_24px_-6px_rgba(0,0,0,.7)]"
+            className="z-[60] rounded-lg bg-[#4CC73C] px-3 py-1.5 text-sm font-bold text-[#06130A] shadow-[0_8px_24px_-6px_rgba(0,0,0,.7)]"
           >
             {label}
-            <Tooltip.Arrow className="fill-[#20D982]" />
+            <Tooltip.Arrow className="fill-[#4CC73C]" />
           </Tooltip.Content>
         </Tooltip.Portal>
       </Tooltip.Root>
