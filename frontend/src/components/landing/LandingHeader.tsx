@@ -58,7 +58,7 @@ export function LandingHeader() {
           )}
         </div>
       </div>
-      <div aria-hidden="true" className="h-px w-full bg-gradient-to-r from-transparent via-[#4CC73C]/55 to-transparent" />
+      <div aria-hidden="true" className="h-px w-full bg-gradient-to-r from-transparent via-white/25 to-transparent" />
     </header>
   )
 }

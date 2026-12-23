@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router"
 import { HeroCarousel } from "@/components/HeroCarousel/HeroCarousel"
 import { ProviderLogoCarousel } from "@/components/shared/ProviderLogoCarousel"
 import { CategoryGameRows } from "@/features/games/CategoryGameRows"
+import { GameCatalogSection } from "@/features/games/GameCatalogSection"
 import { TrendingGamesRow } from "@/features/games/TrendingGamesRow"
 
 export const Route = createFileRoute("/dashboard/")({
@@ -20,6 +21,8 @@ function Dashboard() {
       <TrendingGamesRow />
 
       <CategoryGameRows />
+
+      <GameCatalogSection showCategoryTabs />
     </div>
   )
 }
