@@ -168,7 +168,7 @@ function LoginPage() {
           </Link>
 
           <div className="flex items-center gap-3">
-            <Logo heightClass="h-20" />
+            <Logo heightClass="h-[48px] lg:h-[56px]" />
           </div>
 
           <h1

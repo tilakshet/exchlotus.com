@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router"
 import { LandingHeader } from "@/components/landing/LandingHeader"
 import { LandingSidebar } from "@/components/landing/LandingSidebar"
 import { BottomNavBar } from "@/components/dashboard-shell/BottomNavBar"
-import { DASHBOARD_NAV_ITEMS } from "@/data/dashboardShell"
+import { MOBILE_NAV_ITEMS } from "@/data/dashboardShell"
 import { HeroCarousel } from "@/components/HeroCarousel/HeroCarousel"
 import { ProviderLogoCarousel } from "@/components/shared/ProviderLogoCarousel"
 import { TrendingGamesRow } from "@/components/landing/TrendingGamesRow"
@@ -25,7 +25,7 @@ export const Route = createFileRoute("/")({
  * LandingSidebar is fixed (desktop only, see its own doc comment for the
  * header-height offset); the `lg:pl-44` below reserves its width in normal
  * flow so hero/sections/footer never render underneath it. Below 1024px,
- * LandingSidebar hides and BottomNavBar (same DASHBOARD_NAV_ITEMS, same
+ * LandingSidebar hides and BottomNavBar (MOBILE_NAV_ITEMS, same
  * component as dashboard.tsx) takes over as primary navigation — the
  * `pb-24` on this wrapper keeps the floating bar from covering the footer.
  */
@@ -55,7 +55,7 @@ function LandingPage() {
         </main>
         <LandingFooter />
       </div>
-      <BottomNavBar items={DASHBOARD_NAV_ITEMS} />
+      <BottomNavBar items={MOBILE_NAV_ITEMS} />
     </div>
   )
 }

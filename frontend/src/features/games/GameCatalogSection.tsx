@@ -205,7 +205,7 @@ export function GameCatalogSection({
     <div className="flex flex-col gap-8">
       <div className="flex flex-col gap-3">
         {casinoMode || showCategoryTabs ? (
-          <div role="tablist" aria-label="Casino game categories" className="scrollbar-none flex gap-2 overflow-x-auto pb-2">
+          <div role="tablist" aria-label="Casino game categories" className="scrollbar-none flex gap-[6px] overflow-x-auto pb-1 sm:gap-2 sm:pb-2">
             {casinoTabs.map((tab) => {
               const active = (activeCategory ?? "") === tab.code
               const Icon = GAME_CATEGORY_ICONS[tab.code || "all-games"] ?? Gamepad2
@@ -216,9 +216,9 @@ export function GameCatalogSection({
                   role="tab"
                   aria-selected={active}
                   onClick={() => setActiveCategory(tab.code || undefined)}
-                  className={`flex min-h-12 shrink-0 items-center gap-2.5 rounded-[8px] border px-[18px] text-sm font-semibold transition-colors duration-150 hover:border-white/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#20D982] ${active ? "!border-transparent !bg-[#20D982] !text-[#06130C]" : "border-white/10 bg-[#10251A] text-[#F2F5F2]"}`}
+                  className={`flex min-h-[36px] shrink-0 items-center gap-[6px] rounded-[8px] border px-[12px] text-[13px] font-semibold sm:min-h-12 sm:gap-2.5 sm:px-[18px] sm:text-sm transition-colors duration-150 hover:border-white/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#20D982] ${active ? "!border-transparent !bg-[#20D982] !text-[#06130C]" : "border-white/10 bg-[#10251A] text-[#F2F5F2]"}`}
                 >
-                  <Icon className={`size-5.5 shrink-0 ${active ? "text-[#06130C]" : "text-[#64F0AD]/70"}`} aria-hidden="true" />
+                  <Icon className={`size-[16px] shrink-0 sm:size-5.5 ${active ? "text-[#06130C]" : "text-[#64F0AD]/70"}`} aria-hidden="true" />
                   {tab.label}
                 </button>
               )
@@ -249,19 +249,19 @@ export function GameCatalogSection({
           </>
         )}
 
-        {!casinoMode && <div className="flex flex-col gap-3 sm:flex-row">
+        {!casinoMode && <div className="flex gap-[8px] sm:gap-3">
           <label htmlFor="game-search" className="sr-only">
             Search games
           </label>
-          <div className="flex flex-1 items-center gap-2.5 rounded-[var(--sb-radius-md)] border border-[color:var(--sb-border)] bg-[color:var(--sb-content-alt)] px-4 py-3">
-            <Search className="size-5.5 shrink-0 text-[color:var(--sb-text-secondary)]" aria-hidden="true" />
+          <div className="flex h-[38px] min-w-0 flex-1 items-center gap-[8px] rounded-[var(--sb-radius-md)] border border-[color:var(--sb-border)] bg-[color:var(--sb-content-alt)] px-[10px] sm:h-auto sm:gap-2.5 sm:px-4 sm:py-3">
+            <Search className="size-[16px] shrink-0 text-[color:var(--sb-text-secondary)] sm:size-5.5" aria-hidden="true" />
             <input
               id="game-search"
               type="search"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search Game"
-              className="w-full bg-transparent text-sm text-[color:var(--sb-text-primary)] outline-none placeholder:text-[color:var(--sb-text-secondary)]"
+              className="w-full min-w-0 bg-transparent text-[13px] text-[color:var(--sb-text-primary)] outline-none placeholder:text-[color:var(--sb-text-secondary)] sm:text-sm"
             />
             {searchPending && <Loader2 className="size-5.5 shrink-0 animate-spin text-[color:var(--sb-text-secondary)]" aria-hidden="true" />}
           </div>
@@ -269,8 +269,8 @@ export function GameCatalogSection({
           <label htmlFor="game-provider-filter" className="sr-only">
             Search providers
           </label>
-          <div className="flex flex-1 items-center gap-2.5 rounded-[var(--sb-radius-md)] border border-[color:var(--sb-border)] bg-[color:var(--sb-content-alt)] px-4 py-3">
-            <SlidersHorizontal className="size-5.5 shrink-0 text-[color:var(--sb-text-secondary)]" aria-hidden="true" />
+          <div className="flex h-[38px] min-w-0 flex-1 items-center gap-[8px] rounded-[var(--sb-radius-md)] border border-[color:var(--sb-border)] bg-[color:var(--sb-content-alt)] px-[10px] sm:h-auto sm:gap-2.5 sm:px-4 sm:py-3">
+            <SlidersHorizontal className="size-[16px] shrink-0 text-[color:var(--sb-text-secondary)] sm:size-5.5" aria-hidden="true" />
             <input
               id="game-provider-filter"
               type="text"
@@ -278,7 +278,7 @@ export function GameCatalogSection({
               value={providerInput}
               onChange={handleProviderInputChange}
               placeholder="Search Providers"
-              className="w-full bg-transparent text-sm text-[color:var(--sb-text-primary)] outline-none placeholder:text-[color:var(--sb-text-secondary)]"
+              className="w-full min-w-0 bg-transparent text-[13px] text-[color:var(--sb-text-primary)] outline-none placeholder:text-[color:var(--sb-text-secondary)] sm:text-sm"
             />
             <datalist id="game-provider-options">
               {providersQuery.data?.map((provider) => (
@@ -338,9 +338,9 @@ export function GameCatalogSection({
             ) : allGames.length === 0 ? (
               <p className="py-6 text-center text-sm text-[color:var(--sb-text-secondary)]">No games available.</p>
             ) : (
-              <ul aria-label="Catalog games" className="scrollbar-none flex gap-3 overflow-x-auto pb-2">
+              <ul aria-label="Catalog games" className="grid grid-cols-3 gap-[8px] sm:scrollbar-none sm:flex sm:gap-3 sm:overflow-x-auto sm:pb-2">
                 {allGames.map((game) => (
-                  <li key={game.id} className="w-36 shrink-0 sm:w-48">
+                  <li key={game.id} className="min-w-0 sm:w-48 sm:shrink-0">
                     <GameCard game={game} onPlay={setLaunchingGame} />
                   </li>
                 ))}
@@ -348,35 +348,49 @@ export function GameCatalogSection({
             )}
 
             {allGames.length > 0 && pagination && (
-              <div className="flex flex-col items-center gap-3 py-8">
-                <div className="flex items-center gap-4">
+              <div className="flex flex-col items-center gap-3 py-4 sm:py-8">
+                <div className="flex w-full max-w-[320px] items-center justify-between gap-[12px] sm:w-auto sm:max-w-none sm:justify-center sm:gap-4">
                   <button
                     type="button"
                     onClick={() => setPage((p) => p - 1)}
                     disabled={page <= 1}
                     aria-label={`Previous ${pageSize} games`}
-                    className="flex min-h-13 items-center justify-center gap-2 rounded-[var(--sb-radius-full)] border-2 border-[color:var(--sb-border)] px-6 py-3 text-sm font-bold text-[color:var(--sb-text-primary)] outline-none transition-all duration-200 hover:-translate-y-0.5 hover:border-[color:var(--sb-accent-gold)] hover:bg-[color:var(--sb-accent-gold)]/10 hover:text-[color:var(--sb-accent-gold)] hover:shadow-lg focus-visible:ring-2 focus-visible:ring-[color:var(--sb-accent-gold)] disabled:pointer-events-none disabled:opacity-40 disabled:hover:translate-y-0 disabled:hover:shadow-none"
+                    className="flex size-[40px] shrink-0 items-center justify-center rounded-full border border-white/20 text-[color:var(--sb-text-primary)] outline-none transition-colors hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-[color:var(--sb-accent-gold)] disabled:pointer-events-none disabled:opacity-35 sm:size-auto sm:min-h-13 sm:gap-2 sm:rounded-[var(--sb-radius-full)] sm:border-2 sm:border-[color:var(--sb-border)] sm:px-6 sm:py-3 sm:text-sm sm:font-bold sm:transition-all sm:duration-200 sm:hover:-translate-y-0.5 sm:hover:border-[color:var(--sb-accent-gold)] sm:hover:bg-[color:var(--sb-accent-gold)]/10 sm:hover:text-[color:var(--sb-accent-gold)] sm:hover:shadow-lg sm:disabled:hover:translate-y-0 sm:disabled:hover:shadow-none"
                   >
-                    <ChevronLeft className="size-5.5 shrink-0" aria-hidden="true" />
-                    {casinoMode ? "Previous page" : "Previous"}
+                    <ChevronLeft className="size-[20px] shrink-0 sm:size-5.5" aria-hidden="true" />
+                    <span className="hidden sm:inline">{casinoMode ? "Previous page" : "Previous"}</span>
                   </button>
+
+                  {/* Phones: the count lives between the arrows. */}
+                  <p className="text-center text-[13px] font-medium text-[color:var(--sb-text-secondary)] sm:hidden">
+                    {(pagination.page - 1) * pagination.pageSize + 1}–{Math.min(pagination.page * pagination.pageSize, totalGames)}{" "}
+                    <span className="text-[color:var(--sb-text-secondary)]/70">of {totalGames.toLocaleString()}</span>
+                  </p>
 
                   {page < pagination.totalPages ? (
                     <button
                       type="button"
                       onClick={() => setPage((p) => p + 1)}
                       disabled={gamesQuery.isFetching}
-                      className="flex min-h-13 items-center justify-center gap-2 rounded-[var(--sb-radius-full)] px-7 py-3 text-sm font-bold text-[color:var(--sb-accent-gold-fg)] outline-none transition-all duration-200 hover:-translate-y-0.5 hover:scale-[1.03] hover:brightness-110 hover:shadow-[0_10px_30px_-10px_var(--sb-accent-gold)] focus-visible:ring-2 focus-visible:ring-[color:var(--sb-accent-gold)] disabled:pointer-events-none disabled:opacity-60"
+                      aria-label={`Next ${pageSize} games`}
+                      className="flex size-[40px] shrink-0 items-center justify-center rounded-full text-[color:var(--sb-accent-gold-fg)] outline-none transition-colors focus-visible:ring-2 focus-visible:ring-[color:var(--sb-accent-gold)] disabled:pointer-events-none disabled:opacity-60 sm:size-auto sm:min-h-13 sm:gap-2 sm:rounded-[var(--sb-radius-full)] sm:px-7 sm:py-3 sm:text-sm sm:font-bold sm:transition-all sm:duration-200 sm:hover:-translate-y-0.5 sm:hover:scale-[1.03] sm:hover:brightness-110 sm:hover:shadow-[0_10px_30px_-10px_var(--sb-accent-gold)]"
                       style={{ background: "var(--sb-accent-gold)" }}
                     >
-                      {gamesQuery.isFetching ? "Loading…" : casinoMode ? "Next page" : "Load more games"}
-                      {!gamesQuery.isFetching && <ChevronRight className="size-5.5 shrink-0" aria-hidden="true" />}
+                      {gamesQuery.isFetching ? (
+                        <Loader2 className="size-[18px] shrink-0 animate-spin sm:hidden" aria-hidden="true" />
+                      ) : (
+                        <ChevronRight className="size-[20px] shrink-0 sm:hidden" aria-hidden="true" />
+                      )}
+                      <span className="hidden sm:inline">{gamesQuery.isFetching ? "Loading…" : casinoMode ? "Next page" : "Load more games"}</span>
+                      {!gamesQuery.isFetching && <ChevronRight className="hidden size-5.5 shrink-0 sm:block" aria-hidden="true" />}
                     </button>
                   ) : (
-                    <span className="px-4 py-2 text-xs font-semibold text-[color:var(--sb-text-secondary)]">No more games</span>
+                    <span className="flex size-[40px] shrink-0 items-center justify-center text-xs font-semibold text-[color:var(--sb-text-secondary)] sm:size-auto sm:px-4 sm:py-2">
+                      <span className="hidden sm:inline">No more games</span>
+                    </span>
                   )}
                 </div>
-                <p className="text-xs text-[color:var(--sb-text-secondary)]">
+                <p className="hidden text-xs text-[color:var(--sb-text-secondary)] sm:block">
                   Showing {(pagination.page - 1) * pagination.pageSize + 1}–{Math.min(pagination.page * pagination.pageSize, totalGames)} of{" "}
                   {totalGames.toLocaleString()} games
                 </p>
