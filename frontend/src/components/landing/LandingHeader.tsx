@@ -23,19 +23,19 @@ export function LandingHeader() {
     <header
       className="mj-panel border-b fixed inset-x-0 top-0 z-50"
     >
-      <div className="flex items-center justify-between gap-4 px-[12px] py-[8px] sm:px-[20px]">
+      <div className="flex min-h-[60px] items-center gap-[12px] px-[12px] py-[8px] sm:min-h-[72px] sm:gap-4 sm:px-[20px]">
         <Link
           to="/"
           aria-label="exchlotus home"
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
           className="group rounded-sm px-1 outline-none transition-transform duration-200 hover:scale-[1.03] focus-visible:ring-2 focus-visible:ring-(--landing-gold)"
         >
-          <Logo heightClass="h-11 sm:h-14" />
+          <Logo heightClass="h-[26px] sm:h-[34px]" />
         </Link>
 
-        <div className="ml-auto flex min-w-0 items-center justify-end gap-3">
-          <NavSearchBar />
+        <NavSearchBar />
 
+        <div className="ml-auto flex shrink-0 items-center justify-end gap-[8px] sm:gap-3 lg:ml-0">
           {isAuthenticated ? (
             <ProfileMenu />
           ) : (
@@ -43,14 +43,14 @@ export function LandingHeader() {
               <Link
                 to="/login"
                 search={{ view: "register" }}
-                className="landing-cta-green shrink-0 whitespace-nowrap rounded-(--landing-radius-sm) px-[18px] py-2.5 text-sm font-black sm:px-[26px] outline-none focus-visible:ring-2 focus-visible:ring-(--landing-text-primary)"
+                className="landing-cta-green shrink-0 whitespace-nowrap inline-flex h-[34px] items-center rounded-[8px] px-[14px] text-[13px] font-bold sm:h-[40px] sm:rounded-(--landing-radius-sm) sm:px-[26px] sm:text-sm sm:font-black outline-none focus-visible:ring-2 focus-visible:ring-(--landing-text-primary)"
               >
                 Sign Up
               </Link>
               <Link
                 to="/login"
                 search={{ view: "login" }}
-                className="landing-cta-purple shrink-0 whitespace-nowrap rounded-(--landing-radius-sm) px-[18px] py-2.5 text-sm font-black sm:px-[26px] outline-none focus-visible:ring-2 focus-visible:ring-(--landing-text-primary)"
+                className="landing-cta-purple shrink-0 whitespace-nowrap inline-flex h-[34px] items-center rounded-[8px] px-[14px] text-[13px] font-bold sm:h-[40px] sm:rounded-(--landing-radius-sm) sm:px-[26px] sm:text-sm sm:font-black outline-none focus-visible:ring-2 focus-visible:ring-(--landing-text-primary)"
               >
                 Login
               </Link>
