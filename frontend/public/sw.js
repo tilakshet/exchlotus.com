@@ -16,7 +16,7 @@
  *
  * Bump CACHE_VERSION only if this file's caching rules change.
  */
-const CACHE_VERSION = "v1"
+const CACHE_VERSION = "v2"
 const STATIC_CACHE = `exchlotus-static-${CACHE_VERSION}`
 const OFFLINE_URL = "/offline.html"
 const PRECACHE = [OFFLINE_URL, "/icons/icon-192.png"]

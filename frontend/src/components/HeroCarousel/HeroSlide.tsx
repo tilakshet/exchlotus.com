@@ -9,7 +9,7 @@ interface HeroSlideProps {
 }
 
 /** Plain dark backdrop (the theme's own black/navy tones, no bespoke hues) so the CTA stays legible when a banner has no real image. */
-const FALLBACK_BACKGROUND = "linear-gradient(135deg, #0F3D2A, #070D0A 48%, #070D0A)"
+const FALLBACK_BACKGROUND = "linear-gradient(135deg, #0D3A0A, #0A0A0A 48%, #0A0A0A)"
 
 export const HeroSlide = memo(function HeroSlide({ banner, isActive, onPlay }: HeroSlideProps) {
   const [imageFailed, setImageFailed] = useState(false)

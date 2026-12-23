@@ -105,7 +105,7 @@ export const HeroCarousel = memo(function HeroCarousel({ compact = false }: { co
     // logo grows) with a small breathing gap — was pt-40 (160px), roughly
     // double the header's actual height, which is what left the large empty
     // gap between the header and the carousel.
-    <section ref={setSectionNode} className={`w-full px-4 sm:px-6 lg:px-8 ${compact ? "" : "pt-24 sm:pt-28"}`} aria-label="Featured games">
+    <section ref={setSectionNode} className={`w-full px-4 sm:px-6 lg:px-8 ${compact ? "" : "pt-[72px] sm:pt-[85px]"}`} aria-label="Featured games">
       <div
         tabIndex={0}
         // Box is sized to the banner art's own ~2.69:1 aspect ratio

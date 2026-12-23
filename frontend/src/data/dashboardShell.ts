@@ -1,11 +1,15 @@
-import type { LucideIcon } from "lucide-react"
-import { Building2, Coins, Crown, Dices, Gift, Home, LifeBuoy, User, Wallet } from "lucide-react"
+import { Dices, Home, User, Wallet } from "lucide-react"
+import { PiGameControllerFill, PiHeadsetFill, PiSealPercentFill, PiSpadeFill, PiSquaresFourFill, PiTrophyFill, PiUserPlusFill } from "react-icons/pi"
+import type { ComponentType } from "react"
+
+/** Any icon component that takes a className — lucide outline icons and react-icons filled ones both fit. */
+export type NavIcon = ComponentType<{ className?: string; "aria-hidden"?: boolean | "true" | "false" }>
 
 export interface DashboardNavItem {
   id: string
   label: string
   to: string
-  icon: LucideIcon
+  icon: NavIcon
   /** Icon chip accent — a distinct color per item instead of every row sharing one flat treatment. Only the theme's two accents (green/purple), no other hues. */
   color: string
 }
@@ -21,9 +25,9 @@ export interface DashboardNavItem {
  * provider list (see useProviders()/CatalogProvidersPage).
  */
 export const DASHBOARD_NAV_ITEMS: DashboardNavItem[] = [
-  { id: "home", label: "Home", to: "/dashboard", icon: Home, color: "var(--sb-accent-gold)" },
-  { id: "casino", label: "Casino", to: "/dashboard/casino", icon: Dices, color: "var(--sb-accent-purple)" },
-  { id: "providers", label: "Providers", to: "/dashboard/providers", icon: Building2, color: "var(--sb-accent-gold)" },
+  { id: "home", label: "Home", to: "/dashboard", icon: PiSquaresFourFill, color: "var(--sb-accent-gold)" },
+  { id: "casino", label: "Casino", to: "/dashboard/casino", icon: PiSpadeFill, color: "var(--sb-accent-purple)" },
+  { id: "providers", label: "Providers", to: "/dashboard/providers", icon: PiGameControllerFill, color: "var(--sb-accent-gold)" },
 ]
 
 /**
@@ -38,10 +42,10 @@ export const DASHBOARD_NAV_ITEMS: DashboardNavItem[] = [
  * — coin balance, conversion to playable balance, and transaction history.
  */
 export const SIDEBAR_EXTRA_NAV_ITEMS: DashboardNavItem[] = [
-  { id: "loyalty", label: "Loyalty", to: "/dashboard/account/loyalty", icon: Crown, color: "var(--sb-accent-purple)" },
-  { id: "support", label: "Support", to: "/dashboard/account/support", icon: LifeBuoy, color: "var(--sb-accent-gold)" },
-  { id: "refer-earn", label: "Refer & Earn", to: "/dashboard/refer-earn", icon: Gift, color: "var(--brand-green)" },
-  { id: "bonus", label: "Bonus", to: "/dashboard/bonus", icon: Coins, color: "var(--sb-accent-gold)" },
+  { id: "loyalty", label: "Loyalty", to: "/dashboard/account/loyalty", icon: PiTrophyFill, color: "var(--sb-accent-purple)" },
+  { id: "support", label: "Support", to: "/dashboard/account/support", icon: PiHeadsetFill, color: "var(--sb-accent-gold)" },
+  { id: "refer-earn", label: "Refer & Earn", to: "/dashboard/refer-earn", icon: PiUserPlusFill, color: "var(--brand-green)" },
+  { id: "bonus", label: "Bonus", to: "/dashboard/bonus", icon: PiSealPercentFill, color: "var(--sb-accent-gold)" },
 ]
 
 /**
@@ -56,7 +60,7 @@ export const SIDEBAR_EXTRA_NAV_ITEMS: DashboardNavItem[] = [
 export const MOBILE_NAV_ITEMS = [
   { to: "/dashboard", label: "Home", icon: Home, exact: true },
   { to: "/dashboard/casino", label: "Casino", icon: Dices, exact: false },
-  { to: "/dashboard/account/deposit", label: "Deposit", icon: Wallet, exact: false, highlight: true },
-  { to: "/dashboard/bonus", label: "Bonus", icon: Coins, exact: false },
+  { to: "/dashboard/account/deposit", label: "Deposit", icon: Wallet, exact: false },
+  { to: "/dashboard/bonus", label: "Bonus", icon: PiSealPercentFill, exact: false },
   { to: "/dashboard/account/profile", label: "Profile", icon: User, exact: false },
 ]

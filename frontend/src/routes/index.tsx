@@ -40,10 +40,10 @@ function LandingPage() {
       <div className="pb-24 lg:pb-0 lg:pl-24">
         <main id="main-content">
           <HeroCarousel />
-          <SectionContainer ariaLabel="Game providers" className="py-[16px]!">
+          <SectionContainer ariaLabel="Game providers" className="pt-[14px]! pb-[10px]!">
             <ProviderLogoCarousel />
           </SectionContainer>
-          <SectionContainer ariaLabel="Trending games" className="py-8!">
+          <SectionContainer ariaLabel="Trending games" className="pt-[6px]! pb-[14px]!">
             <TrendingGamesRow />
           </SectionContainer>
           <SectionContainer ariaLabel="Browse games by type">

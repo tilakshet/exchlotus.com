@@ -10,7 +10,7 @@ export const Route = createFileRoute("/dashboard/")({
 
 function Dashboard() {
   return (
-    <div className="flex flex-col gap-[32px]">
+    <div className="flex flex-col gap-[20px]">
       <div className="-mx-4 sm:-mx-6">
         <HeroCarousel compact />
       </div>

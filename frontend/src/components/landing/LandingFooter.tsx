@@ -95,7 +95,7 @@ export function LandingFooter() {
                   type="button"
                   onClick={handleInstall}
                   aria-expanded={canInstall ? undefined : showSteps}
-                  className="landing-cta-green inline-flex h-[40px] shrink-0 items-center gap-[8px] rounded-[10px] px-[16px] text-sm font-semibold outline-none focus-visible:ring-2 focus-visible:ring-white/70 lg:mt-[20px]"
+                  className="landing-cta-green inline-flex h-[40px] shrink-0 items-center gap-[8px] rounded-[10px] px-[16px] max-[359px]:px-[12px] max-[359px]:text-[13px] text-sm font-semibold outline-none focus-visible:ring-2 focus-visible:ring-white/70 lg:mt-[20px]"
                 >
                   <Download className="size-[18px] shrink-0" aria-hidden="true" />
                   Install app

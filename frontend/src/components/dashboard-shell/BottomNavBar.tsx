@@ -1,13 +1,11 @@
 import { Link } from "@tanstack/react-router"
-import type { LucideIcon } from "lucide-react"
+import type { NavIcon } from "@/data/dashboardShell"
 
 export interface BottomNavItem {
   to: string
   label: string
-  icon: LucideIcon
+  icon: NavIcon
   exact?: boolean
-  /** The one emphasised tab (Deposit): a raised filled button instead of the soft pill. */
-  highlight?: boolean
 }
 
 /**
@@ -31,26 +29,20 @@ export interface BottomNavItem {
  */
 export function BottomNavBar({ items }: { items: BottomNavItem[] }) {
   return (
-    <div className="fixed inset-x-0 bottom-0 z-40 lg:hidden" style={{ paddingBottom: "env(safe-area-inset-bottom)", background: "#0B1A12" }}>
-      <nav aria-label="Main" className="flex items-stretch border-t border-white/10 px-[4px]">
+    <div className="fixed inset-x-0 bottom-0 z-40 lg:hidden" style={{ paddingBottom: "env(safe-area-inset-bottom)", background: "#111111", boxShadow: "0 -8px 24px -12px rgb(0 0 0 / 55%)" }}>
+      <nav aria-label="Main" className="flex items-stretch border-t border-[#2B2B2B] px-[4px]">
         {items.map((item) => (
           <Link
             key={item.to}
             to={item.to}
             activeOptions={{ exact: item.exact ?? false }}
-            className="group flex min-w-0 flex-1 flex-col items-center justify-end gap-[4px] px-[2px] pt-[8px] pb-[8px] text-[11px] font-medium text-[color:var(--sb-text-secondary)] outline-none transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[color:var(--sb-accent-gold)] data-[status=active]:text-[color:var(--brand-green-text)]"
+            className="group flex min-w-0 flex-1 flex-col items-center justify-end gap-[4px] px-[2px] pt-[8px] pb-[8px] text-[11px] font-medium text-[color:var(--sb-text-secondary)] outline-none transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[color:var(--sb-accent-gold)] data-[status=active]:text-[color:var(--landing-gold-text)]"
           >
-            {item.highlight ? (
-              // Raised button; the ring matches the bar colour so it reads as a notch cut into the bar.
-              <span className="-mt-[22px] flex size-[48px] items-center justify-center rounded-full border-[4px] border-[#0B1A12] bg-[#20D982] text-[#070D0A] transition-colors duration-150 group-active:bg-[#1BC474]">
-                <item.icon className="size-[22px] shrink-0" aria-hidden="true" strokeWidth={2} />
-              </span>
-            ) : (
-              <span className="flex h-[28px] w-[56px] items-center justify-center rounded-full transition-colors duration-150 group-data-[status=active]:bg-[#20D982]/15">
-                <item.icon className="size-[22px] shrink-0" aria-hidden="true" strokeWidth={1.8} />
-              </span>
-            )}
-            <span className={"max-w-full truncate leading-none" + (item.highlight ? " font-semibold text-[color:var(--brand-green-text)]" : "")}>{item.label}</span>
+            {/* The active tab's icon lifts into a raised violet circle; the ring matches the bar so it reads as a notch. */}
+            <span className="flex size-[30px] items-center justify-center rounded-full border-[4px] border-transparent transition-all duration-200 ease-out group-active:scale-90 group-data-[status=active]:-mt-[24px] group-data-[status=active]:size-[50px] group-data-[status=active]:border-[#111111] group-data-[status=active]:bg-gradient-to-b group-data-[status=active]:from-[#6EDB5E] group-data-[status=active]:to-[#36A82A] group-data-[status=active]:text-[#06130A] group-data-[status=active]:shadow-[0_6px_14px_-2px_rgb(76_199_60/60%)]">
+              <item.icon className="size-[22px] shrink-0" aria-hidden="true" />
+            </span>
+            <span className="max-w-full truncate leading-none transition-colors group-data-[status=active]:font-semibold">{item.label}</span>
           </Link>
         ))}
       </nav>

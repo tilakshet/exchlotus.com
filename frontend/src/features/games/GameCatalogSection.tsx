@@ -216,9 +216,9 @@ export function GameCatalogSection({
                   role="tab"
                   aria-selected={active}
                   onClick={() => setActiveCategory(tab.code || undefined)}
-                  className={`flex min-h-[36px] shrink-0 items-center gap-[6px] rounded-[8px] border px-[12px] text-[13px] font-semibold sm:min-h-12 sm:gap-2.5 sm:px-[18px] sm:text-sm transition-colors duration-150 hover:border-white/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#20D982] ${active ? "!border-transparent !bg-[#20D982] !text-[#06130C]" : "border-white/10 bg-[#10251A] text-[#F2F5F2]"}`}
+                  className={`flex min-h-[36px] shrink-0 items-center gap-[6px] rounded-[8px] border px-[12px] text-[13px] font-semibold sm:min-h-12 sm:gap-2.5 sm:px-[18px] sm:text-sm transition-colors duration-150 hover:border-white/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4CC73C] ${active ? "!border-transparent !bg-[#4CC73C] !text-[#06130A]" : "border-white/10 bg-[#171717] text-[#F5F5F5]"}`}
                 >
-                  <Icon className={`size-[16px] shrink-0 sm:size-5.5 ${active ? "text-[#06130C]" : "text-[#64F0AD]/70"}`} aria-hidden="true" />
+                  <Icon className={`size-[16px] shrink-0 sm:size-5.5 ${active ? "text-[#06130A]" : "text-[#7BE06C]/70"}`} aria-hidden="true" />
                   {tab.label}
                 </button>
               )
@@ -338,9 +338,9 @@ export function GameCatalogSection({
             ) : allGames.length === 0 ? (
               <p className="py-6 text-center text-sm text-[color:var(--sb-text-secondary)]">No games available.</p>
             ) : (
-              <ul aria-label="Catalog games" className="grid grid-cols-3 gap-[8px] sm:scrollbar-none sm:flex sm:gap-3 sm:overflow-x-auto sm:pb-2">
+              <ul aria-label="Catalog games" className={`grid ${GAME_GRID_COLS} gap-[8px] sm:gap-3`}>
                 {allGames.map((game) => (
-                  <li key={game.id} className="min-w-0 sm:w-48 sm:shrink-0">
+                  <li key={game.id} className="min-w-0">
                     <GameCard game={game} onPlay={setLaunchingGame} />
                   </li>
                 ))}

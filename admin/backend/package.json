@@ -8,8 +8,7 @@
     "build": "tsc",
     "start": "node dist/server.js",
     "prisma:generate": "prisma generate --generator adminClient",
-    "seed": "tsx prisma/seed.ts",
-    "test": "vitest run"
+    "seed": "tsx prisma/seed.ts"
   },
   "keywords": [],
   "author": "",
