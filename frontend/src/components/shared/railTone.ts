@@ -1,6 +1,6 @@
-/** Sidebar icon accent — one brand green on black, so the rail reads as a single, consistent set. */
-const RAIL_GREEN = "#4CC73C"
+/** Sidebar icon colour — neutral white, no accent hue, so the rail stays colour-free and quiet. */
+const RAIL_TONE = "#E8E8E8"
 
 export function railTone(_index: number): string {
-  return RAIL_GREEN
+  return RAIL_TONE
 }
