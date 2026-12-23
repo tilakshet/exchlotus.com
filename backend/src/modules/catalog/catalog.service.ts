@@ -116,7 +116,14 @@ export async function syncCatalog(): Promise<{
 
 export async function listProviders() {
   const version = await getCatalogVersion()
-  return getOrSetCache(`catalog:v${version}:providers`, 300, () => prisma.provider.findMany({ orderBy: { name: "asc" } }))
+  return getOrSetCache(`catalog:v${version}:providers`, 300, () =>
+    // Only providers that currently have a playable game — the sync never deletes old
+    // providers, so without this the filter and Providers page list empty ones.
+    prisma.provider.findMany({
+      where: { games: { some: { enabled: true, availableFromProvider: true } } },
+      orderBy: { name: "asc" },
+    })
+  )
 }
 
 const MAX_PAGE_SIZE = 100
@@ -278,7 +285,12 @@ export async function getGameByIdentifier(identifier: string) {
 export async function listCategories() {
   const version = await getCatalogVersion()
   const categories = await getOrSetCache(`catalog:v${version}:categories`, 300, () =>
-    prisma.category.findMany({ orderBy: [{ sortOrder: "asc" }, { name: "asc" }] })
+    // Only categories that currently hold a playable game — the sync never deletes old categories,
+    // so without this the tabs and filters list dozens of empty ones.
+    prisma.category.findMany({
+      where: { games: { some: { enabled: true, availableFromProvider: true } } },
+      orderBy: [{ sortOrder: "asc" }, { name: "asc" }],
+    })
   )
   return mergeCategoryGroups(categories)
 }

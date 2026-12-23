@@ -4,11 +4,14 @@ import { CategoryRowView, CategoryRowSkeleton } from "./CategoryRow"
 import { GameLaunchModalConnected } from "./GameLaunchModalConnected"
 import type { Game, HomeFeedShelf } from "@/types/catalog"
 
-const DASHBOARD_GAME_SECTIONS: { code: string; name: string; categoryCodes: string[] }[] = [
-  { code: "quick-games", name: "Quick Games", categoryCodes: ["dice", "instantgame", "interactivegame", "keno", "lottery", "lotto", "plinko", "scratchcards", "bingo", "hi-lo"] },
+const DASHBOARD_GAME_SECTIONS: { code: string; name: string; categoryCodes: string[]; live?: boolean }[] = [
+  { code: "live", name: "Live Casino", categoryCodes: ["live"], live: true },
+  { code: "slots", name: "Slots", categoryCodes: ["slot", "slots"] },
+  { code: "table", name: "Table Games", categoryCodes: ["table", "tablegames"] },
+  { code: "quick-games", name: "Quick Games", categoryCodes: ["dice", "instantgame", "interactivegame", "keno", "lottery", "lotto", "plinko", "scratchcards", "bingo", "hi-lo", "minigame"] },
   { code: "crash-games", name: "Crash Games", categoryCodes: ["crashgame"] },
   { code: "card-games", name: "Card Games", categoryCodes: ["cards", "poker", "blackjack", "baccarat", "teenpatti", "andarbahar", "dragontiger"] },
-  { code: "slots", name: "Slots", categoryCodes: ["slot", "slots"] },
+  { code: "other", name: "More Games", categoryCodes: ["other", "casual", "arcade", "fish", "shooting"] },
 ]
 
 function collectGames(shelves: HomeFeedShelf[], categoryCodes: string[]): Game[] {
@@ -44,6 +47,7 @@ export function CategoryGameRows() {
           code={section.code}
           name={section.name}
           games={collectGames(shelves, section.categoryCodes)}
+          live={section.live}
           onPlay={setLaunchingGame}
         />
       ))}
