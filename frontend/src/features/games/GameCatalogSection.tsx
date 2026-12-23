@@ -63,7 +63,7 @@ function categoryGroup(code: string) {
   return GAME_CATEGORY_GROUPS.find((group) => group.codes.has(code))?.label ?? "Other Games"
 }
 
-const GAME_GRID_COLS = "grid-cols-3 sm:grid-cols-[repeat(auto-fill,minmax(11rem,1fr))]"
+const GAME_GRID_COLS = "grid-cols-3 sm:grid-cols-[repeat(auto-fill,minmax(10rem,1fr))]"
 const BROWSE_GROUP_LABELS: Record<string, string> = {
   "live-casino": "Live Casino",
   "quick-games": "Quick Games",
@@ -79,8 +79,8 @@ function GameCarouselSkeleton() {
   return (
     <div className="scrollbar-none flex gap-3 overflow-hidden">
       {Array.from({ length: 5 }, (_, i) => (
-        <div key={i} className="w-36 shrink-0 overflow-hidden rounded-[var(--sb-radius-lg)] border border-[color:var(--sb-border)] bg-[color:var(--sb-content-alt)] sm:w-48">
-          <div className="mj-skeleton aspect-[4/3]" />
+        <div key={i} className="w-36 shrink-0 overflow-hidden rounded-[var(--sb-radius-lg)] border border-[color:var(--sb-border)] bg-[color:var(--sb-content-alt)] sm:w-40">
+          <div className="mj-skeleton aspect-[2/3]" />
         </div>
       ))}
     </div>
@@ -89,9 +89,9 @@ function GameCarouselSkeleton() {
 
 function GameGridSkeleton() {
   return (
-    <div className="grid grid-cols-3 gap-3 sm:grid-cols-[repeat(auto-fill,minmax(11rem,1fr))]">
+    <div className="grid grid-cols-3 gap-3 sm:grid-cols-[repeat(auto-fill,minmax(10rem,1fr))]">
       {Array.from({ length: 15 }, (_, i) => (
-        <div key={i} className="mj-skeleton aspect-[4/3] rounded-[var(--sb-radius-lg)] border border-[color:var(--sb-border)]" />
+        <div key={i} className="mj-skeleton aspect-[2/3] rounded-[var(--sb-radius-lg)] border border-[color:var(--sb-border)]" />
       ))}
     </div>
   )

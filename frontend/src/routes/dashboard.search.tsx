@@ -23,9 +23,9 @@ export const Route = createFileRoute("/dashboard/search")({
 
 function GridSkeleton() {
   return (
-    <div className="grid grid-cols-3 gap-3 sm:grid-cols-[repeat(auto-fill,minmax(11rem,1fr))] sm:gap-4">
+    <div className="grid grid-cols-3 gap-3 sm:grid-cols-[repeat(auto-fill,minmax(10rem,1fr))] sm:gap-4">
       {Array.from({ length: PAGE_SIZE }, (_, i) => (
-        <div key={i} className="aspect-[4/3] animate-pulse rounded-[var(--sb-radius-lg)] border border-[color:var(--sb-border)] bg-[color:var(--sb-content-alt)]" />
+        <div key={i} className="aspect-[2/3] animate-pulse rounded-[var(--sb-radius-lg)] border border-[color:var(--sb-border)] bg-[color:var(--sb-content-alt)]" />
       ))}
     </div>
   )
@@ -87,7 +87,7 @@ function SearchResultsPage() {
 
       {q && !gamesQuery.isLoading && !gamesQuery.isError && games && games.length > 0 && (
         <>
-          <div className="grid grid-cols-3 gap-3 sm:grid-cols-[repeat(auto-fill,minmax(11rem,1fr))] sm:gap-4">
+          <div className="grid grid-cols-3 gap-3 sm:grid-cols-[repeat(auto-fill,minmax(10rem,1fr))] sm:gap-4">
             {games.map((game) => (
               <GameCard key={game.id} game={game} onPlay={setLaunchingGame} />
             ))}

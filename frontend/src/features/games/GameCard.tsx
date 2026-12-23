@@ -54,7 +54,7 @@ export function GameCard({ game, onPlay }: { game: Game; onPlay: (game: Game) =>
 
   return (
     <div className="group flex flex-col gap-1 sm:gap-1.5">
-      <div className="relative aspect-[4/3] overflow-hidden rounded-[8px] border border-white/10 bg-[color:var(--sb-content-bg)] shadow-[0_6px_14px_-8px_rgb(0_0_0/80%)] transition-colors duration-200 group-hover:border-white/30 sm:rounded-[12px]">
+      <div className="relative aspect-[2/3] overflow-hidden rounded-[8px] border border-white/10 bg-[color:var(--sb-content-bg)] shadow-[0_6px_14px_-8px_rgb(0_0_0/80%)] transition-colors duration-200 group-hover:border-white/30 sm:rounded-[12px]">
         {/* Live indicator badge — small pulsing green dot pinned to the
             card's top-left corner, same ping+dot treatment as the "N
             Playing" badge below (useLivePlayingCount.ts). Derived from the
@@ -76,14 +76,25 @@ export function GameCard({ game, onPlay }: { game: Game; onPlay: (game: Game) =>
         </div>
 
         {hasBanner && (
-          <img
-            src={game.bannerUrl!}
-            alt={game.gameName}
-            loading="lazy"
-            className={`absolute inset-0 size-full object-cover transition-[transform,opacity] duration-500 ease-out group-hover:scale-[1.04] ${imgLoaded ? "opacity-100" : "opacity-0"}`}
-            onLoad={() => setImgLoaded(true)}
-            onError={() => setImgFailed(true)}
-          />
+          <>
+            {/* Blurred copy of the same artwork fills any space the full image doesn't cover, so
+                images of a slightly different shape are shown whole (never cropped) without bars. */}
+            <img
+              src={game.bannerUrl!}
+              alt=""
+              aria-hidden="true"
+              loading="lazy"
+              className={`absolute inset-0 size-full scale-110 object-cover opacity-60 blur-xl transition-opacity duration-500 ${imgLoaded ? "opacity-60" : "opacity-0"}`}
+            />
+            <img
+              src={game.bannerUrl!}
+              alt={game.gameName}
+              loading="lazy"
+              className={`absolute inset-0 size-full object-contain transition-[transform,opacity] duration-500 ease-out group-hover:scale-[1.03] ${imgLoaded ? "opacity-100" : "opacity-0"}`}
+              onLoad={() => setImgLoaded(true)}
+              onError={() => setImgFailed(true)}
+            />
+          </>
         )}
 
         {/* The whole card is the play trigger — image already carries the

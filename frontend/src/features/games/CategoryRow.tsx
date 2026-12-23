@@ -9,8 +9,8 @@ export function CategoryRowSkeleton() {
   return (
     <div className="scrollbar-none flex gap-3 overflow-x-auto">
       {Array.from({ length: 4 }, (_, i) => (
-        <div key={i} className="w-28 shrink-0 overflow-hidden rounded-[var(--sb-radius-lg)] border border-[color:var(--sb-border)] sm:w-48">
-          <div className="mj-skeleton aspect-[4/3]" />
+        <div key={i} className="w-28 shrink-0 overflow-hidden rounded-[var(--sb-radius-lg)] border border-[color:var(--sb-border)] sm:w-40">
+          <div className="mj-skeleton aspect-[2/3]" />
         </div>
       ))}
     </div>
@@ -108,7 +108,7 @@ export function CategoryRowView({
       </div>
       <ul ref={listRef} className="scrollbar-none flex gap-3 overflow-x-auto scroll-smooth pb-[12px] pt-[4px] sm:gap-4">
         {games.map((game) => (
-          <li key={game.id} className="w-36 shrink-0 sm:w-48">
+          <li key={game.id} className="w-36 shrink-0 sm:w-40">
             <GameCard game={game} onPlay={onPlay} />
           </li>
         ))}
