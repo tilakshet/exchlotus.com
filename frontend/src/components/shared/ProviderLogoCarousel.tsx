@@ -1,53 +1,86 @@
-import { PROVIDER_LOGOS } from "@/data/providerLogos"
+import { useMemo } from "react"
+import { Link } from "@tanstack/react-router"
+import { PROVIDER_LOGOS, type ProviderLogo } from "@/data/providerLogos"
+import { useProviders } from "@/hooks/useProviders"
+import { findProviderLogo } from "@/lib/providerLogo"
 
 /**
- * Auto-scrolling strip of real provider wordmarks, shown directly under
- * the hero on both the landing page (routes/index.tsx) and the dashboard
- * home (routes/dashboard.index.tsx) — one shared component for both, using
- * the --sb-* token set since it's value-identical to --landing-* (see
- * index.css's brand palette block), the same "one component, two surfaces"
- * pattern BottomNavBar.tsx already uses. Marquee via the existing
- * .landing-marquee-x utility (pauses on hover/focus, respects
- * prefers-reduced-motion — both already handled globally in index.css),
- * but with its own animation-duration instead of that class's fixed 20s:
- * this list has grown from 7 to 40+ logos, so a fixed duration means more
- * distance covered in the same time as logos are added — it keeps
- * visibly speeding up. Scaling duration with the logo count keeps a
- * constant, readable per-logo pace regardless of how many are added later.
- * The list is rendered twice for the seamless loop; the second copy is
- * aria-hidden so a screen reader hears each provider name once, not twice.
+ * Auto-scrolling strip of provider wordmarks under the hero, shared by the landing page and the
+ * dashboard home. Each logo links to that provider's games (/dashboard/provider/$providerCode).
+ *
+ * The logos are matched to the real, live provider list by name, so the strip only shows
+ * providers that actually have games and every logo is clickable. Until the list has loaded (or
+ * if it fails) it falls back to the static, non-clickable set so the strip is never empty.
+ *
+ * Marquee via .landing-marquee-x (pauses on hover/focus, respects prefers-reduced-motion — handled
+ * globally in index.css) with a duration that scales with the logo count to keep a constant
+ * per-logo pace. The list is rendered twice for the seamless loop; the second copy is aria-hidden
+ * and not focusable so a screen reader / keyboard meets each provider once.
  */
 const SECONDS_PER_LOGO = 1.3
-const MARQUEE_DURATION = `${PROVIDER_LOGOS.length * SECONDS_PER_LOGO}s`
+
+interface StripItem {
+  logo: ProviderLogo
+  code?: string
+  name: string
+}
 
 export function ProviderLogoCarousel() {
+  const { data: providers } = useProviders()
+
+  const items = useMemo<StripItem[]>(() => {
+    const matched: StripItem[] = []
+    const seen = new Set<string>()
+    for (const provider of providers ?? []) {
+      const logo = findProviderLogo(provider.name)
+      if (!logo || seen.has(logo.src)) continue
+      seen.add(logo.src)
+      matched.push({ logo, code: provider.code, name: provider.name })
+    }
+    return matched.length > 0 ? matched : PROVIDER_LOGOS.map((logo) => ({ logo, name: logo.name }))
+  }, [providers])
+
+  const duration = `${Math.max(items.length, 8) * SECONDS_PER_LOGO}s`
+
   return (
     <div className="overflow-hidden py-0 [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]">
-      <ul
-        className="landing-marquee-x flex w-max items-center gap-6 sm:gap-10"
-        style={{ animationDuration: MARQUEE_DURATION }}
-      >
-        {PROVIDER_LOGOS.map((logo) => (
-          <li key={logo.name} className="flex h-12 shrink-0 items-center sm:h-14">
-            <img
-              src={logo.src}
-              alt={logo.name}
-              loading="lazy"
-              className="h-full w-auto object-contain transition-transform duration-300 hover:scale-105"
-            />
-          </li>
+      <ul className="landing-marquee-x flex w-max items-center gap-6 sm:gap-10" style={{ animationDuration: duration }}>
+        {items.map((item) => (
+          <LogoItem key={item.logo.src} item={item} />
         ))}
-        {PROVIDER_LOGOS.map((logo) => (
-          <li key={`${logo.name}-dup`} aria-hidden="true" className="flex h-12 shrink-0 items-center sm:h-14">
-            <img
-              src={logo.src}
-              alt=""
-              loading="lazy"
-              className="h-full w-auto object-contain transition-transform duration-300 hover:scale-105"
-            />
-          </li>
+        {items.map((item) => (
+          <LogoItem key={`${item.logo.src}-dup`} item={item} duplicate />
         ))}
       </ul>
     </div>
+  )
+}
+
+function LogoItem({ item, duplicate = false }: { item: StripItem; duplicate?: boolean }) {
+  const image = (
+    <img
+      src={item.logo.src}
+      alt={duplicate ? "" : item.name}
+      loading="lazy"
+      className="h-full w-auto object-contain transition-transform duration-300 hover:scale-105"
+    />
+  )
+
+  return (
+    <li aria-hidden={duplicate || undefined} className="flex h-12 shrink-0 items-center sm:h-14">
+      {item.code ? (
+        <Link
+          to="/dashboard/provider/$providerCode"
+          params={{ providerCode: item.code }}
+          tabIndex={duplicate ? -1 : undefined}
+          aria-label={`${item.name} games`}
+          className="h-full rounded-[6px] outline-none focus-visible:ring-2 focus-visible:ring-(--landing-gold)"
+        >
+          {image}
+        </Link>
+      ) : (
+        image
+      )}
+    </li>
   )
 }

@@ -18,6 +18,8 @@ export const LIVE_CASINO_CATEGORY_CODES = new Set([
   "gameshow",
   "hi-lo",
   "tablegames",
+  "live",
+  "table",
 ])
 
 export function isLiveCasinoCategory(code: string): boolean {

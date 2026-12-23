@@ -44,6 +44,7 @@ import { Route as DashboardAccountSupportRouteImport } from './routes/dashboard.
 import { Route as DashboardAccountWithdrawRouteImport } from './routes/dashboard.account.withdraw'
 import { Route as DashboardCategoryCategoryCodeRouteImport } from './routes/dashboard.category.$categoryCode'
 import { Route as DashboardGamesSlugRouteImport } from './routes/dashboard.games.$slug'
+import { Route as DashboardProviderProviderCodeRouteImport } from './routes/dashboard.provider.$providerCode'
 import { Route as DashboardAccountSupportIndexRouteImport } from './routes/dashboard.account.support.index'
 import { Route as DashboardAccountSupportIdRouteImport } from './routes/dashboard.account.support.$id'
 
@@ -224,6 +225,12 @@ const DashboardGamesSlugRoute = DashboardGamesSlugRouteImport.update({
   path: '/games/$slug',
   getParentRoute: () => DashboardRoute,
 } as any)
+const DashboardProviderProviderCodeRoute =
+  DashboardProviderProviderCodeRouteImport.update({
+    id: '/provider/$providerCode',
+    path: '/provider/$providerCode',
+    getParentRoute: () => DashboardRoute,
+  } as any)
 const DashboardAccountSupportIndexRoute =
   DashboardAccountSupportIndexRouteImport.update({
     id: '/',
@@ -272,6 +279,7 @@ export interface FileRoutesByFullPath {
   '/dashboard/account/withdraw': typeof DashboardAccountWithdrawRoute
   '/dashboard/category/$categoryCode': typeof DashboardCategoryCategoryCodeRoute
   '/dashboard/games/$slug': typeof DashboardGamesSlugRoute
+  '/dashboard/provider/$providerCode': typeof DashboardProviderProviderCodeRoute
   '/dashboard/account/': typeof DashboardAccountIndexRoute
   '/dashboard/account/support/$id': typeof DashboardAccountSupportIdRoute
   '/dashboard/account/support/': typeof DashboardAccountSupportIndexRoute
@@ -308,6 +316,7 @@ export interface FileRoutesByTo {
   '/dashboard/account/withdraw': typeof DashboardAccountWithdrawRoute
   '/dashboard/category/$categoryCode': typeof DashboardCategoryCategoryCodeRoute
   '/dashboard/games/$slug': typeof DashboardGamesSlugRoute
+  '/dashboard/provider/$providerCode': typeof DashboardProviderProviderCodeRoute
   '/dashboard/account': typeof DashboardAccountIndexRoute
   '/dashboard/account/support/$id': typeof DashboardAccountSupportIdRoute
   '/dashboard/account/support': typeof DashboardAccountSupportIndexRoute
@@ -348,6 +357,7 @@ export interface FileRoutesById {
   '/dashboard/account/withdraw': typeof DashboardAccountWithdrawRoute
   '/dashboard/category/$categoryCode': typeof DashboardCategoryCategoryCodeRoute
   '/dashboard/games/$slug': typeof DashboardGamesSlugRoute
+  '/dashboard/provider/$providerCode': typeof DashboardProviderProviderCodeRoute
   '/dashboard/account/': typeof DashboardAccountIndexRoute
   '/dashboard/account/support/$id': typeof DashboardAccountSupportIdRoute
   '/dashboard/account/support/': typeof DashboardAccountSupportIndexRoute
@@ -389,6 +399,7 @@ export interface FileRouteTypes {
     | '/dashboard/account/withdraw'
     | '/dashboard/category/$categoryCode'
     | '/dashboard/games/$slug'
+    | '/dashboard/provider/$providerCode'
     | '/dashboard/account/'
     | '/dashboard/account/support/$id'
     | '/dashboard/account/support/'
@@ -425,6 +436,7 @@ export interface FileRouteTypes {
     | '/dashboard/account/withdraw'
     | '/dashboard/category/$categoryCode'
     | '/dashboard/games/$slug'
+    | '/dashboard/provider/$providerCode'
     | '/dashboard/account'
     | '/dashboard/account/support/$id'
     | '/dashboard/account/support'
@@ -464,6 +476,7 @@ export interface FileRouteTypes {
     | '/dashboard/account/withdraw'
     | '/dashboard/category/$categoryCode'
     | '/dashboard/games/$slug'
+    | '/dashboard/provider/$providerCode'
     | '/dashboard/account/'
     | '/dashboard/account/support/$id'
     | '/dashboard/account/support/'
@@ -732,6 +745,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardGamesSlugRouteImport
       parentRoute: typeof DashboardRoute
     }
+    '/dashboard/provider/$providerCode': {
+      id: '/dashboard/provider/$providerCode'
+      path: '/provider/$providerCode'
+      fullPath: '/dashboard/provider/$providerCode'
+      preLoaderRoute: typeof DashboardProviderProviderCodeRouteImport
+      parentRoute: typeof DashboardRoute
+    }
     '/dashboard/account/support/': {
       id: '/dashboard/account/support/'
       path: '/'
@@ -806,6 +826,7 @@ interface DashboardRouteChildren {
   DashboardIndexRoute: typeof DashboardIndexRoute
   DashboardCategoryCategoryCodeRoute: typeof DashboardCategoryCategoryCodeRoute
   DashboardGamesSlugRoute: typeof DashboardGamesSlugRoute
+  DashboardProviderProviderCodeRoute: typeof DashboardProviderProviderCodeRoute
 }
 
 const DashboardRouteChildren: DashboardRouteChildren = {
@@ -822,6 +843,7 @@ const DashboardRouteChildren: DashboardRouteChildren = {
   DashboardIndexRoute: DashboardIndexRoute,
   DashboardCategoryCategoryCodeRoute: DashboardCategoryCategoryCodeRoute,
   DashboardGamesSlugRoute: DashboardGamesSlugRoute,
+  DashboardProviderProviderCodeRoute: DashboardProviderProviderCodeRoute,
 }
 
 const DashboardRouteWithChildren = DashboardRoute._addFileChildren(
