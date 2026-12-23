@@ -17,7 +17,7 @@ function NavRow({ item, index }: { item: DashboardNavItem; index: number }) {
           aria-hidden="true"
           className="absolute inset-y-[12px] -left-[8px] w-[4px] scale-y-0 rounded-r-full bg-[color:var(--tone)] transition-transform duration-200 group-data-[status=active]:scale-y-100"
         />
-        <span className="relative flex size-11 items-center justify-center rounded-[12px] border border-white/10 bg-white/[.06] text-[color:var(--tone)] transition-all duration-200 group-hover:-translate-y-px group-hover:bg-white/[.12] group-hover:border-[color:var(--tone)]/50 group-active:scale-95 group-data-[status=active]:border-transparent group-data-[status=active]:bg-[color:var(--tone)] group-data-[status=active]:text-[#06130A]">
+        <span className="relative flex size-11 items-center justify-center rounded-[12px] border border-white/10 bg-white/[.06] text-[color:var(--tone)] transition-all duration-200 group-hover:-translate-y-px group-hover:bg-white/[.12] group-hover:border-[color:var(--tone)]/50 group-active:scale-95 group-data-[status=active]:border-transparent group-data-[status=active]:bg-[color:var(--tone)] group-data-[status=active]:text-[#0A0A0A]">
           <item.icon className="size-[22px]" aria-hidden="true" />
         </span>
       </Link>

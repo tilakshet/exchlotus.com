@@ -27,7 +27,7 @@ export function TopNavbar() {
     const { isAuthenticated } = useAuth()
 
     return (
-        <header className="mj-panel border-b sticky top-0 z-40 after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-gradient-to-r after:from-transparent after:via-[#4CC73C]/55 after:to-transparent flex min-h-[60px] items-center gap-[12px] px-[12px] py-[8px] max-[359px]:gap-[6px] max-[359px]:px-[8px] text-(--landing-text-primary) sm:min-h-[73px] sm:gap-[16px] sm:px-[20px]">
+        <header className="mj-panel border-b sticky top-0 z-40 after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-gradient-to-r after:from-transparent after:via-white/25 after:to-transparent flex min-h-[60px] items-center gap-[12px] px-[12px] py-[8px] max-[359px]:gap-[6px] max-[359px]:px-[8px] text-(--landing-text-primary) sm:min-h-[73px] sm:gap-[16px] sm:px-[20px]">
             <Link
                 to={isAuthenticated ? "/dashboard" : "/"}
                 className="rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-(--landing-gold)"
