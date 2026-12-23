@@ -6,6 +6,8 @@ export interface BottomNavItem {
   label: string
   icon: LucideIcon
   exact?: boolean
+  /** The one emphasised tab (Deposit): a raised filled button instead of the soft pill. */
+  highlight?: boolean
 }
 
 /**
@@ -30,17 +32,25 @@ export interface BottomNavItem {
 export function BottomNavBar({ items }: { items: BottomNavItem[] }) {
   return (
     <div className="fixed inset-x-0 bottom-0 z-40 lg:hidden" style={{ paddingBottom: "env(safe-area-inset-bottom)", background: "#0B1A12" }}>
-      <nav aria-label="Main" className="flex items-stretch border-t border-white/10">
+      <nav aria-label="Main" className="flex items-stretch border-t border-white/10 px-[4px]">
         {items.map((item) => (
           <Link
             key={item.to}
             to={item.to}
             activeOptions={{ exact: item.exact ?? false }}
-            className="group relative flex min-w-0 flex-1 flex-col items-center justify-center gap-[3px] px-1 py-[8px] text-[11px] font-medium text-[color:var(--sb-text-secondary)] outline-none transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[color:var(--sb-accent-gold)] data-[status=active]:text-[color:var(--brand-green-text)]"
+            className="group flex min-w-0 flex-1 flex-col items-center justify-end gap-[4px] px-[2px] pt-[8px] pb-[8px] text-[11px] font-medium text-[color:var(--sb-text-secondary)] outline-none transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[color:var(--sb-accent-gold)] data-[status=active]:text-[color:var(--brand-green-text)]"
           >
-            <span aria-hidden="true" className="absolute inset-x-[22%] top-0 h-[2px] scale-x-0 bg-[color:var(--brand-green-text)] transition-transform duration-150 group-data-[status=active]:scale-x-100" />
-            <item.icon className="size-[22px] shrink-0" aria-hidden="true" strokeWidth={1.8} />
-            <span className="truncate">{item.label}</span>
+            {item.highlight ? (
+              // Raised button; the ring matches the bar colour so it reads as a notch cut into the bar.
+              <span className="-mt-[22px] flex size-[48px] items-center justify-center rounded-full border-[4px] border-[#0B1A12] bg-[#20D982] text-[#070D0A] transition-colors duration-150 group-active:bg-[#1BC474]">
+                <item.icon className="size-[22px] shrink-0" aria-hidden="true" strokeWidth={2} />
+              </span>
+            ) : (
+              <span className="flex h-[28px] w-[56px] items-center justify-center rounded-full transition-colors duration-150 group-data-[status=active]:bg-[#20D982]/15">
+                <item.icon className="size-[22px] shrink-0" aria-hidden="true" strokeWidth={1.8} />
+              </span>
+            )}
+            <span className={"max-w-full truncate leading-none" + (item.highlight ? " font-semibold text-[color:var(--brand-green-text)]" : "")}>{item.label}</span>
           </Link>
         ))}
       </nav>

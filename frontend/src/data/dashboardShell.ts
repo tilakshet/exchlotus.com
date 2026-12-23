@@ -1,5 +1,5 @@
 import type { LucideIcon } from "lucide-react"
-import { Building2, Coins, Crown, Dices, Gift, Home, LifeBuoy } from "lucide-react"
+import { Building2, Coins, Crown, Dices, Gift, Home, LifeBuoy, User, Wallet } from "lucide-react"
 
 export interface DashboardNavItem {
   id: string
@@ -42,4 +42,21 @@ export const SIDEBAR_EXTRA_NAV_ITEMS: DashboardNavItem[] = [
   { id: "support", label: "Support", to: "/dashboard/account/support", icon: LifeBuoy, color: "var(--sb-accent-gold)" },
   { id: "refer-earn", label: "Refer & Earn", to: "/dashboard/refer-earn", icon: Gift, color: "var(--brand-green)" },
   { id: "bonus", label: "Bonus", to: "/dashboard/bonus", icon: Coins, color: "var(--sb-accent-gold)" },
+]
+
+/**
+ * Mobile bottom bar (BottomNavBar.tsx) — the five things a player reaches for
+ * most: browse, play, add money, rewards, account. Deposit is the centre,
+ * emphasised tab. Separate from DASHBOARD_NAV_ITEMS above (the desktop rails)
+ * on purpose: a phone bar fits five tabs, the rails list Providers too — and
+ * Providers/Live Casino stay one tap away in the page footer. Account-gated
+ * pages (Deposit, Profile) send logged-out visitors to /login; Bonus shows its
+ * own sign-in prompt.
+ */
+export const MOBILE_NAV_ITEMS = [
+  { to: "/dashboard", label: "Home", icon: Home, exact: true },
+  { to: "/dashboard/casino", label: "Casino", icon: Dices, exact: false },
+  { to: "/dashboard/account/deposit", label: "Deposit", icon: Wallet, exact: false, highlight: true },
+  { to: "/dashboard/bonus", label: "Bonus", icon: Coins, exact: false },
+  { to: "/dashboard/account/profile", label: "Profile", icon: User, exact: false },
 ]

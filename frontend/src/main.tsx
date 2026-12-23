@@ -22,6 +22,17 @@ window.addEventListener('vite:preloadError', () => {
   window.location.reload()
 })
 
+// Installable web app (PWA): the service worker only caches the build's own
+// hashed files and shows an offline page — see public/sw.js. Production only,
+// so it never interferes with the Vite dev server's hot reloading.
+if ('serviceWorker' in navigator && import.meta.env.PROD) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(() => {
+      /* not installable here (e.g. insecure origin) — the site works as normal */
+    })
+  })
+}
+
 declare module '@tanstack/react-router' {
   interface Register {
     router: typeof router

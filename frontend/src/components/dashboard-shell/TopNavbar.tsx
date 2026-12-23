@@ -27,17 +27,17 @@ export function TopNavbar() {
     const { isAuthenticated } = useAuth()
 
     return (
-        <header className="mj-panel border-b sticky top-0 z-40 flex items-center gap-[12px] px-[12px] py-[8px] text-(--landing-text-primary) sm:gap-[16px] sm:px-[20px]">
+        <header className="mj-panel border-b sticky top-0 z-40 flex min-h-[60px] items-center gap-[12px] px-[12px] py-[8px] text-(--landing-text-primary) sm:min-h-[73px] sm:gap-[16px] sm:px-[20px]">
             <Link
                 to={isAuthenticated ? "/dashboard" : "/"}
                 className="rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-(--landing-gold)"
             >
-                <Logo heightClass="h-11 sm:h-14" />
+                <Logo heightClass="h-[26px] sm:h-[34px]" />
             </Link>
 
             <NavSearchBar />
 
-            <div className="ml-auto flex shrink-0 items-center gap-2 sm:gap-2.5">
+            <div className="flex shrink-0 items-center gap-2 sm:gap-2.5 lg:ml-0">
                 {isAuthenticated ? (
                     <>
                         <WalletChip />
@@ -59,13 +59,13 @@ function LoggedOutActions() {
             <Link
                 to="/login"
                 search={{ view: "register" }}
-                className="landing-cta-green flex items-center justify-center gap-1.5 rounded-(--landing-radius-sm) px-[18px] py-2.5 text-sm font-black outline-none focus-visible:ring-2 focus-visible:ring-(--landing-text-primary) sm:px-[26px]"
+                className="landing-cta-green flex h-[34px] items-center justify-center gap-1.5 rounded-[8px] px-[14px] text-[13px] font-bold outline-none sm:h-[40px] sm:rounded-(--landing-radius-sm) sm:text-sm sm:font-black focus-visible:ring-2 focus-visible:ring-(--landing-text-primary) sm:px-[26px]"
             >
                 Sign Up
             </Link>
             <Link
                 to="/login"
-                className="landing-cta-purple flex items-center justify-center gap-1.5 rounded-(--landing-radius-sm) px-[18px] py-2.5 text-sm font-black outline-none focus-visible:ring-2 focus-visible:ring-(--landing-text-primary) sm:px-[26px]"
+                className="landing-cta-purple flex h-[34px] items-center justify-center gap-1.5 rounded-[8px] px-[14px] text-[13px] font-bold outline-none sm:h-[40px] sm:rounded-(--landing-radius-sm) sm:text-sm sm:font-black focus-visible:ring-2 focus-visible:ring-(--landing-text-primary) sm:px-[26px]"
             >
                 Login
             </Link>

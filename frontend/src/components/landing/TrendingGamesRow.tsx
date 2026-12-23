@@ -64,13 +64,13 @@ export function TrendingGamesRow() {
 function TrendingGamesRowTitle() {
   return (
     <div className="mb-3 flex items-center justify-between gap-3">
-      <h3 className="flex items-center gap-2.5 text-lg font-bold tracking-tight text-(--landing-text-primary) sm:text-2xl">
+      <h3 className="flex items-center gap-[10px] whitespace-nowrap text-[17px] font-bold tracking-tight text-(--landing-text-primary) sm:text-2xl">
         <Flame className="size-[20px] shrink-0 text-(--brand-green-text)" aria-hidden="true" />
         Trending Games
       </h3>
       <Link
         to="/dashboard/casino"
-        className="mj-icon-btn flex h-9 items-center gap-1.5 rounded-[8px] px-3.5 text-sm font-semibold text-[color:var(--sb-text-primary)] outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--sb-accent-gold)]"
+        className="mj-icon-btn flex h-[34px] shrink-0 items-center gap-[6px] whitespace-nowrap rounded-[8px] px-[12px] text-[13px] font-semibold sm:h-9 sm:px-3.5 sm:text-sm text-[color:var(--sb-text-primary)] outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--sb-accent-gold)]"
       >
         Explore Games
         <ArrowRight className="size-[16px]" aria-hidden="true" />
