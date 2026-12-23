@@ -5,10 +5,13 @@ import { GameLaunchModalConnected } from "@/features/games/GameLaunchModalConnec
 import type { Game, HomeFeedShelf } from "@/types/catalog"
 
 const HOME_GAME_SECTIONS: { title: string; categoryCodes: string[] }[] = [
-  { title: "Quick Games", categoryCodes: ["dice", "instantgame", "interactivegame", "keno", "lottery", "lotto", "plinko", "scratchcards", "bingo", "hi-lo"] },
+  { title: "Live Casino", categoryCodes: ["live"] },
+  { title: "Slots", categoryCodes: ["slot", "slots"] },
+  { title: "Table Games", categoryCodes: ["table", "tablegames"] },
+  { title: "Quick Games", categoryCodes: ["dice", "instantgame", "interactivegame", "keno", "lottery", "lotto", "plinko", "scratchcards", "bingo", "hi-lo", "minigame"] },
   { title: "Crash Games", categoryCodes: ["crashgame"] },
   { title: "Card Games", categoryCodes: ["cards", "poker", "blackjack", "baccarat", "teenpatti", "andarbahar", "dragontiger"] },
-  { title: "Slots", categoryCodes: ["slot", "slots"] },
+  { title: "More Games", categoryCodes: ["other", "casual", "arcade", "fish", "shooting"] },
 ]
 
 export function CategoryRowSkeleton() {

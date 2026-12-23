@@ -26,6 +26,9 @@ const GAME_CATEGORY_LABELS: Record<string, string> = {
   instantgame: "Instant Games",
   interactivegame: "Interactive Games",
   keno: "Keno",
+  live: "Live Casino",
+  other: "More Games",
+  table: "Table Games",
   lottery: "Lotteries",
   minigame: "Mini Games",
   scratchcards: "Scratch Cards",
@@ -47,6 +50,9 @@ const GAME_CATEGORY_ICONS: Record<string, LucideIcon> = {
   dice: Dice5,
   roulette: CircleDot,
   slot: Cherry,
+  live: Tv,
+  table: Table2,
+  other: Gamepad2,
   slots: Cherry,
   shooting: Crosshair,
   cards: Layers,
@@ -66,25 +72,8 @@ const BROWSE_GROUP_LABELS: Record<string, string> = {
   lotteries: "Lotteries",
   ...GAME_CATEGORY_LABELS,
 }
-const ORDERED_CASINO_TABS = [
-  { code: "", label: "All Games" },
-  { code: "crash-games", label: "Crash Games" },
-  { code: "table-games", label: "Table Games" },
-  { code: "poker", label: "Poker" },
-  { code: "dice", label: "Dice" },
-  { code: "lotteries", label: "Lotteries" },
-  { code: "roulette", label: "Roulette" },
-  { code: "slots", label: "Slots" },
-  { code: "shooting", label: "Shooting" },
-  { code: "cards", label: "Cards" },
-  { code: "andarbahar", label: "Andar Bahar" },
-  { code: "live-casino", label: "Live Casino" },
-  { code: "quick-games", label: "Quick Games" },
-]
-const ORDERED_CASINO_CATEGORY_CODES = new Set([
-  "crashgame", "tablegames", "poker", "dice", "lottery", "lotto", "roulette",
-  "slot", "slots", "shooting", "cards", "andarbahar",
-])
+/** Preferred tab order; any other real category follows in the API's own order. */
+const PREFERRED_TAB_ORDER = ["live", "slots", "slot", "table", "tablegames", "crashgame", "other"]
 
 function GameCarouselSkeleton() {
   return (
@@ -140,13 +129,16 @@ export function GameCatalogSection({
   casinoMode = false,
   showCategoryTabs = false,
   initialCategory,
+  initialProvider,
 }: {
   casinoMode?: boolean
   showCategoryTabs?: boolean
   initialCategory?: string
+  /** Provider code to pre-filter by (provider landing page). */
+  initialProvider?: string
 }) {
   const [activeCategory, setActiveCategory] = useState<string | undefined>(initialCategory)
-  const [activeProvider, setActiveProvider] = useState<string | undefined>(undefined)
+  const [activeProvider, setActiveProvider] = useState<string | undefined>(initialProvider)
   const [providerInput, setProviderInput] = useState("")
   const [search, setSearch] = useState("")
   const [page, setPage] = useState(1)
@@ -159,6 +151,13 @@ export function GameCatalogSection({
   const debouncedSearch = useDebouncedValue(search.trim(), 350)
   const categoriesQuery = useCategories()
   const providersQuery = useProviders()
+
+  // Show the pre-selected provider's name in the filter box once the provider list has loaded.
+  useEffect(() => {
+    if (!initialProvider) return
+    const match = providersQuery.data?.find((provider) => provider.code === initialProvider)
+    if (match) setProviderInput((current) => current || match.name)
+  }, [initialProvider, providersQuery.data])
 
   useEffect(() => {
     setPage(1)
@@ -193,12 +192,16 @@ export function GameCatalogSection({
     const byId = new Map((recentQuery.data?.data ?? []).map((g) => [g.gameId, g]))
     return recentIds.map((id) => byId.get(id)).filter((g): g is Game => !!g)
   }, [recentQuery.data, recentIds])
+  // Tabs come from the categories that actually have games, so there are no empty tabs.
+  const realCategories = [...(categoriesQuery.data ?? [])].sort((x, y) => {
+    const ix = PREFERRED_TAB_ORDER.indexOf(x.code)
+    const iy = PREFERRED_TAB_ORDER.indexOf(y.code)
+    return (ix === -1 ? 99 : ix) - (iy === -1 ? 99 : iy)
+  })
   const casinoTabs = [
-    ...ORDERED_CASINO_TABS,
-    ...(categoriesQuery.data ?? [])
-      .filter((category) => !ORDERED_CASINO_CATEGORY_CODES.has(category.code))
-      .map((category) => ({ code: category.code, label: GAME_CATEGORY_LABELS[category.code] ?? category.name })),
-  ].filter((tab, index, tabs) => tabs.findIndex((item) => item.code === tab.code) === index)
+    { code: "", label: "All Games" },
+    ...realCategories.map((category) => ({ code: category.code, label: GAME_CATEGORY_LABELS[category.code] ?? category.name })),
+  ]
   if (!casinoMode) casinoTabs[0].label = "All Games"
 
   return (
