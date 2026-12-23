@@ -1,22 +1,24 @@
 import { Link } from "@tanstack/react-router"
 import { DASHBOARD_NAV_ITEMS, SIDEBAR_EXTRA_NAV_ITEMS, type DashboardNavItem } from "@/data/dashboardShell"
 import { RailTooltip } from "@/components/shared/RailTooltip"
+import { railTone } from "@/components/shared/railTone"
 
-function NavRow({ item }: { item: DashboardNavItem }) {
+function NavRow({ item, index }: { item: DashboardNavItem; index: number }) {
   return (
     <RailTooltip label={item.label}>
       <Link
         to={item.to}
         aria-label={item.label}
         activeOptions={{ exact: item.to === "/dashboard" }}
+        style={{ "--tone": railTone(index) } as React.CSSProperties}
         className="group relative flex min-h-13 items-center justify-center rounded-2xl py-[4px] text-(--landing-text-secondary) outline-none transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-(--landing-gold)"
       >
         <span
           aria-hidden="true"
-          className="absolute inset-y-[12px] -left-[8px] w-[4px] scale-y-0 rounded-r-full bg-(--brand-green-text) transition-transform duration-200 group-data-[status=active]:scale-y-100"
+          className="absolute inset-y-[12px] -left-[8px] w-[4px] scale-y-0 rounded-r-full bg-[color:var(--tone)] transition-transform duration-200 group-data-[status=active]:scale-y-100"
         />
-        <span className="relative flex size-11 items-center justify-center rounded-[10px] border border-transparent transition-all duration-200 group-hover:border-(--brand-green-text)/25 group-hover:bg-(--brand-green)/10 group-hover:text-(--brand-green-text) group-data-[status=active]:border-(--brand-green-text)/35 group-data-[status=active]:bg-(--brand-green)/12 group-data-[status=active]:text-(--brand-green-text)">
-          <item.icon className="size-[22px]" strokeWidth={1.8} aria-hidden="true" />
+        <span className="relative flex size-11 items-center justify-center rounded-[12px] border border-white/10 bg-white/[.06] text-[color:var(--tone)] transition-all duration-200 group-hover:-translate-y-px group-hover:bg-white/[.12] group-hover:border-[color:var(--tone)]/50 group-active:scale-95 group-data-[status=active]:border-transparent group-data-[status=active]:bg-[color:var(--tone)] group-data-[status=active]:text-[#06130A]">
+          <item.icon className="size-[22px]" aria-hidden="true" />
         </span>
       </Link>
     </RailTooltip>
@@ -33,16 +35,16 @@ export function LandingSidebar() {
   return (
     <nav
       aria-label="Main"
-      className="mj-panel border-r fixed top-[73px] left-0 bottom-0 z-40 hidden w-20 flex-col gap-1 overflow-y-auto px-[8px] py-[12px] scrollbar-none lg:flex"
+      className="mj-panel mj-rail border-y border-r rounded-r-[24px] fixed top-[73px] left-0 bottom-0 z-40 hidden w-20 flex-col gap-1 overflow-y-auto px-[8px] py-[12px] scrollbar-none lg:flex"
     >
-      {DASHBOARD_NAV_ITEMS.map((item) => (
-        <NavRow key={item.id} item={item} />
+      {DASHBOARD_NAV_ITEMS.map((item, i) => (
+        <NavRow key={item.id} item={item} index={i} />
       ))}
 
-      <div className="mx-[12px] my-[8px] h-px bg-(--brand-green-text)/15" />
+      <div className="mx-[12px] my-[8px] h-px bg-(--landing-gold-text)/15" />
 
-      {SIDEBAR_EXTRA_NAV_ITEMS.map((item) => (
-        <NavRow key={item.id} item={item} />
+      {SIDEBAR_EXTRA_NAV_ITEMS.map((item, i) => (
+        <NavRow key={item.id} item={item} index={DASHBOARD_NAV_ITEMS.length + i} />
       ))}
     </nav>
   )

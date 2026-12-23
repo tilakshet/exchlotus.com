@@ -83,7 +83,7 @@ export function CategoryRowView({
   return (
     <div>
       <div className="mb-3 flex items-center justify-between gap-3">
-        <h3 className="flex items-center gap-[10px] whitespace-nowrap text-[17px] font-bold tracking-tight text-[color:var(--sb-text-primary)] sm:text-2xl">
+        <h3 className="flex items-center gap-[10px] min-w-0 whitespace-nowrap text-[17px] max-[359px]:text-[15px] font-bold tracking-tight text-[color:var(--sb-text-primary)] sm:text-2xl">
           <span aria-hidden="true" className="mj-rule h-7 w-[4px] shrink-0 rounded-full" />
           {label}
           {live && <LiveDot />}
@@ -93,7 +93,7 @@ export function CategoryRowView({
             to="/dashboard/category/$categoryCode"
             params={{ categoryCode: code }}
             aria-label={`View all ${name} games`}
-            className="mj-icon-btn flex h-[34px] shrink-0 items-center gap-1 rounded-[8px] px-[12px] text-[13px] font-semibold sm:h-9 sm:px-3.5 sm:text-sm text-[color:var(--sb-text-primary)] outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--sb-accent-gold)]"
+            className="mj-icon-btn flex h-[34px] max-[359px]:px-[9px]! max-[359px]:text-[12px] shrink-0 items-center gap-1 rounded-[8px] px-[12px] text-[13px] font-semibold sm:h-9 sm:px-3.5 sm:text-sm text-[color:var(--sb-text-primary)] outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--sb-accent-gold)]"
           >
             More
             <ChevronRight className="size-4" aria-hidden="true" />
@@ -141,7 +141,7 @@ export function CategoryRow({
     const label = heading ?? name
     return (
       <div>
-        <h3 className="mb-3 flex items-center gap-[10px] whitespace-nowrap text-[17px] font-bold tracking-tight text-[color:var(--sb-text-primary)]">
+        <h3 className="mb-3 flex items-center gap-[10px] min-w-0 whitespace-nowrap text-[17px] max-[359px]:text-[15px] font-bold tracking-tight text-[color:var(--sb-text-primary)]">
           <span aria-hidden="true" className="mj-rule h-6 w-[4px] shrink-0 rounded-full" />
           {label}
           {live && <LiveDot />}

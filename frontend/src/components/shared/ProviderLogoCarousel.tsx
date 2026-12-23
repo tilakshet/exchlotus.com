@@ -17,12 +17,12 @@ import { PROVIDER_LOGOS } from "@/data/providerLogos"
  * The list is rendered twice for the seamless loop; the second copy is
  * aria-hidden so a screen reader hears each provider name once, not twice.
  */
-const SECONDS_PER_LOGO = 3
+const SECONDS_PER_LOGO = 1.3
 const MARQUEE_DURATION = `${PROVIDER_LOGOS.length * SECONDS_PER_LOGO}s`
 
 export function ProviderLogoCarousel() {
   return (
-    <div className="overflow-hidden py-4 [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]">
+    <div className="overflow-hidden py-0 [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]">
       <ul
         className="landing-marquee-x flex w-max items-center gap-6 sm:gap-10"
         style={{ animationDuration: MARQUEE_DURATION }}

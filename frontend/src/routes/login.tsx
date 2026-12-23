@@ -180,7 +180,7 @@ function LoginPage() {
           <span
             aria-hidden="true"
             className="mt-2 block h-1 w-16 rounded-full"
-            style={{ background: "linear-gradient(90deg, var(--brand-green-text), transparent)" }}
+            style={{ background: "linear-gradient(90deg, var(--landing-gold-text), transparent)" }}
           />
           <p className="mt-3 text-sm" style={{ color: "var(--landing-text-secondary)" }}>
             {taglineByView[view]}

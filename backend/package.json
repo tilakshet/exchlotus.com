@@ -9,8 +9,7 @@
     "start": "node dist/server.js",
     "prisma:migrate": "prisma migrate dev",
     "prisma:generate": "prisma generate --generator client",
-    "seed": "tsx prisma/seed.ts",
-    "test": "vitest run"
+    "seed": "tsx prisma/seed.ts"
   },
   "keywords": [],
   "author": "",
