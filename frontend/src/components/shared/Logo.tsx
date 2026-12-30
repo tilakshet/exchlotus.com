@@ -1,13 +1,9 @@
-import logoDarkImg from "@/assets/logo-dark-trim.png"
+import logoDarkImg from "@/assets/logo.svg"
 
 /**
- * logo.png's navy "EXCH" text nearly disappears on a dark surface —
- * logo-dark.png is a pixel-remapped variant, same transparent background
- * and unchanged blue lotus/"LOTUS" wordmark, "EXCH" remapped to a light
- * neutral. Used unconditionally now that the whole app is one dark
- * cornflower-blue theme. The file is cropped tight to the artwork (the
- * original had ~65% transparent padding), so `heightClass` is the real
- * height of the logo itself.
+ * The full lockup as vector art (traced from logo.png, with "EXCH" and the
+ * tagline in a light neutral for the dark theme), so it stays sharp at any
+ * size and pixel density. `heightClass` is the real height of the logo.
  */
 export function Logo({ heightClass = "h-[32px]" }: { heightClass?: string }) {
   return (
