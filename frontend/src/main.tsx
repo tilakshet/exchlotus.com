@@ -7,9 +7,11 @@ import './index.css'
 import { routeTree } from './routeTree.gen'
 import { store } from '@/store'
 import { queryClient } from '@/lib/query-client'
+import { startAutoUpdate } from '@/lib/autoUpdate'
 import { LotusSplash } from '@/components/shared/LotusSplash'
 
 const router = createRouter({ routeTree })
+startAutoUpdate(router)
 
 // A route chunk's hash changes on every deploy, and the deploy replaces the
 // whole static dir — so a tab left open across a deploy can try to fetch a

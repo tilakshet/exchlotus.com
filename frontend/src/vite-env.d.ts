@@ -1,5 +1,8 @@
 /// <reference types="vite/client" />
 
+/** Set at build time in vite.config.ts. */
+declare const __BUILD_ID__: string
+
 interface ImportMetaEnv {
   readonly VITE_API_BASE_URL: string
   /** Optional — unset hides that icon in LandingFooter instead of linking to "#". */

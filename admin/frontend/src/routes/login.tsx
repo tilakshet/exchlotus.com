@@ -94,7 +94,7 @@ function LoginPage() {
 
         <div className="relative">
           <div className="flex items-center gap-3">
-            <img src="/lotus.png" alt="" aria-hidden="true" className="size-14 xl:size-16" />
+            <img src="/lotus.svg" alt="" aria-hidden="true" className="size-14 xl:size-16" />
             <div className="leading-tight">
               <p className="text-3xl font-bold xl:text-4xl">Exchlotus</p>
               <p className="text-sm text-white/80 xl:text-base">Platform Operations Control Center</p>
@@ -129,7 +129,7 @@ function LoginPage() {
       {/* Login side (right) */}
       <main className="flex flex-col bg-gradient-to-b from-[#F7FAFF] to-[#E3F0FF]">
         <header className="flex items-center gap-3 bg-gradient-to-r from-[#052B63] to-[#063D91] px-5 py-4 text-white lg:hidden">
-          <img src="/lotus.png" alt="" aria-hidden="true" className="size-9" />
+          <img src="/lotus.svg" alt="" aria-hidden="true" className="size-9" />
           <div className="leading-tight">
             <p className="text-base font-semibold">Exchlotus</p>
             <p className="text-xs text-white/70">Platform Operations Control Center</p>
@@ -139,7 +139,7 @@ function LoginPage() {
         <div className="flex flex-1 items-center justify-center px-4 py-8 sm:px-8 xl:px-[6%]">
           <div className="w-full max-w-[460px] rounded-3xl border border-[#DCE8F8] bg-white p-6 shadow-[0_24px_60px_-24px_rgba(5,43,99,0.28)] sm:p-9 lg:max-w-[700px] lg:rounded-[32px] lg:p-10 xl:p-14">
             <div className="mb-7 flex flex-col items-center text-center">
-              <img src="/lotus.png" alt="" aria-hidden="true" className="size-16 lg:size-24" />
+              <img src="/lotus.svg" alt="" aria-hidden="true" className="size-16 lg:size-24" />
               <h1 className="mt-2 text-3xl font-bold lg:text-5xl tracking-tight text-[#052B63]">Exchlotus</h1>
               <p className="text-lg font-semibold text-[#0875D1] lg:text-3xl">Admin</p>
               <p className="mt-3 text-sm text-[#5B7194] lg:mt-5 lg:text-lg">{challenge ? "Enter your authenticator code" : "Sign in to your admin account"}</p>

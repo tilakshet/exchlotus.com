@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react"
-import logo from "@/assets/logo-dark-trim.png"
+import logo from "@/assets/logo.svg"
+import lotus from "@/assets/lotus.svg"
 import "./LotusSplash.css"
 
 /**
@@ -21,7 +22,9 @@ const PETALS = [
     d: "M835 232L722 80L640 185L575 280L540 380L540 500L560 600L620 720L660 800L670 860M722 80L840 240M850 330L900 430L910 520L880 650L830 770L760 835",
   },
 ]
-const MASK_TRANSFORM = "matrix(0.207 0 0 0.21223 -0.86 -3.46)"
+const MASK_TRANSFORM = "translate(80 270) scale(0.33333)"
+/** Where lotus.svg sits: the same coordinates the artwork was traced in. */
+const LOTUS_BOX = { x: 86, y: 277, width: 468, height: 311 }
 
 const SEEN_KEY = "exchlotus:splash-seen"
 const PLAY_MS = 3200
@@ -29,18 +32,27 @@ const REDUCED_PLAY_MS = 900
 const FADE_MS = 500
 const LOAD_TIMEOUT_MS = 2500
 
-/** Once per browser tab, so reloads and returns from payment or game pages are not delayed. */
-function alreadySeen() {
+/**
+ * Plays only when the installed app is opened: not in a browser tab, not on a
+ * refresh, and not again while that app window stays open (returns from
+ * payment or game pages).
+ */
+function shouldPlay() {
+  const installed =
+    window.matchMedia("(display-mode: standalone)").matches ||
+    (navigator as Navigator & { standalone?: boolean }).standalone === true // iOS
+  const [navigation] = performance.getEntriesByType("navigation") as PerformanceNavigationTiming[]
+  if (!installed || navigation?.type === "reload") return false
   try {
-    return sessionStorage.getItem(SEEN_KEY) === "1"
+    return sessionStorage.getItem(SEEN_KEY) !== "1"
   } catch {
-    return false
+    return true
   }
 }
 
 export function LotusSplash() {
   const [phase, setPhase] = useState<"loading" | "playing" | "leaving" | "done">(() =>
-    alreadySeen() ? "done" : "loading",
+    shouldPlay() ? "loading" : "done",
   )
 
   // Start only once the artwork is decoded; give up if it is slow or missing.
@@ -50,7 +62,7 @@ export function LotusSplash() {
     const timeout = window.setTimeout(() => setPhase("done"), LOAD_TIMEOUT_MS)
     img.onload = () => setPhase("playing")
     img.onerror = () => setPhase("done")
-    img.src = logo
+    img.src = lotus
     return () => {
       window.clearTimeout(timeout)
       img.onload = null
@@ -60,16 +72,15 @@ export function LotusSplash() {
 
   useEffect(() => {
     if (phase !== "playing" && phase !== "leaving") return
+    try {
+      sessionStorage.setItem(SEEN_KEY, "1")
+    } catch {
+      /* storage blocked: the reload check above still applies */
+    }
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
     const delay = phase === "leaving" ? FADE_MS : reduced ? REDUCED_PLAY_MS : PLAY_MS
     const timer = window.setTimeout(() => {
-      if (phase === "playing") return setPhase("leaving")
-      try {
-        sessionStorage.setItem(SEEN_KEY, "1")
-      } catch {
-        /* storage blocked: the splash simply plays again next load */
-      }
-      setPhase("done")
+      setPhase(phase === "playing" ? "leaving" : "done")
     }, delay)
     return () => window.clearTimeout(timer)
   }, [phase])
@@ -85,23 +96,23 @@ export function LotusSplash() {
     >
       {phase !== "loading" && (
         <>
-          <svg className="lotus-splash__flower" viewBox="0 0 296 200">
+          <svg className="lotus-splash__flower" viewBox="82 272 478 320">
             <defs>
               {PETALS.map((petal) => (
-                <mask key={petal.name} id={`lotus-${petal.name}`} maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="200">
+                <mask key={petal.name} id={`lotus-${petal.name}`} maskUnits="userSpaceOnUse" x="80" y="270" width="490" height="330">
                   <path d={petal.d} transform={MASK_TRANSFORM} fill="none" stroke="#fff" strokeWidth="90" strokeLinecap="round" />
                 </mask>
               ))}
             </defs>
             {PETALS.map((petal) => (
               <g key={petal.name} className={`lotus-petal lotus-petal--${petal.name}`}>
-                <image href={logo} width="1000" height="200" mask={`url(#lotus-${petal.name})`} />
+                <image href={lotus} {...LOTUS_BOX} mask={`url(#lotus-${petal.name})`} />
               </g>
             ))}
-            <image className="lotus-splash__original" href={logo} width="1000" height="200" />
+            <image className="lotus-splash__original" href={lotus} {...LOTUS_BOX} />
           </svg>
-          <svg className="lotus-splash__wordmark" viewBox="318 30 682 170">
-            <image href={logo} width="1000" height="200" />
+          <svg className="lotus-splash__wordmark" viewBox="612 332 1080 246">
+            <image href={logo} x="86" y="277" width="1601" height="313" />
           </svg>
         </>
       )}

@@ -29,7 +29,7 @@
 /* Every petal hinges on the flower's base. "from" is the closed bud. */
 .lotus-petal {
   transform-box: view-box;
-  transform-origin: 146px 188px;
+  transform-origin: 317px 570px;
   animation:
     lotus-open 1.6s cubic-bezier(0.45, 0.05, 0.2, 1) var(--delay) both,
     lotus-hand-off 1ms linear 2.4s forwards;
@@ -56,7 +56,7 @@
 }
 
 @keyframes lotus-rise {
-  from { opacity: 0; transform: translateY(14px) scale(0.92); }
+  from { opacity: 0; transform: translateY(22px) scale(0.92); }
   25% { opacity: 1; }
   to { opacity: 1; transform: none; }
 }
