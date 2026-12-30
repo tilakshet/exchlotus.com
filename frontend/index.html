@@ -57,6 +57,13 @@
     /></noscript>
     <!-- End Meta Pixel Code -->
     <div id="root"></div>
+    <script>
+      // Installed app being opened: stay white until the startup animation
+      // takes over. React removes this element's cover as soon as it renders.
+      if ((matchMedia("(display-mode: standalone)").matches || navigator.standalone) && performance.getEntriesByType("navigation")[0]?.type !== "reload") {
+        document.getElementById("root").innerHTML = '<div style="position:fixed;inset:0;background:#fff"></div>'
+      }
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
