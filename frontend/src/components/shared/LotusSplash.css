@@ -1,0 +1,84 @@
+.lotus-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  background: #0a0a0a; /* same as the manifest/theme colour */
+  transition: opacity 500ms ease;
+}
+
+.lotus-splash--leaving {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.lotus-splash__flower {
+  width: min(58vw, 280px);
+  animation: lotus-rise 2.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.lotus-splash__wordmark {
+  width: min(74vw, 340px);
+  animation: lotus-reveal 700ms cubic-bezier(0.22, 1, 0.36, 1) 2.15s both;
+}
+
+/* Every petal hinges on the flower's base. "from" is the closed bud. */
+.lotus-petal {
+  transform-box: view-box;
+  transform-origin: 146px 188px;
+  animation:
+    lotus-open 1.6s cubic-bezier(0.45, 0.05, 0.2, 1) var(--delay) both,
+    lotus-hand-off 1ms linear 2.4s forwards;
+}
+
+.lotus-petal--outer-left { --bud: rotate(50deg) scale(0.5, 0.72); --delay: 0.3s; }
+.lotus-petal--outer-right { --bud: rotate(-50deg) scale(0.5, 0.72); --delay: 0.38s; }
+.lotus-petal--inner-left { --bud: rotate(24deg) scale(0.5, 0.88); --delay: 0.52s; }
+.lotus-petal--inner-right { --bud: rotate(-24deg) scale(0.5, 0.88); --delay: 0.6s; }
+.lotus-petal--centre { --bud: scale(0.55, 0.96); --delay: 0.7s; }
+
+/* The untouched logo fades in over the opened petals and adds the sparkle. */
+.lotus-splash__original {
+  animation: lotus-fade 450ms ease 1.95s both;
+}
+
+@keyframes lotus-open {
+  from { transform: var(--bud); }
+  to { transform: none; }
+}
+
+@keyframes lotus-hand-off {
+  to { opacity: 0; }
+}
+
+@keyframes lotus-rise {
+  from { opacity: 0; transform: translateY(14px) scale(0.92); }
+  25% { opacity: 1; }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes lotus-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes lotus-reveal {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lotus-splash__flower,
+  .lotus-splash__wordmark,
+  .lotus-splash__original {
+    animation: none;
+  }
+
+  .lotus-petal {
+    display: none;
+  }
+}

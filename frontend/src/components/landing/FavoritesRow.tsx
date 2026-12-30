@@ -38,7 +38,7 @@ export function FavoritesRow() {
       <FavoritesRowTitle />
       <ul className="scrollbar-none flex gap-3 overflow-x-auto pb-1">
         {games.map((game) => (
-          <li key={game.id} className="w-48 shrink-0">
+          <li key={game.id} className="w-24 shrink-0 sm:w-32">
             <GameCard game={game} onPlay={setLaunchingGame} />
           </li>
         ))}

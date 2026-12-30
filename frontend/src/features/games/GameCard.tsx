@@ -23,9 +23,9 @@ const categoryArt: Record<string, { icon: LucideIcon; from: string; to: string }
 const fallbackArt = { icon: Dices, from: "#0A0A0A", to: "#4CC73C" }
 
 /**
- * Real banner art (450x345 from the provider — a 4:3-ish landscape) already
- * has the game's name baked into the artwork, so the card just shows the
- * image full-bleed at its native-ish aspect ratio — no separate title/
+ * Real banner art from the provider is portrait (480x720, some 330x440) and
+ * already has the game's name baked into the artwork, so the card is a 2:3 box
+ * that shows the whole image (object-contain, never cropped), with no title/
  * provider caption layered on top. The fallback (no banner, or the image
  * failed to load) has no artwork to rely on, so that path keeps a name
  * label; everything else is identical between the two.
@@ -54,7 +54,7 @@ export function GameCard({ game, onPlay }: { game: Game; onPlay: (game: Game) =>
 
   return (
     <div className="group flex flex-col gap-1 sm:gap-1.5">
-      <div className="relative aspect-[4/3] overflow-hidden rounded-[8px] border border-white/10 bg-[color:var(--sb-content-bg)] shadow-[0_6px_14px_-8px_rgb(0_0_0/80%)] transition-colors duration-200 group-hover:border-white/30 sm:rounded-[12px]">
+      <div className="relative aspect-[2/3] overflow-hidden rounded-[8px] border border-white/10 bg-[color:var(--sb-content-bg)] shadow-[0_6px_14px_-8px_rgb(0_0_0/80%)] transition-colors duration-200 group-hover:border-white/30 sm:rounded-[12px]">
         {/* Live indicator badge — small pulsing green dot pinned to the
             card's top-left corner, same ping+dot treatment as the "N
             Playing" badge below (useLivePlayingCount.ts). Derived from the
@@ -80,7 +80,7 @@ export function GameCard({ game, onPlay }: { game: Game; onPlay: (game: Game) =>
             src={game.bannerUrl!}
             alt={game.gameName}
             loading="lazy"
-            className={`absolute inset-0 size-full object-cover transition-[transform,opacity] duration-500 ease-out group-hover:scale-[1.04] ${imgLoaded ? "opacity-100" : "opacity-0"}`}
+            className={`absolute inset-0 size-full object-contain transition-[transform,opacity] duration-500 ease-out group-hover:scale-[1.04] ${imgLoaded ? "opacity-100" : "opacity-0"}`}
             onLoad={() => setImgLoaded(true)}
             onError={() => setImgFailed(true)}
           />
@@ -101,10 +101,10 @@ export function GameCard({ game, onPlay }: { game: Game; onPlay: (game: Game) =>
             className="absolute inset-0 flex items-center justify-center bg-[#0A0A0A]/45 opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-within:opacity-100"
           >
             <span
-              className="flex items-center gap-1 rounded-[8px] px-2.5 py-1.5 text-xs font-bold text-[color:var(--sb-accent-gold-fg)] sm:gap-2 sm:px-5 sm:py-2.5 sm:text-sm"
+              className="flex items-center gap-1 rounded-[8px] px-2.5 py-1.5 text-xs font-bold text-[color:var(--sb-accent-gold-fg)] sm:gap-1.5 sm:px-3 sm:py-2 sm:text-xs"
               style={{ background: "var(--sb-accent-gold)" }}
             >
-              <Play className="size-3.5 fill-current sm:size-6" aria-hidden="true" />
+              <Play className="size-3.5 fill-current sm:size-4" aria-hidden="true" />
               <span className="hidden sm:inline">Play</span>
             </span>
           </span>
@@ -115,9 +115,9 @@ export function GameCard({ game, onPlay }: { game: Game; onPlay: (game: Game) =>
           onClick={() => toggleFavorite(game.gameId)}
           aria-pressed={favorited}
           aria-label={favorited ? `Remove ${game.gameName} from favorites` : `Add ${game.gameName} to favorites`}
-          className="absolute right-1.5 top-1.5 z-10 flex size-6 items-center justify-center rounded-[8px] bg-[#0A0A0A]/60 outline-none transition-colors hover:bg-[#0A0A0A]/90 focus-visible:ring-2 focus-visible:ring-[color:var(--sb-accent-gold)] sm:right-3 sm:top-3 sm:size-9"
+          className="absolute right-1.5 top-1.5 z-10 flex size-6 items-center justify-center rounded-[8px] bg-[#0A0A0A]/60 outline-none transition-colors hover:bg-[#0A0A0A]/90 focus-visible:ring-2 focus-visible:ring-[color:var(--sb-accent-gold)] sm:right-2 sm:top-2 sm:size-7"
         >
-          <Heart className={`size-3 sm:size-4.5 ${favorited ? "fill-[#4CC73C] text-[#4CC73C]" : "text-[#F5F5F5]"}`} aria-hidden="true" />
+          <Heart className={`size-3 sm:size-3.5 ${favorited ? "fill-[#4CC73C] text-[#4CC73C]" : "text-[#F5F5F5]"}`} aria-hidden="true" />
         </button>
       </div>
 
