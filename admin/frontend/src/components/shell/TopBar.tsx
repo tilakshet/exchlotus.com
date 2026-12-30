@@ -23,7 +23,7 @@ export function TopBar() {
     <header className="flex h-12 shrink-0 items-center justify-between gap-3 border-b border-border bg-card px-4">
       <div className="flex items-center gap-2">
         {/* Sidebar (with its own lotus mark) is hidden below md, so the brand mark moves here to stay visible on mobile. */}
-        <img src="/lotus.png" alt="" className="size-5 md:hidden" aria-hidden="true" />
+        <img src="/lotus.svg" alt="" className="size-5 md:hidden" aria-hidden="true" />
         {user && <Badge variant="primary">{user.roleName.replaceAll("_", " ")}</Badge>}
       </div>
 

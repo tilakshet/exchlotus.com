@@ -16,10 +16,10 @@
  *
  * Bump CACHE_VERSION only if this file's caching rules change.
  */
-const CACHE_VERSION = "v2"
+const CACHE_VERSION = "v3"
 const STATIC_CACHE = `exchlotus-static-${CACHE_VERSION}`
 const OFFLINE_URL = "/offline.html"
-const PRECACHE = [OFFLINE_URL, "/icons/icon-192.png"]
+const PRECACHE = [OFFLINE_URL, "/icons/v2/icon-192.png"]
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(STATIC_CACHE).then((cache) => cache.addAll(PRECACHE)))

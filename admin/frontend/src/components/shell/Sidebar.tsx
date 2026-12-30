@@ -27,7 +27,7 @@ export function Sidebar() {
       )}
     >
       <div className={cn("flex h-12 items-center gap-2 border-b border-sidebar-border px-4", collapsed && "justify-center px-0")}>
-        <img src="/lotus.png" alt="" className="size-5 shrink-0" aria-hidden="true" />
+        <img src="/lotus.svg" alt="" className="size-5 shrink-0" aria-hidden="true" />
         {!collapsed && <span className="truncate text-sm font-semibold tracking-wide">Exchlotus Admin</span>}
       </div>
 
