@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react"
-import logo from "@/assets/logo.svg"
-import lotus from "@/assets/lotus.svg"
+import logo from "@/assets/logo-light.svg"
+import lotus from "@/assets/lotus-light.svg"
 import "./LotusSplash.css"
 
 /**
@@ -25,9 +25,11 @@ const PETALS = [
 const MASK_TRANSFORM = "translate(80 270) scale(0.33333)"
 /** Where lotus.svg sits: the same coordinates the artwork was traced in. */
 const LOTUS_BOX = { x: 86, y: 277, width: 468, height: 311 }
+/** The four-point sparkle beside the flower. */
+const SPARKLE_BOX = { x: 490, y: 336, width: 58, height: 58 }
 
 const SEEN_KEY = "exchlotus:splash-seen"
-const PLAY_MS = 3200
+const PLAY_MS = 5600
 const REDUCED_PLAY_MS = 900
 const FADE_MS = 500
 const LOAD_TIMEOUT_MS = 2500
@@ -109,7 +111,17 @@ export function LotusSplash() {
                 <image href={lotus} {...LOTUS_BOX} mask={`url(#lotus-${petal.name})`} />
               </g>
             ))}
-            <image className="lotus-splash__original" href={lotus} {...LOTUS_BOX} />
+            {/* The finished lotus without its sparkle, which arrives on its own below. */}
+            <mask id="lotus-no-sparkle" maskUnits="userSpaceOnUse" x="80" y="270" width="490" height="330">
+              <rect x="80" y="270" width="490" height="330" fill="#fff" />
+              <rect {...SPARKLE_BOX} fill="#000" />
+            </mask>
+            <image className="lotus-splash__original" href={lotus} {...LOTUS_BOX} mask="url(#lotus-no-sparkle)" />
+            <g className="lotus-splash__sparkle">
+              <svg {...SPARKLE_BOX} viewBox={`${SPARKLE_BOX.x} ${SPARKLE_BOX.y} ${SPARKLE_BOX.width} ${SPARKLE_BOX.height}`}>
+                <image href={lotus} {...LOTUS_BOX} />
+              </svg>
+            </g>
           </svg>
           <svg className="lotus-splash__wordmark" viewBox="612 332 1080 246">
             <image href={logo} x="86" y="277" width="1601" height="313" />

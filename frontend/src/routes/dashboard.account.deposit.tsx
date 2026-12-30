@@ -7,7 +7,7 @@ import { CreditCard, IndianRupee, QrCode } from "lucide-react"
 import { useCreateDepositOrder } from "@/hooks/useWallet"
 import { ApiError, friendlyErrorMessage } from "@/api/api-error"
 import { ComingSoon } from "@/features/account/ComingSoon"
-import { UpiPaymentPanel } from "@/features/account/UpiPaymentPanel"
+import { isAndroid, UpiPaymentPanel } from "@/features/account/UpiPaymentPanel"
 import { StepHeading } from "@/features/account/StepHeading"
 import { formatInr } from "@/lib/utils"
 
@@ -39,7 +39,10 @@ function DepositPage() {
   const { status } = Route.useSearch()
   const deposit = useCreateDepositOrder()
   const [couponMessage, setCouponMessage] = useState<string | null>(null)
-  // Set when the gateway returns a raw `upi://` intent link instead of a hosted page.
+  // Android only: the `upi://` link that was just handed to the phone.
+  const [openedUpiLink, setOpenedUpiLink] = useState<string | null>(null)
+  // Set when the gateway returns a raw `upi://` intent link and this device
+  // can't open it on its own (desktop, iOS).
   const [upiIntent, setUpiIntent] = useState<{ url: string; amount: number } | null>(null)
 
   const {
@@ -56,11 +59,15 @@ function DepositPage() {
   async function onSubmit(values: DepositValues) {
     try {
       const order = await deposit.mutateAsync(values.amount)
-      // A `upi://` intent link has no page to open: show our own checkout (QR on
-      // desktop, UPI app buttons on mobile). A hosted https URL is opened as-is.
-      // Either way only the verified backend callback credits the wallet.
-      if (/^upi:/i.test(order.paymentUrl)) setUpiIntent({ url: order.paymentUrl, amount: values.amount })
-      else window.location.href = order.paymentUrl
+      // A hosted https URL is opened as-is. On Android a `upi://` link is opened
+      // directly, so the phone shows its installed UPI apps. Desktop has no UPI
+      // app and iOS has no app chooser for `upi://`, so those get our own screen
+      // (QR code / app buttons). Only the verified backend callback credits the wallet.
+      if (/^upi:/i.test(order.paymentUrl)) {
+        if (!isAndroid()) return setUpiIntent({ url: order.paymentUrl, amount: values.amount })
+        setOpenedUpiLink(order.paymentUrl)
+      }
+      window.location.href = order.paymentUrl
     } catch {
       // Surfaced via deposit.isError/deposit.error below.
     }
@@ -192,6 +199,15 @@ function DepositPage() {
                 </div>
               </div>
             </div>
+
+            {openedUpiLink && !deposit.isPending && (
+              <p role="status" className="mt-3 text-sm text-[color:var(--acc-text-secondary)]">
+                Complete the payment in your UPI app. Your balance updates once it's confirmed.{" "}
+                <a href={openedUpiLink} className="font-semibold underline" style={{ color: "var(--acc-accent)" }}>
+                  App didn't open? Tap here
+                </a>
+              </p>
+            )}
 
             {deposit.isError && (
               <p role="alert" className="mt-3 text-sm" style={{ color: "var(--acc-danger)" }}>
