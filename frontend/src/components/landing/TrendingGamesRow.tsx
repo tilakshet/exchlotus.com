@@ -7,13 +7,13 @@ import { GameCard } from "@/features/games/GameCard"
 import { GameLaunchModalConnected } from "@/features/games/GameLaunchModalConnected"
 import type { Game } from "@/types/catalog"
 
-/** Fixed 3-per-row on mobile, auto-fill `w-48`-ish sizing at `sm:` and up — same grid as the category/search pages (dashboard.category.$categoryCode.tsx, dashboard.search.tsx, GameCatalogSection.tsx). */
+/** Fixed 3-per-row on mobile, auto-fill `w-32`-ish sizing at `sm:` and up — same grid as the category/search pages (dashboard.category.$categoryCode.tsx, dashboard.search.tsx, GameCatalogSection.tsx). */
 function TrendingCarouselSkeleton() {
   return (
     <div className="scrollbar-none flex gap-3 overflow-hidden">
       {Array.from({ length: 5 }, (_, i) => (
-        <div key={i} className="w-36 shrink-0 overflow-hidden rounded-(--landing-radius-md) border border-(--landing-border) sm:w-48">
-          <div className="aspect-[4/3] animate-pulse bg-(--landing-bg-3)" />
+        <div key={i} className="w-24 shrink-0 overflow-hidden rounded-(--landing-radius-md) border border-(--landing-border) sm:w-32">
+          <div className="aspect-[2/3] animate-pulse bg-(--landing-bg-3)" />
         </div>
       ))}
     </div>
@@ -51,7 +51,7 @@ export function TrendingGamesRow() {
       <TrendingGamesRowTitle />
       <ul aria-label="Trending games" className="scrollbar-none flex gap-3 overflow-x-auto pb-2">
         {games.map((game) => (
-          <li key={game.id} className="w-36 shrink-0 sm:w-48">
+          <li key={game.id} className="w-24 shrink-0 sm:w-32">
             <GameCard game={game} onPlay={setLaunchingGame} />
           </li>
         ))}

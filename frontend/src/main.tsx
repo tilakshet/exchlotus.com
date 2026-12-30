@@ -7,6 +7,7 @@ import './index.css'
 import { routeTree } from './routeTree.gen'
 import { store } from '@/store'
 import { queryClient } from '@/lib/query-client'
+import { LotusSplash } from '@/components/shared/LotusSplash'
 
 const router = createRouter({ routeTree })
 
@@ -44,6 +45,7 @@ createRoot(document.getElementById('root')!).render(
     <ReduxProvider store={store}>
       <QueryClientProvider client={queryClient}>
         <RouterProvider router={router} />
+        <LotusSplash />
       </QueryClientProvider>
     </ReduxProvider>
   </StrictMode>,
