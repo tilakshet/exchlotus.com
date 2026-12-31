@@ -140,51 +140,65 @@ function LoginPage() {
 
   const taglineByView: Record<View, string> = {
     login: "Log in with your mobile number and password.",
-    register: "Sign up with your mobile number.",
+    register: "",
     forgot: "Enter your registered mobile number to reset your password.",
     reset: "Choose a new password for your account.",
   };
 
   const titleByView: Record<View, string> = {
-    login: "Login",
-    register: "Sign Up",
+    login: "Welcome back",
+    register: "Create your account",
     forgot: "Forgot Password",
     reset: "Reset Password",
   };
 
   return (
     <div className="login-gaming-bg relative flex min-h-screen items-center justify-center overflow-hidden px-4 py-12 sm:px-6 lg:px-8">
-      <div className="relative grid w-full max-w-7xl grid-cols-1 items-center gap-12 lg:grid-cols-[minmax(460px,560px)_1fr] lg:gap-16">
+      <div className="relative grid w-full max-w-7xl grid-cols-1 items-center gap-12 max-w-[640px] lg:max-w-7xl lg:grid-cols-[minmax(440px,640px)_1fr] lg:gap-16">
         <div
-          className="login-card relative rounded-(--landing-radius-lg) p-7 shadow-token-4 sm:p-10 lg:min-h-[620px]"
-          style={{ background: "var(--landing-bg-3)" }}
+          className="login-card auth-card relative rounded-(--landing-radius-lg) p-[20px] shadow-token-4 sm:p-9"
         >
           <Link
             to="/"
             aria-label="Close and return to home"
-            className="absolute right-4 top-4 flex size-14 items-center justify-center rounded-full text-(--landing-text-secondary) outline-none transition-colors hover:bg-(--landing-hover-tint) hover:text-(--landing-text-primary) focus-visible:ring-2 focus-visible:ring-(--landing-gold)"
+            className="absolute right-4 top-4 flex size-11 items-center justify-center rounded-full text-(--landing-text-secondary) outline-none transition-colors hover:bg-(--landing-hover-tint) hover:text-(--landing-text-primary) focus-visible:ring-2 focus-visible:ring-(--landing-gold)"
           >
             <X className="size-9" aria-hidden="true" />
           </Link>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center justify-center">
             <Logo heightClass="h-[48px] lg:h-[56px]" />
           </div>
 
+          {(view === "login" || view === "register") && (
+            <div className="mt-6 grid grid-cols-2 gap-1 rounded-full bg-white/5 p-1">
+              {(["login", "register"] as const).map((tab) => (
+                <button
+                  key={tab}
+                  type="button"
+                  aria-pressed={view === tab}
+                  onClick={() => goToView(tab)}
+                  className={`rounded-full py-2.5 text-sm font-bold outline-none transition-colors focus-visible:ring-2 focus-visible:ring-(--landing-gold) ${
+                    view === tab ? "bg-[#4CC73C] text-[#06130A]" : "text-(--landing-text-secondary) hover:text-(--landing-text-primary)"
+                  }`}
+                >
+                  {tab === "login" ? "Login" : "Sign Up"}
+                </button>
+              ))}
+            </div>
+          )}
+
           <h1
-            className="mt-7 text-4xl font-black tracking-tight"
+            className={view === "register" ? "sr-only" : "mt-6 text-2xl font-black tracking-tight sm:text-3xl"}
             style={{ color: "var(--landing-text-primary)" }}
           >
             {titleByView[view]}
           </h1>
-          <span
-            aria-hidden="true"
-            className="mt-2 block h-1 w-16 rounded-full"
-            style={{ background: "linear-gradient(90deg, var(--landing-gold-text), transparent)" }}
-          />
-          <p className="mt-3 text-sm" style={{ color: "var(--landing-text-secondary)" }}>
-            {taglineByView[view]}
-          </p>
+          {view !== "register" && (
+            <p className="mt-3 text-sm" style={{ color: "var(--landing-text-secondary)" }}>
+              {taglineByView[view]}
+            </p>
+          )}
           {redirect && view === "login" && !suspended && !idle && !sessionRevoked && (
             <p
               className="mt-1.5 text-xs"
@@ -233,7 +247,7 @@ function LoginPage() {
             </p>
           )}
 
-          <div className="mt-2 max-w-md">
+          <div>
             {view === "login" && <LoginForm onSuccess={onSuccess} />}
             {view === "register" && <RegisterForm onSuccess={onSuccess} initialReferralCode={referralCode} />}
             {view === "forgot" && (
@@ -256,54 +270,16 @@ function LoginPage() {
             )}
           </div>
 
-          <p
-            className="mt-6 text-xs"
-            style={{ color: "var(--landing-text-muted)" }}
-          >
-            {view === "register" ? (
-              <>
-                Already have an account?{" "}
-                <button
-                  type="button"
-                  onClick={() => goToView("login")}
-                  className="underline outline-none focus-visible:ring-2 focus-visible:ring-(--landing-gold)"
-                >
-                  Login
-                </button>
-              </>
-            ) : view === "login" ? (
-              <>
-                Don&rsquo;t have an account?{" "}
-                <button
-                  type="button"
-                  onClick={() => goToView("register")}
-                  className="underline outline-none focus-visible:ring-2 focus-visible:ring-(--landing-gold)"
-                >
-                  Sign Up
-                </button>
-              </>
-            ) : (
-              <button
-                type="button"
-                onClick={() => goToView("login")}
-                className="underline outline-none focus-visible:ring-2 focus-visible:ring-(--landing-gold)"
-              >
-                Back to Login
-              </button>
-            )}
-          </p>
-
-          <p
-            className="mt-3 text-xs"
-            style={{ color: "var(--landing-text-muted)" }}
-          >
-            <Link
-              to="/"
-              className="underline outline-none focus-visible:ring-2 focus-visible:ring-(--landing-gold)"
+          {(view === "forgot" || view === "reset") && (
+            <button
+              type="button"
+              onClick={() => goToView("login")}
+              className="mt-6 text-xs underline outline-none focus-visible:ring-2 focus-visible:ring-(--landing-gold)"
+              style={{ color: "var(--landing-text-muted)" }}
             >
-              Back to home
-            </Link>
-          </p>
+              Back to Login
+            </button>
+          )}
         </div>
 
 
@@ -378,7 +354,7 @@ function PhoneField({
         className="mb-1.5 block text-xs font-bold"
         style={{ color: "var(--landing-text-secondary)" }}
       >
-        Enter Mobile Number*
+        Mobile Number
       </label>
       <div
         className="login-input-box flex items-center gap-2 rounded-(--landing-radius-sm) px-3"
@@ -389,14 +365,15 @@ function PhoneField({
           style={{ color: "var(--landing-text-muted)" }}
           aria-hidden="true"
         />
+        <span className="shrink-0 text-sm font-bold text-(--landing-text-secondary)">+91</span>
         <input
           id={id}
           type="tel"
           inputMode="numeric"
-          placeholder="Enter 10-digit mobile number"
+          placeholder="Mobile no."
           aria-invalid={!!error}
           readOnly={readOnly}
-          className="w-full bg-transparent py-3 text-sm outline-none placeholder:text-(--landing-text-muted) read-only:opacity-70"
+          className="w-full min-w-0 bg-transparent py-3 text-sm outline-none placeholder:text-(--landing-text-muted) read-only:opacity-70"
           style={{ color: "var(--landing-text-primary)" }}
           {...register("phone")}
         />
@@ -517,46 +494,38 @@ function GenderField({
   error?: string;
 }) {
   return (
-    <div>
-      <label
-        htmlFor={id}
-        className="mb-1.5 block text-xs font-bold"
-        style={{ color: "var(--landing-text-secondary)" }}
-      >
-        Gender*
-      </label>
-      <div
-        className="login-input-box flex items-center gap-2 rounded-(--landing-radius-sm) px-3"
-        style={inputBoxStyle()}
-      >
-        <select
-          id={id}
-          defaultValue=""
-          aria-invalid={!!error}
-          className="w-full bg-transparent py-3 text-sm outline-none"
-          style={{ color: "var(--landing-text-primary)" }}
-          {...register("gender")}
-        >
-          {/* Options are a native OS-rendered popup, not styled by the
-              parent's bg-transparent — without an explicit background/color
-              here they inherit a white system background with light text,
-              i.e. invisible. */}
-          <option value="" disabled style={{ background: "var(--landing-bg-2)", color: "var(--landing-text-muted)" }}>
-            Select gender
-          </option>
-          <option value="MALE" style={{ background: "var(--landing-bg-2)", color: "var(--landing-text-primary)" }}>
-            Male
-          </option>
-          <option value="FEMALE" style={{ background: "var(--landing-bg-2)", color: "var(--landing-text-primary)" }}>
-            Female
-          </option>
-          <option value="OTHER" style={{ background: "var(--landing-bg-2)", color: "var(--landing-text-primary)" }}>
-            Other / Prefer not to say
-          </option>
-        </select>
+    <fieldset>
+      <legend className="mb-1.5 text-xs font-bold" style={{ color: "var(--landing-text-secondary)" }}>
+        Gender
+      </legend>
+      <div className="grid grid-cols-3 gap-2">
+        {(
+          [
+            ["MALE", "Male"],
+            ["FEMALE", "Female"],
+            ["OTHER", "Other"],
+          ] as const
+        ).map(([value, label]) => (
+          <label key={value} htmlFor={`${id}-${value}`} className="cursor-pointer">
+            <input id={`${id}-${value}`} type="radio" value={value} className="peer sr-only" {...register("gender")} />
+            <span className="flex h-[44px] items-center justify-center rounded-[14px] border-2 border-white/15 bg-white/5 text-sm font-bold text-(--landing-text-secondary) transition-colors peer-checked:border-[#4CC73C] peer-checked:bg-[#4CC73C]/15 peer-checked:text-(--landing-text-primary) peer-focus-visible:ring-2 peer-focus-visible:ring-(--landing-gold)">
+              {label}
+            </span>
+          </label>
+        ))}
       </div>
       <FieldError message={error} />
-    </div>
+    </fieldset>
+  );
+}
+
+/** Live tick under a password field, so the rule is visible before submitting. */
+function PasswordHint({ met, children }: { met: boolean; children: ReactNode }) {
+  return (
+    <p className={`mt-1.5 flex items-center gap-1.5 text-xs ${met ? "text-green-400" : "text-(--landing-text-muted)"}`}>
+      <Check className="size-[14px]" aria-hidden="true" />
+      {children}
+    </p>
   );
 }
 
@@ -680,6 +649,9 @@ function RegisterForm({ onSuccess, initialReferralCode }: { onSuccess: () => voi
   // confirmed — if the user edits the number afterwards it no longer
   // matches `phoneDigits` and they must re-verify.
   const phoneDigits = watch("phone") ?? "";
+  const password = watch("password") ?? "";
+  const confirmPassword = watch("confirmPassword") ?? "";
+  const [referralOpen, setReferralOpen] = useState(!!initialReferralCode);
   const phoneValid = /^\d{7,13}$/.test(phoneDigits);
   const [verifiedPhone, setVerifiedPhone] = useState<string | null>(null);
   const phoneVerified = verifiedPhone !== null && verifiedPhone === phoneDigits;
@@ -738,10 +710,14 @@ function RegisterForm({ onSuccess, initialReferralCode }: { onSuccess: () => voi
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className="mt-6 flex flex-col gap-5"
+      className="signup-compact mt-5 grid grid-cols-1 items-start gap-x-3 gap-y-3 sm:grid-cols-2"
       noValidate
     >
-      <FormError message={formError} />
+      {formError && (
+        <div className="sm:col-span-2">
+          <FormError message={formError} />
+        </div>
+      )}
 
       <div>
         <label
@@ -749,7 +725,7 @@ function RegisterForm({ onSuccess, initialReferralCode }: { onSuccess: () => voi
           className="mb-1.5 block text-xs font-bold"
           style={{ color: "var(--landing-text-secondary)" }}
         >
-          Full Name*
+          Full Name
         </label>
         <div
           className="login-input-box flex items-center gap-2 rounded-(--landing-radius-sm) px-3"
@@ -764,6 +740,7 @@ function RegisterForm({ onSuccess, initialReferralCode }: { onSuccess: () => voi
             id="signup-username"
             type="text"
             placeholder="Your name"
+            autoComplete="name"
             aria-invalid={!!errors.username}
             className="w-full bg-transparent py-3 text-sm outline-none placeholder:text-(--landing-text-muted)"
             style={{ color: "var(--landing-text-primary)" }}
@@ -828,39 +805,12 @@ function RegisterForm({ onSuccess, initialReferralCode }: { onSuccess: () => voi
         )}
       </div>
 
-      <GenderField
-        id="signup-gender"
-        register={register}
-        error={errors.gender?.message}
-      />
-
-      <div>
-        <label
-          htmlFor="signup-referral"
-          className="mb-1.5 block text-xs font-bold"
-          style={{ color: "var(--landing-text-secondary)" }}
-        >
-          Referral Code (Optional)
-        </label>
-        <div
-          className="login-input-box flex items-center gap-2 rounded-(--landing-radius-sm) px-3"
-          style={inputBoxStyle()}
-        >
-          <Ticket
-            className="size-4.5 shrink-0"
-            style={{ color: "var(--landing-text-muted)" }}
-            aria-hidden="true"
-          />
-          <input
-            id="signup-referral"
-            type="text"
-            placeholder="Friend's referral code"
-            value={referralCode}
-            onChange={(e) => setReferralCode(e.target.value.toUpperCase())}
-            className="w-full bg-transparent py-3 text-sm uppercase outline-none placeholder:text-(--landing-text-muted) placeholder:normal-case"
-            style={{ color: "var(--landing-text-primary)" }}
-          />
-        </div>
+      <div className="sm:col-span-2">
+        <GenderField
+          id="signup-gender"
+          register={register}
+          error={errors.gender?.message}
+        />
       </div>
 
       <div>
@@ -869,7 +819,7 @@ function RegisterForm({ onSuccess, initialReferralCode }: { onSuccess: () => voi
           className="mb-1.5 block text-xs font-bold"
           style={{ color: "var(--landing-text-secondary)" }}
         >
-          Password*
+          Password
         </label>
         <div
           className="login-input-box flex items-center gap-2 rounded-(--landing-radius-sm) px-3"
@@ -883,7 +833,8 @@ function RegisterForm({ onSuccess, initialReferralCode }: { onSuccess: () => voi
           <input
             id="signup-password"
             type={showPassword ? "text" : "password"}
-            placeholder="••••••••"
+            placeholder="Min. 8 characters"
+            autoComplete="new-password"
             aria-invalid={!!errors.password}
             className="w-full bg-transparent py-3 text-sm outline-none placeholder:text-(--landing-text-muted)"
             style={{ color: "var(--landing-text-primary)" }}
@@ -903,6 +854,7 @@ function RegisterForm({ onSuccess, initialReferralCode }: { onSuccess: () => voi
           </button>
         </div>
         <FieldError message={errors.password?.message} />
+        {password !== "" && <PasswordHint met={password.length >= 8}>At least 8 characters</PasswordHint>}
       </div>
 
       <div>
@@ -911,7 +863,7 @@ function RegisterForm({ onSuccess, initialReferralCode }: { onSuccess: () => voi
           className="mb-1.5 block text-xs font-bold"
           style={{ color: "var(--landing-text-secondary)" }}
         >
-          Confirm Password*
+          Confirm Password
         </label>
         <div
           className="login-input-box flex items-center gap-2 rounded-(--landing-radius-sm) px-3"
@@ -925,7 +877,8 @@ function RegisterForm({ onSuccess, initialReferralCode }: { onSuccess: () => voi
           <input
             id="signup-confirm"
             type={showConfirmPassword ? "text" : "password"}
-            placeholder="••••••••"
+            placeholder="Type it again"
+            autoComplete="new-password"
             aria-invalid={!!errors.confirmPassword}
             className="w-full bg-transparent py-3 text-sm outline-none placeholder:text-(--landing-text-muted)"
             style={{ color: "var(--landing-text-primary)" }}
@@ -945,16 +898,59 @@ function RegisterForm({ onSuccess, initialReferralCode }: { onSuccess: () => voi
           </button>
         </div>
         <FieldError message={errors.confirmPassword?.message} />
+        {confirmPassword !== "" && confirmPassword === password && <PasswordHint met>Passwords match</PasswordHint>}
       </div>
 
-      <div>
+      <div className="sm:col-span-2">
+      {referralOpen ? (
+        <div>
+          <label
+            htmlFor="signup-referral"
+            className="mb-1.5 block text-xs font-bold"
+            style={{ color: "var(--landing-text-secondary)" }}
+          >
+            Referral Code (optional)
+          </label>
+          <div
+            className="login-input-box flex items-center gap-2 rounded-(--landing-radius-sm) px-3"
+            style={inputBoxStyle()}
+          >
+            <Ticket
+              className="size-4.5 shrink-0"
+              style={{ color: "var(--landing-text-muted)" }}
+              aria-hidden="true"
+            />
+            <input
+              id="signup-referral"
+              type="text"
+              placeholder="Friend's referral code"
+              value={referralCode}
+              onChange={(e) => setReferralCode(e.target.value.toUpperCase())}
+              className="w-full bg-transparent py-3 text-sm uppercase outline-none placeholder:text-(--landing-text-muted) placeholder:normal-case"
+              style={{ color: "var(--landing-text-primary)" }}
+            />
+          </div>
+        </div>
+      ) : (
+        <button
+          type="button"
+          onClick={() => setReferralOpen(true)}
+          className="flex items-center gap-2 self-start text-sm font-bold text-[#4CC73C] outline-none focus-visible:ring-2 focus-visible:ring-(--landing-gold)"
+        >
+          <Ticket className="size-[18px]" aria-hidden="true" />
+          Have a referral code?
+        </button>
+      )}
+      </div>
+
+      <div className="sm:col-span-2">
         <label
           className="flex items-start gap-2.5 text-xs"
           style={{ color: "var(--landing-text-secondary)" }}
         >
           <input
             type="checkbox"
-            className="mt-0.5 size-8 shrink-0 accent-(--landing-gold)"
+            className="mt-0.5 size-[18px] shrink-0 accent-(--landing-gold)"
             aria-invalid={!!errors.agreeTerms}
             {...register("agreeTerms")}
           />
@@ -975,7 +971,7 @@ function RegisterForm({ onSuccess, initialReferralCode }: { onSuccess: () => voi
       <button
         type="submit"
         disabled={isSubmitting}
-        className="login-btn-primary mt-2 rounded-(--landing-radius-sm) py-3.5 text-sm font-black outline-none focus-visible:ring-2 focus-visible:ring-(--landing-text-primary) disabled:cursor-not-allowed disabled:opacity-60"
+        className="login-btn-primary rounded-[14px] py-3.5 text-base font-black outline-none focus-visible:ring-2 focus-visible:ring-(--landing-text-primary) disabled:cursor-not-allowed disabled:opacity-60 sm:col-span-2"
       >
         {isSubmitting ? "Creating account…" : "Create Account"}
       </button>
