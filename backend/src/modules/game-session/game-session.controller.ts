@@ -53,6 +53,12 @@ gameSessionRouter.post("/launch", async (req, res) => {
       return res.status(400).json({ error: "CURRENCY_MISMATCH", message: "Currency does not match your wallet." })
     }
 
+    // No real-money session for an empty wallet. Enforced here, not just in
+    // the UI, since a direct API call would skip the frontend's check.
+    if (parsed.data.mode === "real" && wallet.balance <= 0) {
+      return res.status(422).json({ error: "INSUFFICIENT_BALANCE", message: "Add money to your wallet to play." })
+    }
+
     const launch = await gamingProviderClient.launchSession({
       game_id: parsed.data.gameId,
       currency: parsed.data.currency,
