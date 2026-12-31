@@ -9,9 +9,18 @@ import { store } from '@/store'
 import { queryClient } from '@/lib/query-client'
 import { startAutoUpdate } from '@/lib/autoUpdate'
 import { LotusSplash } from '@/components/shared/LotusSplash'
+import { homeFeedQuery } from '@/hooks/useCategories'
+import { trendingGamesQuery } from '@/hooks/useGames'
 
 const router = createRouter({ routeTree })
 startAutoUpdate(router)
+
+// Ask for the home page's games right away instead of after the page's own
+// code has downloaded and rendered.
+if (window.location.pathname === '/') {
+  void queryClient.prefetchQuery(homeFeedQuery)
+  void queryClient.prefetchQuery(trendingGamesQuery)
+}
 
 // A route chunk's hash changes on every deploy, and the deploy replaces the
 // whole static dir — so a tab left open across a deploy can try to fetch a
