@@ -1,7 +1,7 @@
 import { useState } from "react"
 import { Link } from "@tanstack/react-router"
 import { ArrowRight, Flame } from "lucide-react"
-import { useGames } from "@/hooks/useGames"
+import { useTrendingGames } from "@/hooks/useGames"
 import { TRENDING_GAME_IDS } from "@/data/trendingGames"
 import { GameCard } from "@/features/games/GameCard"
 import { GameLaunchModalConnected } from "@/features/games/GameLaunchModalConnected"
@@ -29,7 +29,7 @@ function TrendingCarouselSkeleton() {
  */
 export function TrendingGamesRow() {
   const [launchingGame, setLaunchingGame] = useState<Game | null>(null)
-  const { data, isLoading } = useGames({ ids: [...TRENDING_GAME_IDS] })
+  const { data, isLoading } = useTrendingGames()
   // The backend's ids-lookup always returns alphabetical-by-name (see
   // catalog.service.ts), not this array's order, so pinning a game first
   // here (e.g. Aviator/Chicken Road) requires re-sorting client-side.

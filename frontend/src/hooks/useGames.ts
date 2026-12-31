@@ -1,6 +1,8 @@
 import { useInfiniteQuery, useMutation, useQuery } from "@tanstack/react-query"
 import { getGameByIdentifier, getGames, launchGame, type LaunchGameInput } from "@/api/games.api"
-import type { GameFilters } from "@/types/catalog"
+import { TRENDING_GAME_IDS } from "@/data/trendingGames"
+import { readSaved, save } from "@/lib/savedCatalog"
+import type { GameFilters, GamesPage } from "@/types/catalog"
 
 /**
  * Bounded lookups only — a single page or a small explicit id set
@@ -17,6 +19,19 @@ export function useGames(filters: GameFilters = {}) {
     retry: 2,
     enabled: !emptyIdLookup,
   })
+}
+
+const trendingFilters: GameFilters = { ids: [...TRENDING_GAME_IDS] }
+
+export const trendingGamesQuery = {
+  queryKey: ["games", trendingFilters],
+  queryFn: async () => save("trending", await getGames(trendingFilters)),
+  staleTime: 5 * 60 * 1000,
+  retry: 2,
+}
+
+export function useTrendingGames() {
+  return useQuery({ ...trendingGamesQuery, placeholderData: () => readSaved<GamesPage>("trending") })
 }
 
 const GAMES_PAGE_SIZE = 50
